@@ -648,6 +648,9 @@
    "id": "cs-02-wait-for-it",
    "brand": "stack",
    "status": "ready",
+   "posted": {
+    "ig:broswars_studio": "2026-11-28"
+   },
    "targets": [
     "ig:broswars_studio",
     "tiktok:broswars_studio"
