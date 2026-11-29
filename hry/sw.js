@@ -1,6 +1,6 @@
 /* BrosWars Games – offline úvodní stránka a rychlé načítání.
    Při každé úpravě webu zvyš číslo verze (build.js to dělá sám). */
-const VERSION = 'bwg-17c13a7fc8';
+const VERSION = 'bwg-32afe95602';
 const SHELL = ['./', 'index.html', 'offline.html', 'about.html', 'config.js', 'games.js',
   'assets/style.css', 'assets/app.js', 'assets/home.js', 'assets/play.js', 'assets/og.jpg', 'assets/studio-emblem.png',
   'assets/emblem-sm.png',
