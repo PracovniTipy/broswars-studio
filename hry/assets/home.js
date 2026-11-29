@@ -135,6 +135,7 @@
 
   /* ================= obsah ================= */
   function featured() {
+    if (!document.querySelector('#feat')) return;
     const { GAMES, gt, esc, url, cover, t, badges, I } = B();
     const g = GAMES.find(x => x.featured) || GAMES[0]; if (!g) return;
     $('#feat').innerHTML = `<a class="feat" href="${url(g)}"><div class="art"><img src="${cover(g, '-hd')}" alt="${esc(g.title)}" loading="lazy"></div>
