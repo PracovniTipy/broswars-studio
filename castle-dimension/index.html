@@ -887,11 +887,28 @@ button:hover:not(:disabled){filter:brightness(1.12) saturate(1.08)}
 @keyframes tpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,220,80,.9)}50%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(255,220,80,0)}}
 .tpulse{animation:tpulse 1s ease-in-out infinite!important;position:relative;z-index:5;outline:3px solid #ffe36a;outline-offset:2px}
 </style>
+<style id="cd-boot-v2">
+#screen-boot.screen{background:#05030c!important;overflow:hidden}
+#screen-boot .cdb-art,#screen-boot .cdb-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#screen-boot .cdb-art img{animation:cdbZoom 14s ease-out forwards;transform-origin:50% 40%}
+@keyframes cdbZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+#screen-boot .cdb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,3,12,0) 45%,rgba(5,3,12,.7) 72%,rgba(5,3,12,.96) 100%),radial-gradient(120% 90% at 50% 30%,transparent 55%,rgba(5,3,12,.6))}
+#screen-boot .cdb-embers{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 80%,#ffcf6a,transparent),radial-gradient(1.5px 1.5px at 30% 60%,#ff9a3a,transparent),radial-gradient(2px 2px at 55% 90%,#ffd98a,transparent),radial-gradient(1.5px 1.5px at 72% 70%,#ffb04a,transparent),radial-gradient(2px 2px at 88% 85%,#ffcf6a,transparent),radial-gradient(1.5px 1.5px at 42% 75%,#c9a2ff,transparent);background-size:100% 100%;animation:cdbRise 3.2s linear infinite;opacity:.9}
+@keyframes cdbRise{from{transform:translateY(30px);opacity:0}30%{opacity:.9}to{transform:translateY(-140px);opacity:0}}
+#screen-boot .bt-stars,#screen-boot .bt-rings{display:none!important}
+#screen-boot .cdb-box{position:absolute!important;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,88vw)!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:center}
+#screen-boot .cdb-row{display:flex;justify-content:space-between;align-items:baseline;font:700 13px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:#f6e2ae;text-shadow:0 2px 0 #000}
+#screen-boot .cdb-pct{display:none}
+#screen-boot .lbar{margin:10px 0 10px!important}
+#screen-boot #loadTxt{font-size:14px;margin:0}
+#screen-boot .bt-tip{margin-top:8px;color:#d3dbf5;text-shadow:0 1px 4px #000}
+@media (max-height:420px){#screen-boot .bt-tip{display:none}#screen-boot .cdb-box{bottom:14px}}
+</style>
 </head>
 <body>
 <canvas id="bgcv"></canvas>
 <div id="app">
- <section class="screen on" id="screen-boot"><div class="bt-stars"></div><div class="bt-rings"><i></i><i></i><i></i></div><div class="bootbox"><div class="bt-crown">♛</div><div class="blogo">CASTLE<span>DIMENSION</span></div><div class="bt-orn"><i></i><b>◆</b><i></i></div><div class="lbar"><i id="loadBar"></i><em></em></div><p id="loadTxt">Načítání…</p><p class="bt-tip">Tip: Věže stav v zatáčkách – nepřátelé jsou tam v dosahu déle.</p></div></section>
+ <section class="screen on" id="screen-boot"><picture class="cdb-art"><source media="(orientation:portrait)" srcset="assets/boot-tall.webp"><img src="assets/boot-wide.webp" alt="" decoding="async" fetchpriority="high"></picture><div class="cdb-shade"></div><div class="cdb-embers"></div><div class="bootbox cdb-box"><div class="cdb-row"><span class="cdb-k">◆ Castle Dimension</span><span class="cdb-pct" id="cdbPct"></span></div><div class="lbar"><i id="loadBar"></i><em></em></div><p id="loadTxt">Načítání…</p><p class="bt-tip">Tip: Věže stav v zatáčkách – nepřátelé jsou tam v dosahu déle.</p></div></section>
  <section class="screen" id="screen-intro"><p id="introHint">— Klikni pro vstup do hry —</p></section>
  <section class="screen" id="screen-menu"><div class="menuwrap"><div id="menuBtns"></div><p class="ver">CASTLE DIMENSION · verze 2.1 · postup se ukládá v prohlížeči · grafika LPC & Stendhal (viz Autoři grafiky)</p></div></section>
  <section class="screen" id="screen-panel"><header class="phead"><button id="pBack">◀ Zpět</button><h2 id="pTitle"></h2><div id="pRes"></div><button id="pProf" class="qhelp" data-go="profile" title="Profil">👤</button><button id="pSet" class="qhelp" data-go="settings" title="Nastavení">⚙️</button><button id="pHelp" class="qhelp" title="Nápověda">?</button></header><div id="pBody"></div><nav id="hubNav"></nav></section>
@@ -4569,5 +4586,6 @@ function init(){
 }
 window.addEventListener('load',init);
 </script>
+<script>(function(){var b=document.getElementById('loadBar'),p=document.getElementById('cdbPct');if(!b||!p)return;var f=function(){var w=parseFloat(b.style.width)||0;p.textContent=Math.round(w)+' %';var s=document.getElementById('screen-boot');if(s&&s.classList.contains('on'))requestAnimationFrame(f);};f();})();</script>
 </body>
 </html>
