@@ -1,0 +1,80 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#4fd1c5 0%,#1f6f8b 50%,#0b1a2e 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffd34a",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {
+  "src": "../assets/music/knights_challenge.mp3",
+  "ss": 20
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "../assets/img/cs-feature.jpg",
+   "dur": 2.2,
+   "kicker": "Challenge",
+   "text": "*22* blocks. *Zero* misses? 🎯",
+   "size": 104,
+   "y": 1150,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cs_land.mp4",
+   "ss": 1.5,
+   "dur": 2.8,
+   "kicker": "Start",
+   "text": "Easy… 😎",
+   "size": 96,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.3,
+   "anim": "rise"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cs_tower.mp4",
+   "ss": 6.5,
+   "dur": 3.0,
+   "kicker": "Keep going",
+   "text": "Higher… *higher*… 😬",
+   "size": 90,
+   "y": 230,
+   "bandY": 480,
+   "bandH": 1300,
+   "zoom": 1.0,
+   "anim": "rise"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cs_land.mp4",
+   "ss": 13.5,
+   "dur": 3.0,
+   "kicker": "22 / 22",
+   "text": "*Level complete* ⭐⭐⭐",
+   "size": 90,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.3,
+   "anim": "rise"
+  },
+  {
+   "type": "cta",
+   "dur": 3.2,
+   "head": "Can *you* do it? 👆",
+   "size": 116,
+   "pill": "Free · CrazyGames · itch.io",
+   "foot": "Comment your best level 👇",
+   "cardY": 420,
+   "art": "../assets/img/cs-wide.jpg"
+  }
+ ]
+}
