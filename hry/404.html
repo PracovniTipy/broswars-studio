@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BrosWars Games</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0f26">
+<script>
+/* Záložní stránka: když pro novou hru ještě nebyla vygenerována stránka /hra/<id>/,
+   načte se odsud a hru najde podle adresy. Funguje na GitHub Pages, Netlify i Cloudflare Pages. */
+(function () {
+  var p = location.pathname, i = p.indexOf('/hra/');
+  var root = i >= 0 ? p.slice(0, i + 1) : '/';
+  document.documentElement.setAttribute('data-root', root);
+  var h = '<link rel="stylesheet" href="' + root + 'assets/style.css">' +
+    '<link rel="icon" href="' + root + 'assets/icons/icon-192.png">' +
+    '<script src="' + root + 'config.js"><\/script><script src="' + root + 'games.js"><\/script>' +
+    '<script src="' + root + 'assets/app.js" defer><\/script><script src="' + root + 'assets/play.js" defer><\/script>';
+  document.write(h);
+})();
+</script>
+</head>
+<body data-page="play">
+<main id="play"></main>
+</body>
+</html>

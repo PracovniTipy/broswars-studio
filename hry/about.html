@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="cs" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O nás – BrosWars Studio | BrosWars Games</title>
+<meta name="description" content="BrosWars Studio je malé české herní studio. Děláme hry, které se dají hrát hned v prohlížeči – na mobilu i na počítači.">
+<meta name="theme-color" content="#0a0f26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="config.js"></script>
+<script src="games.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="about">
+<main class="page">
+ <div data-lang-only="cs">
+  <span class="eyebrow">BrosWars Studio</span>
+  <h1>O nás</h1>
+  <p>Jsme BrosWars Studio – malé české herní studio. Děláme hry, které se dají hrát hned: žádné stahování, žádná registrace, jedno klepnutí a jsi v bitvě. Všechny naše hry běží přímo v prohlížeči na mobilu, tabletu i počítači.</p>
+  <p>Máme rádi hrady, rytíře, zlato a drahokamy – a hlavně hry, u kterých se dá zapomenout na čas. Na BrosWars Games najdeš všechny naše hry na jednom místě.</p>
+  <h2>Naše hry</h2>
+  <ul id="gameList"></ul>
+  <h2 id="kontakt">Kontakt</h2>
+  <div class="card-ish"><p>Máš nápad, našel jsi chybu nebo chceš spolupracovat? Napiš nám:</p>
+   <p class="mail"><code class="mailaddr"></code> <button class="btn btn-ghost copy" type="button">Zkopírovat</button></p></div>
+ </div>
+ <div data-lang-only="en" hidden>
+  <span class="eyebrow">BrosWars Studio</span>
+  <h1>About us</h1>
+  <p>We are BrosWars Studio – a small Czech game studio. We make games you can play right away: no download, no sign-up, one tap and you are in the battle. All our games run right in the browser on mobile, tablet and desktop.</p>
+  <p>We love castles, knights, gold and gems – and above all games that make you forget the time. BrosWars Games has all our games in one place.</p>
+  <h2>Our games</h2>
+  <ul id="gameListEn"></ul>
+  <h2>Contact</h2>
+  <div class="card-ish"><p>Got an idea, found a bug or want to work with us? Write to us:</p>
+   <p class="mail"><code class="mailaddr"></code> <button class="btn btn-ghost copy" type="button">Copy</button></p></div>
+ </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var B=window.BW, mail=(B.CFG.contactEmail||'');
+  document.querySelectorAll('.mailaddr').forEach(function(e){e.textContent=mail;});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var done=function(){B.toast(B.lang==='cs'?'Zkopírováno':'Copied');};if(navigator.clipboard)navigator.clipboard.writeText(mail).then(done,function(){});});});
+  var li=function(){return B.GAMES.map(function(g){return '<li><a href="'+B.url(g)+'">'+B.esc(g.title)+'</a> – '+B.esc(B.gt(g,'short'))+'</li>';}).join('');};
+  var fill=function(){document.getElementById('gameList').innerHTML=li();document.getElementById('gameListEn').innerHTML=li();};
+  fill(); document.addEventListener('bw:lang',fill);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+Zvukové efekty v této složce (kromě bitva_dav.mp3, který je z nich smíchaný)
+pocházejí ze hry 0 A.D.:
+
+  Copyright (C) Wildfire Games – https://www.wildfiregames.com/
+  Licence: Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0)
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+Soubory byly zkráceny, převedeny do MP3 a hlasitostně vyrovnány.
+bitva_dav.mp3 je odvozené dílo (mix těchto zvuků) a podléhá stejné licenci CC BY-SA 3.0.
+
+Válečné pokřiky (cry_0.mp3 – cry_11.mp3)
+  Zdroj: knihovna ElevenLabs Sound Effects – https://elevenlabs.io/sound-effects
+  (stránky „War Cry“, „Battle Cry“ a „Medieval Battle“). Podle ElevenLabs jsou zvuky
+  royalty free a smí se použít v komerčních projektech; bezplatné použití vyžaduje
+  uvedení zdroje elevenlabs.io (uvedeno v Profilu hry).
+  Povely: „Charge!“, „Advance!“, „For honor!“, „Stand and fight!“, „To victory!“,
+  „We shall not falter!“, „Together we rise!“, „Fight for our land!“ + bojový řev.
+  Úpravy: ořez, zdvojení hlasu, podklad řevu armády, vyrovnání hlasitosti.
+
+Hudba do bitev: „Battle“ – Wolfgang_ (OpenGameArt.org), licence CC0 1.0 (public domain).
+https://opengameart.org/content/battle-theme-0
+
+České válečné pokřiky (cry_cs_0.mp3 – cry_cs_15.mp3)
+  Hlasy: ElevenLabs Text to Speech (hlasy „Zdeněk – Strong and Deep“ a „Jakub – Deep manly movie“),
+  řev armády: ElevenLabs Sound Effects. Povely: „Do útoku!“, „Vpřed!“, „Za krále!“, „Za čest!“,
+  „Stůjte a bojujte!“, „K vítězství!“, „Nepovolíme!“, „Za naši zem!“.
+  Úpravy: ořez, zdvojení hlasu, ozvěna, podklad řevu armády, vyrovnání hlasitosti.

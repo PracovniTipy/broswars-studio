@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://broswarsstudio.chatnelo.com/sitemap.xml
+
+Sitemap: https://broswarsstudio.chatnelo.com/hry/sitemap.xml
