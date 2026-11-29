@@ -344,3 +344,8 @@ html.lock,html.lock body{overflow:hidden}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* dokud není AdSense, místa pro reklamu se vůbec neukazují */
+.no-ads .ad{display:none!important}
+.no-ads .play-grid{grid-template-columns:minmax(0,1fr)!important}
+.no-ads .play-grid>aside{display:none}
