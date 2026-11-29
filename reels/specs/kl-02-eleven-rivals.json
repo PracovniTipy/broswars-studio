@@ -1,0 +1,24 @@
+{
+ "theme": {
+  "bg": "#0b1424",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#1d4f8f 0%,#0f2342 55%,#060b16 100%)",
+  "fg": "#ffffff",
+  "mut": "#c8d6ea",
+  "accent": "#ffc23d",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {"src": "../assets/music/drive.mp3", "ss": 12},
+ "scenes": [
+  {"type": "hook", "bg": "../assets/img/kl-feature.jpg", "dur": 2.2, "kicker": "Challenge", "text": "*11* rivals. *1* winner.", "size": 112, "y": 1150, "center": true, "anim": "slam"},
+  {"type": "clip", "src": "../assets/clips/kl_race.mp4", "ss": 0.1, "dur": 2.8, "kicker": "Race", "text": "*Drift* every corner 💨", "size": 96, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.25, "anim": "rise"},
+  {"type": "clip", "src": "../assets/clips/kl_race.mp4", "ss": 3.0, "dur": 2.6, "kicker": "Race", "text": "Hit the *turbo* 🚀", "size": 96, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.25, "anim": "rise"},
+  {"type": "clip", "src": "../assets/clips/kl_battle.mp4", "ss": 2.5, "dur": 2.6, "kicker": "Or fight", "text": "Smash them in *Battle* ⚔️", "size": 96, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.25, "anim": "rise"},
+  {"type": "list", "dur": 3.2, "kicker": "Between races", "text": "Build your *kart*", "size": 118, "y": 330, "listY": 720, "items": [
+    {"i": "🔧", "t": "Garage upgrades & skins"},
+    {"i": "📅", "t": "Daily quests & rewards"},
+    {"i": "🏆", "t": "67 achievements"}
+  ]},
+  {"type": "cta", "dur": 3.0, "head": "Can you take *1st*?", "size": 110, "pill": "Free · itch.io · Web", "foot": "Comment your best place 👇", "cardY": 420, "art": "../assets/img/kl-feature.jpg"}
+ ]
+}
