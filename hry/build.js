@@ -69,6 +69,13 @@ write('ads.txt', pub ? `google.com, pub-${pub[1]}, DIRECT, f08c47fec0942fa0\n` :
 // verze offline mezipaměti
 const h = crypto.createHash('sha1');
 for (const f of ['config.js', 'games.js', 'index.html', 'assets/style.css', 'assets/app.js', 'assets/home.js', 'assets/play.js']) h.update(read(f));
+/* BUSTV: verze k odkazům na skripty a styly, aby prohlížeč nikdy nemíchal starý a nový kód */
+{
+  const v = h.copy().digest('hex').slice(0, 8);
+  const htmls = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'offline.html', '404.html', 'hra/_template.html', ...GAMES.map(g => `hra/${g.id}/index.html`)];
+  const re = /((?:config|games|app|home|play|style|three\.min)\.(?:js|css))(?:\?v=[0-9a-f]+)?(["'])/g;
+  for (const f of htmls) { try { const t = read(f); write(f, t.replace(re, `$1?v=${v}$2`)); } catch (e) {} }
+}
 write('sw.js', read('sw.js').replace(/const VERSION = '[^']*';/, `const VERSION = 'bwg-${h.digest('hex').slice(0, 10)}';`));
 
 if (!SITE || /example/.test(SITE)) W('v config.js nastav siteUrl na skutečnou adresu webu (teď: ' + (SITE || 'prázdné') + ')');

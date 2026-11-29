@@ -172,7 +172,7 @@
     $('#topRow').innerHTML = played.length ? rows(played, true, g => st[g.id].plays + ' × ' + t('plays')) : `<div class="empty">${esc(t('none'))}</div>`;
   }
 
-  function render() { featured(); filters(); grid(); lists(); B().applyI18n(); front = -1; }
+  function render() { for (const f of [featured, filters, grid, lists]) { try { f(); } catch (e) { console.error(e); } } B().applyI18n(); front = -1; }
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.BW) return;
     ticker(); ring(); render(); emblem();
