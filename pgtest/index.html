@@ -435,27 +435,38 @@ input[type=range]{width:100%;accent-color:#ffd34d}
       if (B && B.storage) { clearTimeout(stT); stT = setTimeout(function () { try { var r = B.storage.set(k, v); if (r && r.catch) r.catch(function () {}); } catch (e) {} }, 800); }
     } };
     S.init = function () {
-      return window.bridge.initialize().then(function () {
-        B = window.bridge;
-        while (q.length) { try { B.platform.sendMessage(q.shift()); } catch (e) {} }
-        /* rewarded */
-        B.advertisement.on(B.EVENT_NAME.REWARDED_STATE_CHANGED, function (st) {
-          if (!rw) return;
-          if (st === 'opened') { try { rw.adStarted && rw.adStarted(); } catch (e) {} }
-          else if (st === 'rewarded') rw.ok = true;
-          else if (st === 'closed' || st === 'failed') { var c = rw; rw = null; setTimeout(function () { try { if (c.ok) c.adFinished && c.adFinished(); else c.adError && c.adError(); } catch (e) {} }, 200); }
-        });
-        B.advertisement.on(B.EVENT_NAME.INTERSTITIAL_STATE_CHANGED, function (st) {
-          if (!cur) return;
-          if (st === 'opened') { try { cur.adStarted && cur.adStarted(); } catch (e) {} }
-          else if (st === 'closed' || st === 'failed') { var f = cur.done; cur = null; f(); }
-        });
-        /* pauza / ztlumení z platformy */
-        if (B.EVENT_NAME.PAUSE_STATE_CHANGED) B.game.on(B.EVENT_NAME.PAUSE_STATE_CHANGED, function () {});
-        /* postup přes Playgama Bridge storage (podmínka katalogu) */
-        if (B.storage) return Promise.resolve(B.storage.get('ck_save')).then(function (v) {
-          if (v) { try { ls.setItem('ck_save', typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} }
-        }).catch(function () {});
+      return new Promise(function (res) {
+        var done = false, fin = function () { if (!done) { done = true; res(); } };
+        setTimeout(fin, 8000);
+        var p; try { p = window.bridge.initialize(); } catch (e) { console.warn('[KL] bridge init', e); return fin(); }
+        Promise.resolve(p).then(function () {
+          B = window.bridge;
+          while (q.length) { try { B.platform.sendMessage(q.shift()); } catch (e) {} }
+          try {
+            B.advertisement.on(B.EVENT_NAME.REWARDED_STATE_CHANGED, function (st) {
+              if (!rw) return;
+              if (st === 'opened') { try { rw.adStarted && rw.adStarted(); } catch (e) {} }
+              else if (st === 'rewarded') rw.ok = true;
+              else if (st === 'closed' || st === 'failed') { var c = rw; rw = null; setTimeout(function () { try { if (c.ok) c.adFinished && c.adFinished(); else c.adError && c.adError(); } catch (e) {} }, 200); }
+            });
+          } catch (e) { console.warn('[KL] rewarded hook', e); }
+          try {
+            B.advertisement.on(B.EVENT_NAME.INTERSTITIAL_STATE_CHANGED, function (st) {
+              if (!cur) return;
+              if (st === 'opened') { try { cur.adStarted && cur.adStarted(); } catch (e) {} }
+              else if (st === 'closed' || st === 'failed') { var f = cur.done; cur = null; f(); }
+            });
+          } catch (e) { console.warn('[KL] interstitial hook', e); }
+          /* postup přes Playgama Bridge storage (podmínka katalogu) */
+          var sp = null;
+          try { if (B.storage && B.storage.get) sp = B.storage.get('ck_save'); } catch (e) { console.warn('[KL] storage get', e); }
+          if (!sp) return fin();
+          setTimeout(fin, 3000);
+          Promise.resolve(sp).then(function (v) {
+            if (v) { try { ls.setItem('ck_save', typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} }
+            fin();
+          }, fin);
+        }, function (e) { console.warn('[KL] bridge init rejected', e); fin(); });
       });
     };
     var rw = null;
@@ -521,4 +532,3 @@ input[type=range]{width:100%;accent-color:#ffd34d}
 <script src="first.js"></script>
 </body>
 </html>
-<script>/* TEST ONLY */addEventListener('keydown',function(e){if(e.code==='KeyJ'){console.log('[KLTEST] requestAd midgame');CrazyGames.SDK.ad.requestAd('midgame',{adStarted:function(){console.log('[KLTEST] started')},adFinished:function(){console.log('[KLTEST] finished')},adError:function(x){console.log('[KLTEST] error',x)}})}if(e.code==='KeyK'){CrazyGames.SDK.ad.requestAd('rewarded',{adStarted:function(){console.log('[KLTEST] rw started')},adFinished:function(){console.log('[KLTEST] rw finished')},adError:function(x){console.log('[KLTEST] rw error',x)}})}});</script>
