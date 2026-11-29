@@ -14,32 +14,35 @@
     const B = window.BW, { t, gt, esc, I, badges, card, ROOT } = B;
     const main = $('#play');
     if (!G) {
-      main.innerHTML = `<div class="page" style="text-align:center"><h1>${esc(t('notFound'))}</h1><p>${esc(t('notFoundP'))}</p><p><a class="btn btn-gold" href="${ROOT}index.html#hry">${I.back}<span>${esc(t('back'))}</span></a></p></div>`;
+      main.innerHTML = `<div class="page" style="text-align:center"><h1>${esc(t('notFound'))}</h1><p>${esc(t('notFoundP'))}</p><p><a class="btn btn-solid" href="${ROOT}index.html#hry">${I.left}<span>${esc(t('back'))}</span></a></p></div>`;
       return;
     }
     document.title = G.title + ' – ' + (B.lang === 'cs' ? 'hraj zdarma' : 'play free') + ' | BrosWars Games';
     const others = B.GAMES.filter(g => g.id !== G.id).sort((a, b) => (b.cat.some(c => G.cat.includes(c)) - a.cat.some(c => G.cat.includes(c)))).slice(0, 4);
     const keepStage = started && $('#stage');
     const stageHTML = keepStage ? '' : `<div class="stage ${G.orient}" id="stage">
-          <div class="loader" id="loader"><div class="ring"></div><p data-i18n="loading"></p></div>
+          <div class="loader" id="loader" style="background:radial-gradient(circle,rgba(4,6,12,.55),rgba(4,6,12,.92) 75%),url('${new URL(B.cover(G, '-hd'), location.href).href}') center/cover"><div class="orb"></div><img src="${ROOT}assets/emblem-sm.png" alt=""><p class="mono" data-i18n="loading"></p></div>
           <button class="fs-exit" id="fsExit" type="button" data-i18n-aria="exitFs">${I.fsx}</button>
-          <div class="rotate-in" id="rotate"><div><div class="phone"></div><h2 data-i18n="rotateT"></h2><p data-i18n="rotateP"></p><button class="btn btn-gold" id="rotFs" type="button">${I.fs}<span data-i18n="fullscreen"></span></button></div></div>
+          <div class="rotate-in" id="rotate"><div><div class="phone"></div><h2 data-i18n="rotateT"></h2><p data-i18n="rotateP"></p><button class="btn btn-volt" id="rotFs" type="button">${I.fs}<span data-i18n="fullscreen"></span></button></div></div>
         </div>`;
-    const html = `<div class="wrap play-top">
-      <div class="crumbs"><a class="btn btn-ghost btn-ico" href="${ROOT}index.html#hry" data-i18n-aria="back">${I.back}</a><h1>${esc(G.title)}</h1></div>
+    const idx = B.GAMES.indexOf(G);
+    const html = `<div class="wrap cockpit">
+      <div class="crumbs"><a class="btn btn-line btn-ico" href="${ROOT}index.html#hry" data-i18n-aria="back">${I.left}</a>
+        <div class="t"><span class="mono"><a href="${ROOT}index.html#hry" data-i18n="games"></a> / ${B.num(idx)} · ${G.cat.map(c => esc(t(c))).join(' · ')}</span><h1>${esc(G.title)}</h1></div></div>
       <div class="play-grid"><div>
-        <div class="stage-wrap" id="stageWrap">${stageHTML}</div>
-        <div class="stage-bar"><a class="btn btn-ghost" href="${ROOT}index.html#hry">${I.back}<span data-i18n="back"></span></a><span class="grow"></span>
-          <button class="btn btn-ghost btn-ico" id="reload" type="button" data-i18n-aria="reload" title="${esc(t('reload'))}">${I.reload}</button>
-          <button class="btn btn-ghost" id="share" type="button">${I.share}<span data-i18n="share"></span></button>
-          <button class="btn btn-gold" id="fs" type="button">${I.fs}<span data-i18n="fullscreen"></span></button></div>
+        <div class="hudbar mono"><div class="l"><span class="live" data-i18n="live"></span><span>${esc(t(G.orient))}</span><span>${esc(t('free'))} · ${esc(t('inBrowser'))}</span></div><span>BrosWars Games</span></div>
+        <div class="frame"><div class="stage-wrap" id="stageWrap">${stageHTML}</div></div>
+        <div class="controls"><a class="btn btn-line" href="${ROOT}index.html#hry">${I.left}<span data-i18n="back"></span></a><span class="grow"></span>
+          <button class="btn btn-line btn-ico" id="reload" type="button" data-i18n-aria="reload" title="${esc(t('reload'))}">${I.reload}</button>
+          <button class="btn btn-line" id="share" type="button">${I.share}<span data-i18n="share"></span></button>
+          <button class="btn btn-volt" id="fs" type="button">${I.fs}<span data-i18n="fullscreen"></span></button></div>
         <div class="ad ad-under" data-slot="underGame"></div>
-        <div class="about-game">
-          <div class="panel"><h2>${I.spark}<span data-i18n="aboutGame"></span></h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${badges(G)}${G.cat.map(c => `<span class="tag cat">${esc(t(c))}</span>`).join('')}<span class="tag orient">${esc(t(G.orient))}</span></div><p>${esc(gt(G, 'long'))}</p></div>
-          <div class="panel"><h2>${I.puzzle}<span data-i18n="controls"></span></h2><p class="keys">${esc(gt(G, 'ctrl'))}</p></div>
+        <div class="info-grid">
+          <div class="panel"><span class="mono" data-i18n="aboutGame"></span><h2>${esc(G.title)}</h2><div class="pills">${badges(G)}${G.cat.map(c => `<span class="pill cat">${esc(t(c))}</span>`).join('')}<span class="pill cat">${esc(t(G.orient))}</span></div><p>${esc(gt(G, 'long'))}</p></div>
+          <div class="panel"><span class="mono" data-i18n="controls"></span><h2 data-i18n="controls"></h2><p>${esc(gt(G, 'ctrl'))}</p></div>
         </div>
       </div><aside><div class="ad ad-side" data-slot="sidebar"></div></aside></div>
-      <section><div class="sh"><h2 data-i18n="like"></h2></div><div class="grid">${others.map(g => card(g)).join('')}</div></section></div>`;
+      <section class="sec" style="padding-top:clamp(60px,8vw,100px)"><div class="sh"><div><span class="mono tag idx" data-i18n="likeTag"></span><h2 data-i18n-html="like"></h2></div></div><div class="grid">${others.map(g => card(g)).join('')}</div></section></div>`;
     if (keepStage) { const st = $('#stage'); main.innerHTML = html; $('#stageWrap').appendChild(st); } else main.innerHTML = html;
     B.applyI18n(main); B.tilt(main); B.fillSlots(main); bind();
     document.body.classList.toggle('need-landscape', G.orient === 'landscape');

@@ -1,144 +1,181 @@
-/* BrosWars Games – hlavní stránka */
+/* BrosWars Games – hlavní stránka: chromový znak (WebGL), 3D kruh her, katalog, žebříčky */
 (function () {
   'use strict';
-  const B = () => window.BW;
   const $ = s => document.querySelector(s);
-  const NS = 'http://www.w3.org/2000/svg';
+  const B = () => window.BW;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let filter = 'all';
 
-  /* ---------- živá scéna: hvězdy, cimbuří, jiskry ---------- */
-  function scene() {
-    const stars = $('#stars'); let s = '';
-    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < 90; i++) { const x = rnd() * 1600, y = rnd() * 460, r = rnd() * 1.6 + .4; s += `<circle class="star" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" style="animation-delay:${(-rnd() * 3).toFixed(2)}s;animation-duration:${(2 + rnd() * 3).toFixed(2)}s"/>`; }
-    stars.innerHTML = s;
-    const row = (el, x0, x1, y) => { let h = ''; for (let x = x0; x <= x1 - 22; x += 38) h += `<use href="#crenel" x="${x}" y="${y}"/>`; el.innerHTML = h; };
-    row($('#crenRow'), 430, 1170, 562); row($('#crenFront'), 532, 1068, 617);
-    embers();
-  }
-  function embers() {
-    const cv = $('#embers'); if (!cv || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    const ctx = cv.getContext('2d'); let W, H, dpr, ps = [], run = true;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  /* ================= WebGL chromový znak BrosWars ================= */
+  function emblem() {
+    const cv = $('#gl'), fb = $('#glFallback');
+    const fail = () => { if (fb) fb.hidden = false; };
+    if (!window.THREE) return fail();
+    const T = window.THREE;
+    const SMALL = Math.min(innerWidth, innerHeight) < 760 || matchMedia('(pointer:coarse)').matches;
+    let R; try { R = new T.WebGLRenderer({ canvas: cv, antialias: !SMALL, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return fail(); }
+    R.setClearColor(0x04060c, 1); R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+    const S = new T.Scene(), C = new T.PerspectiveCamera(35, 1, .1, 200); C.position.set(0, 0, 7.2);
+    // studiové prostředí namalované na plátno
+    const ec = document.createElement('canvas'); ec.width = 1024; ec.height = 512; const x = ec.getContext('2d'); x.scale(.5, .5);
+    const g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#0b1020'); g.addColorStop(.5, '#020308'); g.addColorStop(1, '#232a38'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
+    function strip(cx, cy, w, h, c, a) { const m = Math.max(w, h), gr = x.createRadialGradient(cx, cy, 0, cx, cy, m); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = a; x.fillStyle = gr; x.save(); x.translate(cx, cy); x.scale(w / m, h / m); x.translate(-cx, -cy); x.beginPath(); x.arc(cx, cy, m, 0, 7); x.fill(); x.restore(); x.globalAlpha = 1; }
+    strip(1024, 250, 700, 60, '#ffffff', 1); strip(1024, 90, 1100, 70, '#ffffff', 1); strip(120, 520, 160, 420, '#ffffff', 1); strip(1930, 520, 160, 420, '#ffffff', 1); strip(300, 420, 180, 260, '#ffffff', .9); strip(1750, 400, 200, 300, '#dfe9ff', .85);
+    strip(1024, 505, 1500, 26, '#f4f8ff', 1); strip(1024, 548, 1500, 14, '#3ea2ff', .22); strip(600, 700, 500, 80, '#1d4fff', .1); strip(1024, 820, 1800, 120, '#8f9bb3', .55);
+    const et = new T.CanvasTexture(ec); et.mapping = T.EquirectangularReflectionMapping; et.encoding = T.sRGBEncoding;
+    const pm = new T.PMREMGenerator(R); S.environment = pm.fromEquirectangular(et).texture; et.dispose(); pm.dispose();
+    // znak BrosWars – střepy vytažené do 3D (vlevo kámen, vpravo modrý chrom)
+    const SH = {
+      stone: [[[100,240],[215,165],[215,238],[255,214],[255,122],[355,52],[350,300],[255,350],[255,386],[100,276]],[[145,328],[253,405],[253,462],[145,527]],[[8,655],[255,466],[255,580],[320,630],[320,722],[210,655]],[[300,366],[330,345],[345,356],[345,640],[300,582]]],
+      chrome: [[[385,170],[560,272],[560,375],[475,432],[420,397],[480,350],[480,328],[385,272]],[[375,372],[570,505],[570,578],[345,722],[345,648],[360,640],[360,615],[410,585],[470,548],[470,532],[375,470]]]
+    };
+    const K = 2.5 / 672;
+    const shp = pts => { const sh = new T.Shape(); pts.forEach((q, i) => { const X = (q[0] - 290) * K, Y = -(q[1] - 386) * K; i ? sh.lineTo(X, Y) : sh.moveTo(X, Y); }); sh.closePath(); return sh; };
+    function stoneTex() {
+      const c = document.createElement('canvas'); c.width = c.height = 512; const gg = c.getContext('2d');
+      gg.fillStyle = '#9aa1ac'; gg.fillRect(0, 0, 512, 512);
+      const id = gg.getImageData(0, 0, 512, 512), d = id.data; for (let i = 0; i < d.length; i += 4) { const v = (Math.random() - .5) * 46; d[i] += v; d[i + 1] += v; d[i + 2] += v * 1.05; } gg.putImageData(id, 0, 0);
+      gg.strokeStyle = 'rgba(30,34,44,.55)'; gg.lineWidth = 1; for (let i = 0; i < 24; i++) { let a = Math.random() * 512, b = Math.random() * 512; gg.beginPath(); gg.moveTo(a, b); for (let k = 0; k < 8; k++) { a += (Math.random() - .5) * 40; b += (Math.random() - .5) * 40; gg.lineTo(a, b); } gg.stroke(); }
+      const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1.6, 1.6); t.encoding = T.sRGBEncoding; return t;
+    }
+    const st = stoneTex();
+    const mStone = new T.MeshStandardMaterial({ color: 0xdfe4ec, map: st, bumpMap: st, bumpScale: .035, roughness: .82, metalness: .18, envMapIntensity: 1.1 });
+    const mEdge = new T.MeshStandardMaterial({ color: 0xf4f7fc, metalness: 1, roughness: .12, envMapIntensity: 2.4 });
+    const mChrome = SMALL ? new T.MeshStandardMaterial({ color: 0xf3f6fa, metalness: .92, roughness: .16, envMapIntensity: 3.6 }) : new T.MeshPhysicalMaterial({ color: 0xf3f6fa, metalness: .92, roughness: .2, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 3.4 });
+    const grp = new T.Group(), pivot = new T.Group(); pivot.add(grp); S.add(pivot);
+    const ext = { depth: .26, bevelEnabled: true, bevelThickness: .05, bevelSize: .028, bevelSegments: SMALL ? 3 : 5, curveSegments: 2 };
+    const shards = [];
+    SH.stone.forEach((p, i) => { const m = new T.Mesh(new T.ExtrudeGeometry(shp(p), ext), [mStone, mEdge]); m.position.z = -.13 + (i % 2) * .05; grp.add(m); shards.push(m); });
+    SH.chrome.forEach((p, i) => { const m = new T.Mesh(new T.ExtrudeGeometry(shp(p), ext), mChrome); m.position.z = -.08 + i * .04; grp.add(m); shards.push(m); });
+    // rozlet střepů na začátku → složení znaku
+    shards.forEach((m, i) => { m.userData.o = m.position.clone(); m.userData.d = new T.Vector3((Math.random() - .5) * 6, (Math.random() - .5) * 5, 2 + Math.random() * 3); m.userData.r = (Math.random() - .5) * 3; });
+    // elektrická záře
+    const hc = document.createElement('canvas'); hc.width = hc.height = 256; const hx = hc.getContext('2d'); const hg = hx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    hg.addColorStop(0, 'rgba(90,180,255,.85)'); hg.addColorStop(.35, 'rgba(40,120,255,.35)'); hg.addColorStop(1, 'rgba(0,0,0,0)'); hx.fillStyle = hg; hx.fillRect(0, 0, 256, 256);
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(hc), blending: T.AdditiveBlending, depthWrite: false, transparent: true })); halo.scale.set(6.5, 6.5, 1); halo.position.z = -1.2; pivot.add(halo);
+    const rim = new T.PointLight(0x3ea2ff, 6, 12); rim.position.set(-2.5, 1.5, -1.5); S.add(rim);
+    const key = new T.PointLight(0xffffff, 2.2, 14); key.position.set(2.5, 2, 4); S.add(key);
+    // hvězdy + stoupající jiskry
+    function pts(n, spread, size, col, op) {
+      const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = (Math.random() - .5) * spread; a[i * 3 + 1] = (Math.random() - .5) * spread * .6; a[i * 3 + 2] = -Math.random() * 60 - 2; }
+      const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(a, 3));
+      const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sx = sc.getContext('2d'); const sg = sx.createRadialGradient(32, 32, 0, 32, 32, 32); sg.addColorStop(0, '#fff'); sg.addColorStop(.3, 'rgba(255,255,255,.6)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); sx.fillStyle = sg; sx.fillRect(0, 0, 64, 64);
+      const p = new T.Points(bg, new T.PointsMaterial({ size, map: new T.CanvasTexture(sc), color: col, transparent: true, opacity: op, depthWrite: false, blending: T.AdditiveBlending })); S.add(p); return p;
+    }
+    const stars = pts(SMALL ? 1600 : 3200, 90, SMALL ? .2 : .16, 0xdfe9ff, .9), sparks = pts(SMALL ? 120 : 220, 14, .09, 0x3ea2ff, 1);
+    const sp = sparks.geometry.attributes.position.array; for (let i = 2; i < sp.length; i += 3) sp[i] = -Math.random() * 6;
+    let W = 0, H = 0, mx = 0, my = 0, tx = 0, ty = 0, vis = true;
+    function size() { W = cv.clientWidth; H = cv.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.25 : 1.5)); R.setSize(W, H, false); C.aspect = W / H; C.updateProjectionMatrix(); const port = W / H < .8; const s = port ? Math.min(.9, (W / H) * .95) : .74; pivot.scale.setScalar(Math.max(.6, s)); pivot.position.y = port ? 1.1 : 1.32; }
     size(); addEventListener('resize', size);
-    const N = W < 600 ? 34 : 70;
-    const spawn = p => { p.x = W * (.3 + Math.random() * .4) + (Math.random() - .5) * W * .3; p.y = H * (.75 + Math.random() * .25); p.vx = (Math.random() - .5) * .3; p.vy = -(.35 + Math.random() * .9); p.life = 0; p.max = 200 + Math.random() * 260; p.r = .8 + Math.random() * 2.2; p.h = 30 + Math.random() * 25; return p; };
-    for (let i = 0; i < N; i++) { const p = spawn({}); p.life = Math.random() * p.max; ps.push(p); }
-    const io = new IntersectionObserver(e => { run = e[0].isIntersecting; if (run) loop(); }); io.observe(cv);
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(cv);
+    const t0 = performance.now(); let raf = 0;
     function loop() {
-      if (!run) return;
-      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-      for (const p of ps) {
-        p.life++; p.x += p.vx + Math.sin((p.life + p.h) / 30) * .35; p.y += p.vy;
-        const a = Math.sin(Math.PI * p.life / p.max);
-        if (p.life > p.max || p.y < -10) spawn(p);
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `hsla(${p.h},100%,75%,${a})`); g.addColorStop(1, `hsla(${p.h},100%,50%,0)`);
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
-      }
-      requestAnimationFrame(loop);
+      cancelAnimationFrame(raf); if (!vis) return;
+      const t = (performance.now() - t0) / 1000;
+      const k = RM ? 1 : Math.min(1, t / 1.8), e = 1 - Math.pow(1 - k, 4);
+      shards.forEach(m => { const o = m.userData.o, d = m.userData.d; m.position.set(o.x + d.x * (1 - e), o.y + d.y * (1 - e), o.z + d.z * (1 - e)); m.rotation.z = m.userData.r * (1 - e); });
+      mx += (tx - mx) * .05; my += (ty - my) * .05;
+      grp.rotation.y = Math.sin(t * .45) * .32 + mx * .7; grp.rotation.x = my * .35 + Math.sin(t * .6) * .05; grp.position.y = Math.sin(t * 1.1) * .06;
+      halo.material.opacity = .75 + Math.sin(t * 2) * .2;
+      rim.position.x = Math.sin(t * .7) * 3; key.position.x = 2.5 + mx * 3;
+      const sy = Math.min(1, scrollY / innerHeight); pivot.position.z = -sy * 3; C.position.y = sy * 1.2;
+      stars.rotation.y = t * .01;
+      for (let i = 1; i < sp.length; i += 3) { sp[i] += .006; if (sp[i] > 4) sp[i] = -4; } sparks.geometry.attributes.position.needsUpdate = true;
+      R.render(S, C);
+      if (!RM) raf = requestAnimationFrame(loop);
     }
     loop();
   }
 
-  /* ---------- obsah ---------- */
+  /* ================= ticker ================= */
+  function ticker() {
+    const { GAMES, url, esc } = B();
+    const one = GAMES.map(g => `<a href="${url(g)}"><i></i>${esc(g.title)}</a>`).join('');
+    $('#ticker').innerHTML = one + one + one + one;
+  }
+
+  /* ================= 3D kruh her ================= */
+  let rot = 0, target = 0, drag = null, idle = 0, front = -1;
+  function ring() {
+    const { GAMES, url, cover, esc, t } = B();
+    const n = GAMES.length, el = $('#ring');
+    el.style.setProperty('--n', n);
+    el.innerHTML = GAMES.map((g, i) => `<a class="unit" href="${url(g)}" data-i="${i}" style="--i:${i}" draggable="false"><img src="${cover(g, '-tall')}" alt="${esc(g.title)}" loading="lazy" draggable="false"><div class="cap"><span class="mono">${g.cat.map(c => esc(t(c))).join(' · ')}</span><b>${esc(g.title)}</b></div></a>`).join('');
+    const step = 360 / n, stage = $('#ringStage');
+    const idxOf = r => ((Math.round(-r / step) % n) + n) % n;
+    function setNow(i) {
+      if (i === front) return; front = i; const g = GAMES[i];
+      el.querySelectorAll('.unit').forEach((u, k) => u.classList.toggle('front', k === i));
+      $('#ringNow').innerHTML = `<span class="mono">${B().num(i)} / ${B().num(n - 1)} · ${g.cat.map(c => esc(t(c))).join(' · ')}</span><b>${esc(g.title)}</b><p>${esc(B().gt(g, 'short'))}</p><a class="btn btn-volt" href="${url(g)}">${B().I.play}<span>${esc(t('play'))}</span></a>`;
+      $('#heroPlay').href = url(g);
+    }
+    function frame() {
+      if (!drag && !RM && performance.now() - idle > 3500) target -= .06;
+      rot += (target - rot) * (drag ? 1 : .08);
+      el.style.setProperty('--rot', rot + 'deg'); setNow(idxOf(rot));
+      requestAnimationFrame(frame);
+    }
+    const snap = () => { target = Math.round(target / step) * step; idle = performance.now(); };
+    $('#ringPrev').onclick = () => { target = Math.round(target / step) * step + step; idle = performance.now(); };
+    $('#ringNext').onclick = () => { target = Math.round(target / step) * step - step; idle = performance.now(); };
+    stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: target, moved: false }; stage.classList.add('drag'); idle = performance.now(); });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; target = drag.r + dx * .28; });
+    addEventListener('pointerup', () => { if (!drag) return; const m = drag.moved; drag = null; stage.classList.remove('drag'); snap(); if (m) stage.dataset.moved = '1'; setTimeout(() => delete stage.dataset.moved, 50); });
+    el.addEventListener('click', e => {
+      const u = e.target.closest('.unit'); if (!u) return;
+      if (stage.dataset.moved) { e.preventDefault(); return; }
+      const i = +u.dataset.i; if (i !== front) { e.preventDefault(); const d = ((i - front) % n + n) % n; target = Math.round(target / step) * step - (d <= n / 2 ? d : d - n) * step; idle = performance.now(); }
+    });
+    stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('#ringPrev').click(); if (e.key === 'ArrowRight') $('#ringNext').click(); });
+    stage.tabIndex = 0;
+    const fi = Math.max(0, GAMES.findIndex(g => g.featured)); target = rot = -fi * step;
+    frame();
+  }
+
+  /* ================= obsah ================= */
   function featured() {
     const { GAMES, gt, esc, url, cover, t, badges, I } = B();
     const g = GAMES.find(x => x.featured) || GAMES[0]; if (!g) return;
-    $('#feat').innerHTML = `<a class="feat" href="${url(g)}" style="--img:url('${new URL(cover(g, '-hd'), location.href).href}')"><div class="feat-in">
-      <div class="tags">${badges(g)}${g.cat.map(c => `<span class="tag cat">${esc(t(c))}</span>`).join('')}</div>
-      <h3>${esc(g.title)}</h3><p>${esc(gt(g, 'long'))}</p><span class="btn btn-gold">${I.play}<span>${esc(t('playFree'))}</span></span></div></a>`;
-    $('#heroPlay').href = url(g);
+    $('#feat').innerHTML = `<a class="feat" href="${url(g)}"><div class="art"><img src="${cover(g, '-hd')}" alt="${esc(g.title)}" loading="lazy"></div>
+      <div class="info"><div style="display:flex;gap:6px;flex-wrap:wrap">${badges(g)}${g.cat.map(c => `<span class="pill cat">${esc(t(c))}</span>`).join('')}</div>
+      <h3>${esc(g.title)}</h3><p>${esc(gt(g, 'long'))}</p>
+      <div class="specs"><div><span class="mono">${esc(t('category'))}</span><b>${esc(t(g.cat[0]))}</b></div><div><span class="mono">${esc(t('orientation'))}</span><b>${esc(t(g.orient))}</b></div><div><span class="mono">${esc(t('price'))}</span><b>${esc(t('free'))}</b></div></div>
+      <span class="btn btn-volt btn-big" style="justify-self:start">${I.play}<span>${esc(t('playFree'))}</span></span></div></a>`;
   }
   function filters() {
-    const { t, I } = B();
+    const { t, GAMES } = B();
     const cats = ['all', 'strategy', 'puzzle', 'action'];
-    $('#filters').innerHTML = cats.map(c => `<button type="button" data-f="${c}" aria-pressed="${c === filter}">${I[c]}<span>${t(c === 'all' ? 'allCat' : c)}</span></button>`).join('');
+    const cnt = c => c === 'all' ? GAMES.length : GAMES.filter(g => g.cat.includes(c)).length;
+    $('#filters').innerHTML = cats.map(c => `<button type="button" data-f="${c}" class="${c === filter ? 'on' : ''}">${t(c === 'all' ? 'allCat' : c)} <sup>${cnt(c)}</sup></button>`).join('');
     $('#filters').onclick = e => { const b = e.target.closest('button'); if (!b) return; filter = b.dataset.f; filters(); grid(); };
   }
   function grid() {
-    const { GAMES, card, tilt } = B();
+    const { GAMES, card, tilt, fillSlots } = B();
     const list = GAMES.filter(g => filter === 'all' || g.cat.includes(filter));
-    let h = '';
-    list.forEach((g, i) => { h += card(g); if (i === 3 && list.length > 4) h += '<div class="ad ad-grid" data-slot="grid"></div>'; });
-    $('#grid').innerHTML = h; tilt($('#grid')); B().fillSlots($('#grid'));
+    let h = ''; list.forEach((g, i) => { h += card(g); if (i === 3 && list.length > 4) h += '<div class="ad ad-grid" data-slot="grid"></div>'; });
+    $('#grid').innerHTML = h; tilt($('#grid')); fillSlots($('#grid'));
   }
-  function shelves() {
-    const { GAMES, card, stats, tilt, t } = B();
-    const st = stats();
-    // naposledy hrané
-    const recent = GAMES.filter(g => st[g.id] && st[g.id].last).sort((a, b) => st[b.id].last - st[a.id].last).slice(0, 8);
-    $('#naposledy').hidden = !recent.length; $('#recentRow').innerHTML = recent.map(g => card(g)).join('');
-    // nové
-    const fresh = [...GAMES].sort((a, b) => (b.added || '').localeCompare(a.added || '')).slice(0, 8);
-    $('#newRow').innerHTML = fresh.map(g => card(g)).join('');
-    // nejhranější (počet spuštění v tomto prohlížeči)
-    const played = GAMES.filter(g => (st[g.id] || {}).plays).sort((a, b) => st[b.id].plays - st[a.id].plays);
-    $('#topRow').innerHTML = played.length ? played.slice(0, 8).map((g, i) => card(g, { rank: i + 1 })).join('') : `<div class="empty">${t('none')}</div>`;
-    document.querySelectorAll('.shelf').forEach(s => tilt(s));
+  function rows(list, numbered, extra) {
+    const { url, cover, esc, gt, I } = B();
+    return list.map((g, i) => `<a class="row" href="${url(g)}"><span class="n">${String(i + 1).padStart(2, '0')}</span><img src="${cover(g)}" alt="" loading="lazy"><div style="min-width:0"><b>${esc(g.title)}</b><span>${esc(extra(g))}</span></div><span class="r">${I.right}</span></a>`).join('');
   }
-
-  /* ---------- mapa království (pohled shora) ---------- */
-  const POS = { 'castle-wars': [600, 150], 'castle-stack': [185, 320], 'kartlot': [300, 565], 'castle-blocks': [640, 575], 'crown-rush': [520, 370], 'castle-merge': [985, 215], 'castle-dimension': [955, 520] };
-  const SPARE = [[800, 390], [380, 180], [1090, 400], [140, 560], [800, 620], [260, 120], [1100, 610]];
-  function map() {
-    const { GAMES, esc, url, ROOT } = B();
-    let k = 0; const pts = GAMES.map(g => ({ g, p: POS[g.id] || SPARE[k++ % SPARE.length] }));
-    const order = [...pts].sort((a, b) => a.p[0] - b.p[0]);
-    const route = order.map((o, i) => (i ? 'L' : 'M') + o.p[0] + ' ' + o.p[1]).join(' ');
-    const pins = pts.map(({ g, p }) => `<a class="map-pin" href="${url(g)}" aria-label="${esc(g.title)}" transform="translate(${p[0]} ${p[1]})">
-        <circle r="54" fill="#4a2d12" opacity=".18" cy="8"/>
-        <g class="ring"><circle r="46" fill="#4a2d12"/><circle r="42" fill="url(#mGold)"/><clipPath id="c-${g.id}"><circle r="35"/></clipPath>
-        <image href="${ROOT}covers/${g.id}-icon.webp" x="-35" y="-35" width="70" height="70" clip-path="url(#c-${g.id})" preserveAspectRatio="xMidYMid slice"/>
-        <circle r="35" fill="none" stroke="#4a2d12" stroke-width="3"/></g>
-        <text class="lbl" y="76" text-anchor="middle">${esc(g.title.split(':')[0])}</text></a>`).join('');
-    $('#mapScroll').innerHTML = `<svg viewBox="0 0 1200 700" xmlns="${NS}" role="img" aria-label="Mapa">
-      <defs>
-        <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-        <radialGradient id="burn" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a3410" stop-opacity=".55"/></radialGradient>
-        <linearGradient id="mGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#b8650a"/></linearGradient>
-        <g id="mt"><path d="M-40 20 0-40 40 20z" fill="#b99766" stroke="#6b4420" stroke-width="3" stroke-linejoin="round"/><path d="M0-40 40 20H8z" fill="#9a774a"/><path d="M-13-20 0-40 13-20 6-24 0-16-6-24z" fill="#fff"/></g>
-        <g id="tr"><path d="M0-22 14 8H-14z" fill="#5f8a4a" stroke="#3b5a2a" stroke-width="2.5" stroke-linejoin="round"/><path d="M-2 8h4v7h-4z" fill="#6b4420"/></g>
-      </defs>
-      <rect width="1200" height="700" fill="#ecd7a6"/><rect width="1200" height="700" filter="url(#paper)"/>
-      <!-- moře -->
-      <path d="M0 0h300c-30 40-90 60-120 110S90 200 0 210z" fill="#8fb7c9" opacity=".75"/>
-      <g stroke="#5a8aa0" stroke-width="3" fill="none" opacity=".7"><path d="M30 60q12-10 24 0t24 0"/><path d="M110 120q12-10 24 0t24 0"/><path d="M40 160q12-10 24 0t24 0"/></g>
-      <g transform="translate(150 70)"><path d="M-26 8h52l-10 14h-32z" fill="#7a4a1a"/><path d="M0 6V-34" stroke="#6b4420" stroke-width="3"/><path d="M2-32 26 0H2z" fill="#f6e6c2" stroke="#6b4420" stroke-width="2"/></g>
-      <!-- řeka -->
-      <path d="M760 0c-20 80 40 120 10 190s-140 90-150 170 90 110 70 190-60 110-40 150" fill="none" stroke="#7fa8bd" stroke-width="22" stroke-linecap="round" opacity=".8"/>
-      <path d="M760 0c-20 80 40 120 10 190s-140 90-150 170 90 110 70 190-60 110-40 150" fill="none" stroke="#a9cbd8" stroke-width="8" stroke-linecap="round" opacity=".8"/>
-      <!-- hory na severu -->
-      <use href="#mt" x="470" y="120"/><use href="#mt" x="530" y="80"/><use href="#mt" x="690" y="95"/><use href="#mt" x="740" y="140" transform="scale(1)"/><use href="#mt" x="410" y="160"/>
-      <!-- sopka démonů -->
-      <g transform="translate(1060 150)"><path d="M-70 50-20-30h40l50 80z" fill="#8a5a3a" stroke="#4a2d12" stroke-width="3"/><path d="M-20-30h40l-8 18-12-8-10 10z" fill="#d1452a"/><path d="M-6-34c-10-20 6-30 0-50 14 14 20 30 6 50z" fill="#d1452a" opacity=".7"/></g>
-      <!-- portál -->
-      <g transform="translate(1050 560)"><ellipse rx="44" ry="18" fill="none" stroke="#8a5cc0" stroke-width="6"/><ellipse rx="30" ry="11" fill="#b48ae0" opacity=".6"/></g>
-      <!-- lesy -->
-      <g>${[[300,420],[330,440],[270,450],[310,470],[860,300],[890,320],[840,330],[880,610],[910,640],[120,440],[150,470],[95,470],[1120,300],[1150,330],[420,640],[450,660],[700,250],[730,270]].map(p => `<use href="#tr" x="${p[0]}" y="${p[1]}"/>`).join('')}</g>
-      <!-- aréna -->
-      <g transform="translate(300 640)"><ellipse rx="70" ry="26" fill="none" stroke="#6b4420" stroke-width="3" stroke-dasharray="8 6"/></g>
-      <!-- důl na drahokamy -->
-      <g transform="translate(720 640)"><path d="M-30 20a30 30 0 0 1 60 0z" fill="#6b4420"/><path d="M-6 8 0-2 6 8 0 14z" fill="#3fb0e8"/><path d="M14 12l5-8 5 8-5 5z" fill="#e8455a"/><path d="M-22 12l4-7 4 7-4 4z" fill="#3fbf6a"/></g>
-      <!-- město -->
-      <g transform="translate(430 330)" fill="#c99a62" stroke="#6b4420" stroke-width="2"><path d="M0 0h18v-14l9-8 9 8v14h18v-10l8-7 8 7V0"/><path d="M-30 6h16v-12l8-6 8 6v12"/></g>
-      <!-- cesta -->
-      <path class="path-anim" d="${route}" fill="none" stroke="#7a3a12" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-      <!-- růžice -->
-      <g transform="translate(1110 90)" opacity=".85"><circle r="34" fill="none" stroke="#6b4420" stroke-width="2"/><path d="M0-46 8-8 46 0 8 8 0 46-8 8-46 0-8-8z" fill="#c9a05a" stroke="#6b4420" stroke-width="2"/><path d="M0-46 8-8 0 0zM46 0 8 8 0 0zM0 46-8 8 0 0zM-46 0-8-8 0 0z" fill="#6b4420"/><text y="-52" text-anchor="middle" font-family="Lilita One" font-size="20" fill="#6b4420">N</text></g>
-      <!-- titulek -->
-      <g transform="translate(1060 668)"><path d="M-120-22h240l-14 22 14 22h-240l14-22z" fill="#b8323e" stroke="#6e0f22" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#ffe9b0">Regnum BrosWars</text></g>
-      ${pins}
-      <rect width="1200" height="700" fill="url(#burn)" pointer-events="none"/>
-    </svg>`;
+  function lists() {
+    const { GAMES, stats, card, tilt, t, esc } = B(); const st = stats();
+    const recent = GAMES.filter(g => (st[g.id] || {}).last).sort((a, b) => st[b.id].last - st[a.id].last).slice(0, 8);
+    $('#naposledy').hidden = !recent.length; $('#recentRow').innerHTML = recent.map(g => card(g)).join(''); tilt($('#recentRow'));
+    const fresh = [...GAMES].sort((a, b) => (b.added || '').localeCompare(a.added || '')).slice(0, 5);
+    const d = s => { const x = new Date(s); return isNaN(x) ? '' : x.toLocaleDateString(B().lang === 'cs' ? 'cs-CZ' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    $('#newRow').innerHTML = rows(fresh, true, g => d(g.added) + ' · ' + g.cat.map(c => t(c)).join(' · '));
+    const played = GAMES.filter(g => (st[g.id] || {}).plays).sort((a, b) => st[b.id].plays - st[a.id].plays).slice(0, 5);
+    $('#topRow').innerHTML = played.length ? rows(played, true, g => st[g.id].plays + ' × ' + t('plays')) : `<div class="empty">${esc(t('none'))}</div>`;
   }
 
-  function render() { featured(); filters(); grid(); shelves(); map(); B().applyI18n(); }
+  function render() { featured(); filters(); grid(); lists(); B().applyI18n(); front = -1; }
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.BW) return;
-    const n = document.getElementById('nGames'); if (n) n.textContent = B().GAMES.length;
-    scene(); render();
+    ticker(); ring(); render(); emblem();
     document.addEventListener('bw:lang', render);
-    addEventListener('pageshow', e => { if (e.persisted) shelves(); });
+    addEventListener('pageshow', e => { if (e.persisted) lists(); });
   });
 })();
