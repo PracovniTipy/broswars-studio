@@ -57,6 +57,21 @@ img{max-width:100%;display:block}
 .mono{font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:.14em;text-transform:uppercase}
 :focus-visible{outline:2px solid var(--volt);outline-offset:3px;border-radius:4px}
 
+
+/* ---------- games grid ---------- */
+.games{position:relative;z-index:2;padding-block:clamp(64px,10vw,140px);background:linear-gradient(180deg,var(--void),var(--void-2))}
+.games h2{font:800 var(--s2)/1 var(--f-display);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.games h2 em{font-style:italic;color:var(--volt)}
+.games .lead{color:var(--muted);max-width:60ch;margin:0 0 clamp(28px,4vw,48px)}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;max-width:1240px}
+.g-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(238,245,255,.03);min-width:0}
+.g-card .pic{aspect-ratio:4/3;background-size:cover;background-position:center}
+.g-card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.g-card b{font:700 var(--s1)/1.1 var(--f-display)}
+.g-card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.g-card .acts{display:flex;flex-wrap:wrap;gap:8px}
+.g-card .btn{padding:11px 16px;font-size:.88rem}
+
 /* ---------- header ---------- */
 header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;padding-block:14px;mix-blend-mode:normal;transition:background .4s}
 header.solid{background:rgba(4,6,12,.94)}
@@ -414,6 +429,18 @@ footer{position:relative;z-index:2;background:var(--void);border-top:1px solid v
     </div>
   </section>
 
+  <!-- 03 games -->
+  <section class="games gut" id="hry" data-sec="games">
+    <h2><span data-i18n="gmA">Our</span> <em data-i18n="gmB">games.</em></h2>
+    <p class="lead" data-i18n="gmP">Free to play in your browser – no download, on computer and phone.</p>
+    <div class="g-grid">
+      <div class="g-card"><div class="pic" style="background-image:url(img/cw-poster.webp)"></div><div class="body"><span class="mono" data-i18n="kGame">Strategy game</span><b>Castle WARS</b><p data-i18n="gCw">Castle versus castle. Build an army, hold the walls and break the enemy gate – Knights, Vikings and Samurai.</p><div class="acts"><a class="btn btn-solid" href="https://battlecastle.itch.io/castle-wars" target="_blank" rel="noopener" data-i18n="gPlay">Play free</a></div></div></div>
+      <div class="g-card"><div class="pic" style="background-image:url(img/cd-card.webp)"></div><div class="body"><span class="mono" data-i18n="kGame">Strategy game</span><b>Castle Dimension</b><p data-i18n="gCd">Tower defense meets army battles across magical worlds – forest, ice, poison and fire, each with its own boss.</p><div class="acts"><a class="btn btn-solid" href="castle-dimension/" target="_blank" rel="noopener" data-i18n="gPlay">Play free</a><a class="btn btn-line" href="https://www.crazygames.com/game/castle-dimension" target="_blank" rel="noopener">CrazyGames</a></div></div></div>
+      <div class="g-card"><div class="pic" style="background-image:url(img/cs-card.webp)"></div><div class="body"><span class="mono" data-i18n="kArc">Arcade game</span><b>Castle Stack</b><p data-i18n="gCs">One tap, one floor. Drop every block exactly on the one below and build the tallest tower you can.</p><div class="acts"><a class="btn btn-solid" href="castle-stack/" target="_blank" rel="noopener" data-i18n="gPlay">Play free</a><a class="btn btn-line" href="https://www.crazygames.com/game/castle-stack" target="_blank" rel="noopener">CrazyGames</a></div></div></div>
+      <div class="g-card"><div class="pic" style="background-image:url(img/kl-card.webp)"></div><div class="body"><span class="mono" data-i18n="kRace">Kart battle &amp; racing</span><b>Kartlot</b><p data-i18n="gKl">Medieval kart battles and races. Grab weapons, knock out your rivals and win the arena.</p><div class="acts"><a class="btn btn-solid" href="kartlot/" target="_blank" rel="noopener" data-i18n="gPlay">Play free</a><a class="btn btn-line" href="https://www.crazygames.com/game/kartlot" target="_blank" rel="noopener">CrazyGames</a></div></div></div>
+    </div>
+  </section>
+
   <!-- 04 -->
   <section class="chapter ch" id="chatnelo" data-sec="chatnelo">
     <div class="pin">
@@ -583,7 +610,7 @@ var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").mat
 var CS={
   navAsk:"Napiš nám",r0:"Studio",r1:"Arzenál",r4:"Životopis",r5:"Napiš nám",
   hudA:"Hry · AI nástroje",h1a:"Hraj naplno.",h1b:"Tvoř chytře.",hudB:"České studio her a AI nástrojů",hudC:"Hry · AI · Nástroje",cue:"Scrolluj dovnitř",
-  arsA:"Náš",arsB:"arzenál.",arsP:"Osm projektů, které tvoříme a provozujeme sami – od prvního nápadu po poslední řádek kódu.",kRace:"Motokáry: bitvy a závody",
+  gmA:"Naše",gmB:"hry.",gmP:"Zdarma v prohlížeči – bez stahování, na počítači i na mobilu.",gPlay:"Hrát zdarma",gCw:"Hrad proti hradu. Postav armádu, udrž hradby a prolom nepřátelskou bránu – Rytíři, Vikingové a Samurajové.",gCd:"Obrana věží a bitvy armád napříč kouzelnými světy – les, led, jed a oheň, každý se svým bossem.",gCs:"Jedno ťuknutí, jedno patro. Pokládej bloky přesně na sebe a postav co nejvyšší věž.",gKl:"Středověké bitvy a závody motokár. Seber zbraně, vyřaď soupeře a vyhraj arénu.",arsA:"Náš",arsB:"arzenál.",arsP:"Osm projektů, které tvoříme a provozujeme sami – od prvního nápadu po poslední řádek kódu.",kRace:"Motokáry: bitvy a závody",
   kGame:"Strategická hra",kArc:"Arkádová hra",kAi:"AI pro e-shopy",kFree:"Nástroj zdarma",tCv:"Životopis",kQr:"QR kódy za pár vteřin",arsF:"Scrollem otáčíš kruhem",
   cwTag:"Kapitola 01 · Castle WARS",cwH:"Postav<em>.</em> Ubraň<em>.</em> Dobij<em>.</em>",
   cwP:"Strategie hrad proti hradu. Postav armádu, udrž hradby, sešli blesky a prolom nepřátelskou bránu. Rytíři, Vikingové a Samurajové, každý národ s vlastními jednotkami.",
