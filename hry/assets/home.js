@@ -98,6 +98,7 @@
   /* ================= 3D kruh her ================= */
   let rot = 0, target = 0, drag = null, idle = 0, front = -1;
   function ring() {
+    if (!document.querySelector('#ring')) { const g = B().GAMES.find(x => x.featured) || B().GAMES[0]; if (g) $('#heroPlay').href = B().url(g); return; }
     const { GAMES, url, cover, esc, t } = B();
     const n = GAMES.length, el = $('#ring');
     el.style.setProperty('--n', n);

@@ -12,13 +12,13 @@
   /* ---------------- jazyk ---------------- */
   const DICT = {
     cs: {
-      games: 'Hry', arena: 'Aréna', about: 'O nás', studio: 'Studio',
+      games: 'Hry', arena: 'Aréna', boards: 'Žebříčky', about: 'O nás', studio: 'Studio',
       play: 'Hrát', playNow: 'Hrát hned', playFree: 'Hrát zdarma', allGames: 'Všechny hry',
       hudA: 'Herní aréna BrosWars', hudB: 'Zdarma · bez stahování · bez registrace',
       h1b: 'Games', lead: 'Všechny hry studia BrosWars na jednom místě. Jedno klepnutí a hraješ – na mobilu i na počítači.',
-      arenaTag: '01 · Arzenál her', arenaH: 'Vyber si <em>hru.</em>', arenaP: 'Otoč kruhem – tahem, kolečkem nebo šipkami. Hra vepředu se spustí jedním klepnutím.',
+      arenaTag: '02 · Arzenál her', arenaH: 'Vyber si <em>hru.</em>', arenaP: 'Otoč kruhem – tahem, kolečkem nebo šipkami. Hra vepředu se spustí jedním klepnutím.',
       featTag: '02 · Doporučená hra', featH: 'Dnes <em>v aréně.</em>',
-      allTag: '02 · Katalog', allH: 'Všechny <em>hry.</em>', allP: 'Strategie, hádanky i akce. Každá běží přímo v prohlížeči.', allCat: 'Vše',
+      allTag: '01 · Katalog', allH: 'Všechny <em>hry.</em>', allP: 'Strategie, hádanky i akce. Každá běží přímo v prohlížeči.', allCat: 'Vše',
       recentTag: 'Pokračuj', recentH: 'Naposledy <em>hrané.</em>',
       boardsTag: '03 · Žebříčky', fresh: 'Nové', freshP: 'Čerstvě z dílny studia.', top: 'Nejhranější', topP: 'Co na tomhle zařízení hraješ nejčastěji.',
       strategy: 'Strategie', puzzle: 'Puzzle', action: 'Akce',
@@ -36,13 +36,13 @@
       offline: 'Jsi offline', offlineP: 'Hry potřebují internet. Až se připojíš, pokračuj.', prev: 'Předchozí', next: 'Další'
     },
     en: {
-      games: 'Games', arena: 'Arena', about: 'About', studio: 'Studio',
+      games: 'Games', arena: 'Arena', boards: 'Charts', about: 'About', studio: 'Studio',
       play: 'Play', playNow: 'Play now', playFree: 'Play free', allGames: 'All games',
       hudA: 'BrosWars game arena', hudB: 'Free · no download · no sign-up',
       h1b: 'Games', lead: 'Every BrosWars Studio game in one place. One tap and you play – on mobile and desktop.',
-      arenaTag: '01 · Game arsenal', arenaH: 'Pick your <em>game.</em>', arenaP: 'Spin the ring – drag, scroll or use the arrows. The game in front starts with one tap.',
+      arenaTag: '02 · Game arsenal', arenaH: 'Pick your <em>game.</em>', arenaP: 'Spin the ring – drag, scroll or use the arrows. The game in front starts with one tap.',
       featTag: '02 · Featured game', featH: 'Today <em>in the arena.</em>',
-      allTag: '02 · Catalogue', allH: 'All <em>games.</em>', allP: 'Strategy, puzzles and action. Every one runs right in your browser.', allCat: 'All',
+      allTag: '01 · Catalogue', allH: 'All <em>games.</em>', allP: 'Strategy, puzzles and action. Every one runs right in your browser.', allCat: 'All',
       recentTag: 'Continue', recentH: 'Recently <em>played.</em>',
       boardsTag: '03 · Charts', fresh: 'New', freshP: 'Fresh from the studio workshop.', top: 'Most played', topP: 'What you play most on this device.',
       strategy: 'Strategy', puzzle: 'Puzzle', action: 'Action',
@@ -138,7 +138,7 @@
     const el = document.createElement('footer');
     el.innerHTML = `<div class="wrap"><div class="fgrid">
       <div><a class="brand" href="${ROOT}index.html"><img src="${ROOT}assets/emblem-sm.png" alt="" width="30" height="31"><b>BrosWars<span>GAMES</span></b></a><p data-i18n="footP"></p></div>
-      <div><h4 class="mono" data-i18n="fLinks"></h4><ul><li><a href="${ROOT}index.html#hry" data-i18n="games"></a></li><li><a href="${ROOT}index.html#arena" data-i18n="arena"></a></li><li><a href="${ROOT}about.html" data-i18n="about"></a></li><li><a href="${STUDIO}">BrosWars Studio</a></li></ul></div>
+      <div><h4 class="mono" data-i18n="fLinks"></h4><ul><li><a href="${ROOT}index.html#hry" data-i18n="games"></a></li><li><a href="${ROOT}about.html" data-i18n="about"></a></li><li><a href="${STUDIO}">BrosWars Studio</a></li></ul></div>
       <div><h4 class="mono" data-i18n="fInfo"></h4><ul><li><a href="${ROOT}about.html#kontakt" data-i18n="contact"></a></li><li><a href="${ROOT}privacy.html" data-i18n="privacy"></a></li><li><a href="${ROOT}terms.html" data-i18n="terms"></a></li><li><button type="button" id="cookieOpen" data-i18n="cookieSet"></button></li></ul></div>
       </div><div class="copy mono"><span>© ${new Date().getFullYear()} BrosWars Studio</span><span data-i18n="rights"></span></div></div>`;
     document.body.appendChild(el);

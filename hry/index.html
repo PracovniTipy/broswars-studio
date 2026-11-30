@@ -17,12 +17,12 @@
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/saira-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9fc1ac31">
-<script src="config.js?v=9fc1ac31"></script>
-<script src="games.js?v=9fc1ac31"></script>
-<script src="assets/vendor/three.min.js?v=9fc1ac31" defer></script>
-<script src="assets/app.js?v=9fc1ac31" defer></script>
-<script src="assets/home.js?v=9fc1ac31" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=b2f53bf7">
+<script src="config.js?v=b2f53bf7"></script>
+<script src="games.js?v=b2f53bf7"></script>
+<script src="assets/vendor/three.min.js?v=b2f53bf7" defer></script>
+<script src="assets/app.js?v=b2f53bf7" defer></script>
+<script src="assets/home.js?v=b2f53bf7" defer></script>
 </head>
 <body data-page="games">
 
@@ -34,28 +34,29 @@
     <div class="hero-copy">
       <h1><span class="w chrome-t">BrosWars</span><span class="w w2">Games</span></h1>
       <p class="lead" data-i18n="lead">Všechny hry studia BrosWars na jednom místě. Jedno klepnutí a hraješ – na mobilu i na počítači.</p>
-      <div class="cta"><a class="btn btn-volt btn-big" id="heroPlay" href="#arena"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span data-i18n="playNow">Hrát hned</span></a><a class="btn btn-line btn-big" href="#hry"><span data-i18n="allGames">Všechny hry</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="cta"><a class="btn btn-volt btn-big" id="heroPlay" href="hra/castle-wars/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span data-i18n="playNow">Hrát hned</span></a><a class="btn btn-line btn-big" href="#hry"><span data-i18n="allGames">Všechny hry</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="ticker mono" aria-label="Hry"><div class="tr" id="ticker"></div></div>
   </div>
 </section>
 
 <main>
-  <section class="sec arena rv" id="arena">
-    <div class="wrap"><div class="sh"><div><span class="mono tag idx" data-i18n="arenaTag">01 · Arzenál her</span><h2 data-i18n-html="arenaH">Vyber si <em>hru.</em></h2></div><p data-i18n="arenaP"></p></div></div>
-    <div class="ring-stage" id="ringStage"><div class="ring3d" id="ring"></div><div class="floor"></div></div>
-    <div class="ring-ui"><button class="btn btn-line btn-ico" id="ringPrev" type="button" data-i18n-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="now" id="ringNow"></div>
-      <button class="btn btn-line btn-ico" id="ringNext" type="button" data-i18n-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
-  </section>
 
 
   <section class="sec rv" id="naposledy" hidden><div class="wrap"><div class="sh"><div><span class="mono tag idx" data-i18n="recentTag">Pokračuj</span><h2 data-i18n-html="recentH"></h2></div></div><div class="shelf" id="recentRow"></div></div></section>
 
   <section class="sec rv" id="hry"><div class="wrap">
-    <div class="sh"><div><span class="mono tag idx" data-i18n="allTag">02 · Katalog</span><h2 data-i18n-html="allH">Všechny <em>hry.</em></h2><p data-i18n="allP"></p></div><div class="filters" id="filters" role="group" aria-label="Filter"></div></div>
+    <div class="sh"><div><span class="mono tag idx" data-i18n="allTag">01 · Katalog</span><h2 data-i18n-html="allH">Všechny <em>hry.</em></h2><p data-i18n="allP"></p></div><div class="filters" id="filters" role="group" aria-label="Filter"></div></div>
     <div class="grid" id="grid"><!--GAMES--><noscript><ul><li><a href="hra/castle-wars/">Castle WARS</a></li><li><a href="hra/castle-dimension/">Castle Dimension</a></li><li><a href="hra/castle-stack/">Castle Stack</a></li><li><a href="hra/kartlot/">Kartlot</a></li><li><a href="hra/castle-merge/">Castle Merge: Demon Siege</a></li><li><a href="hra/castle-blocks/">Castle Blocks: Royal Puzzle</a></li><li><a href="hra/crown-rush/">Crown Rush</a></li></ul></noscript><!--/GAMES--></div>
   </div></section>
+
+  <section class="sec arena rv" id="arena">
+    <div class="wrap"><div class="sh"><div><span class="mono tag idx" data-i18n="arenaTag">02 · Arzenál her</span><h2 data-i18n-html="arenaH">Vyber si <em>hru.</em></h2></div><p data-i18n="arenaP"></p></div></div>
+    <div class="ring-stage" id="ringStage"><div class="ring3d" id="ring"></div><div class="floor"></div></div>
+    <div class="ring-ui"><button class="btn btn-line btn-ico" id="ringPrev" type="button" data-i18n-aria="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="now" id="ringNow"></div>
+      <button class="btn btn-line btn-ico" id="ringNext" type="button" data-i18n-aria="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
+  </section>
 
   <section class="sec rv" id="zebricky"><div class="wrap">
     <span class="mono tag idx" data-i18n="boardsTag">03 · Žebříčky</span>
