@@ -1,0 +1,24 @@
+{
+ "theme": {
+  "bg": "#0b1424",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#7a2a12 0%,#3a1208 55%,#0d0503 100%)",
+  "fg": "#ffffff",
+  "mut": "#f0d8c8",
+  "accent": "#ffc23d",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {"src": "../assets/music/knights_challenge.mp3", "ss": 8},
+ "scenes": [
+  {"type": "hook", "bg": "../assets/img/kl-feature.jpg", "dur": 2.0, "kicker": "Wait for it…", "text": "Open the *chest* 🎁", "size": 100, "y": 1150, "center": true, "anim": "slam"},
+  {"type": "clip", "src": "../assets/clips/kl_battle.mp4", "ss": 1.0, "dur": 2.8, "kicker": "Battle mode", "text": "Grab a *weapon* ⚔️", "size": 96, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.25, "anim": "rise"},
+  {"type": "clip", "src": "../assets/clips/kl_battle.mp4", "ss": 4.0, "dur": 2.8, "kicker": "Battle mode", "text": "*Wreck* your rivals 💥", "size": 96, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.25, "anim": "rise"},
+  {"type": "clip", "src": "../assets/clips/kl_battle.mp4", "ss": 7.0, "dur": 2.6, "kicker": "Battle mode", "text": "Chase them *down* 🏎️", "size": 92, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.25, "anim": "rise"},
+  {"type": "list", "dur": 3.0, "kicker": "Every match", "text": "Pure *chaos*", "size": 118, "y": 330, "listY": 720, "items": [
+    {"i": "👥", "t": "12 players"},
+    {"i": "⏱️", "t": "3-minute matches"},
+    {"i": "🏟️", "t": "10 arenas"}
+  ]},
+  {"type": "cta", "dur": 3.0, "head": "Play *Kartlot* free", "size": 110, "pill": "Free · itch.io · Web", "foot": "Which weapon first? 👇", "cardY": 420, "art": "../assets/img/kl-feature.jpg"}
+ ]
+}
