@@ -1652,5 +1652,28 @@ function update(dt){
 })();
 
 </script>
+<script>/* BrosWars – výzva k testování na Google Play (jen web a itch.io) */
+(function(){try{
+var ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(ua)||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return;
+var K='bw-gp-tester',st;try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+if(st.done||(st.n||0)>=3||(st.next&&Date.now()<st.next))return;
+var cs=/^(cs|sk)/i.test(navigator.language||''),L=function(a,b){return cs?a:b};
+var URL_T='https://broswarsstudio.chatnelo.com/tester/';
+var played=0,NEED=300,shown=false;
+var iv=setInterval(function(){if(document.visibilityState!=='visible'||shown)return;played+=5;if(played>=NEED){clearInterval(iv);show()}},5000);
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function show(){shown=true;st.n=(st.n||0)+1;st.next=Date.now()+3*864e5;save();
+var w=document.createElement('div');w.id='bw-gp';w.setAttribute('role','dialog');
+w.innerHTML='<div class="bwb"><button class="bwx" aria-label="'+L('Zavřít','Close')+'">×</button>'+
+'<div class="bwi">▶</div><h3>'+L('Hraj naše hry na Androidu jako první!','Play our games on Android first!')+'</h3>'+
+'<p>'+L('Pomoz nám dostat hry BrosWars Studio na Google Play – staň se testerem. Zabere to 2 minuty, je to zdarma a stačí telefon s Androidem.','Help us bring BrosWars Studio games to Google Play – become a tester. It takes 2 minutes, it\'s free and all you need is an Android phone.')+'</p>'+
+'<a class="bwy" href="'+URL_T+'" target="_blank" rel="noopener">'+L('Chci být tester','I want to test')+'</a><button class="bwn">'+L('Teď ne','Not now')+'</button></div>';
+var s=document.createElement('style');s.textContent='#bw-gp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(4,6,15,.62);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#bw-gp .bwb{position:relative;width:min(380px,88vw);background:linear-gradient(180deg,#141a33,#0a0e1f);color:#eef3ff;border:1px solid #3b6cff;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 0 30px rgba(59,108,255,.45)}#bw-gp h3{margin:6px 0 8px;font-size:19px}#bw-gp p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#c9d3f0}#bw-gp .bwi{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#34a853;color:#fff;font-size:20px;line-height:44px}#bw-gp .bwy{display:block;padding:12px;border-radius:12px;background:#3b6cff;color:#fff;text-decoration:none;font-weight:700;font-size:16px}#bw-gp .bwn{margin-top:8px;background:none;border:0;color:#9fb0dd;font-size:14px;cursor:pointer;padding:8px}#bw-gp .bwx{position:absolute;right:8px;top:6px;background:none;border:0;color:#9fb0dd;font-size:24px;cursor:pointer}';
+document.body.appendChild(s);document.body.appendChild(w);
+var close=function(){w.remove()};
+w.querySelector('.bwx').onclick=close;w.querySelector('.bwn').onclick=close;
+w.querySelector('.bwy').onclick=function(){st.done=1;save();setTimeout(close,300)};
+}
+}catch(e){}})();</script>
 </body>
 </html>
