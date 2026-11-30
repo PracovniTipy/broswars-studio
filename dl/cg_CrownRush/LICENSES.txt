@@ -1,0 +1,13 @@
+Crown Rush – licence použitých materiálů / asset licenses
+
+3D modely: Kenney (www.kenney.nl) – Mini Characters, Fantasy Town Kit, Castle Kit, Retro Fantasy Kit, Pirate Kit, Graveyard Kit, Holiday Kit, Food Kit, Platformer Kit, Survival Kit, Nature Kit, Cube Pets, Weapon Pack – licence CC0 1.0 (public domain)
+Textury dlažby: Kenney Retro Fantasy Kit – CC0 1.0
+Zvukové efekty: Kenney (UI Audio, Impact Sounds, RPG Audio, Jingles, Voiceover Pack) – CC0 1.0
+Hudba: OpenGameArt.org – skladby s licencí CC0 1.0 (Umplix, MintoDog, Trex0n)
+Písma: Lilita One, Nunito – SIL Open Font License 1.1
+Knihovna: three.js – MIT License (c) 2010-2026 three.js authors
+
+Postavy, názvy a herní design Crown Rush jsou originální.
+
+KayKit Character Pack: Adventurers 1.0 by Kay Lousberg (kaylousberg.com) - CC0 1.0
+KayKit Character Pack: Skeletons 1.0 by Kay Lousberg (kaylousberg.com) - CC0 1.0
