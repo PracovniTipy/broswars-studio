@@ -113,6 +113,35 @@
       <div class="body"><h3>${esc(g.title)}</h3><p>${esc(gt(g, 'short'))}</p>
         <div class="foot"><span class="mono">${g.cat.map(c => esc(t(c))).join(' · ')}</span><span class="go">${esc(t('play'))}${I.arr}</span></div></div></a>`;
   }
+
+  /* ---------- video ukázka hry na kartě: myš = po najetí, dotyk = karta uprostřed obrazovky ---------- */
+  function previews() {
+    const vids = new Map();
+    const get = c => {
+      if (vids.has(c)) return vids.get(c);
+      const pic = c.querySelector('.pic'); if (!pic || !c.dataset.id) return null;
+      const v = document.createElement('video');
+      v.className = 'pv'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.src = ROOT + 'previews/' + c.dataset.id + '.mp4';
+      v.addEventListener('playing', () => c.classList.add('pv-on'));
+      v.addEventListener('error', () => { v.remove(); vids.set(c, null); });
+      pic.insertBefore(v, pic.querySelector('.no')); vids.set(c, v); return v;
+    };
+    const play = c => { const v = get(c); if (v) { try { v.currentTime = 0; } catch (e) {} const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } };
+    const stop = c => { const v = vids.get(c); c.classList.remove('pv-on'); if (v) v.pause(); };
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      document.addEventListener('pointerover', e => { const c = e.target.closest && e.target.closest('.card'); if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) play(c); });
+      document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('.card'); if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) stop(c); });
+    } else if ('IntersectionObserver' in window) {
+      let cur = null; const vis = new Set();
+      const pick = () => { let best = null, bd = 1e9; vis.forEach(c => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < bd) { bd = d; best = c; } }); if (best !== cur) { if (cur) stop(cur); cur = best; if (cur) play(cur); } };
+      const io = new IntersectionObserver(es => { es.forEach(en => { if (en.intersectionRatio >= .7) vis.add(en.target); else vis.delete(en.target); }); pick(); }, { threshold: [0, .7, 1] });
+      const scan = () => document.querySelectorAll('.card:not([data-pv])').forEach(c => { c.dataset.pv = 1; io.observe(c); });
+      scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+      addEventListener('scroll', () => { clearTimeout(pick.t); pick.t = setTimeout(pick, 120); }, { passive: true });
+    }
+  }
   function tilt(scope) {
     if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     (scope || document).querySelectorAll('.card').forEach(c => {
@@ -212,6 +241,6 @@
   window.BW = { ROOT, CFG, GAMES, I, t, gt, get lang() { return lang; }, setLang, applyI18n, store, stats, plays, countPlay, card, cover, url, esc, num, badges, tilt, header, footer, cookieBar, loadAds, fillSlots, adBreak, hasAds, toast, reveal };
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page || '';
-    header(page); footer(); applyI18n(); cookieBar(); loadAds(); fillSlots(); reveal();
+    header(page); footer(); applyI18n(); cookieBar(); loadAds(); fillSlots(); reveal(); previews();
   });
 })();

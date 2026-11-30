@@ -349,3 +349,11 @@ html.lock,html.lock body{overflow:hidden}
 .no-ads .ad{display:none!important}
 .no-ads .play-grid{grid-template-columns:minmax(0,1fr)!important}
 .no-ads .play-grid>aside{display:none}
+
+/* video ukázka na kartě */
+.card .pic video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:1}
+.card.pv-on .pic video.pv{opacity:1}
+.card .pic .no,.card .pic .badges{z-index:3}
+.card .pic .play{z-index:2}
+.card.pv-on .pic .play{opacity:0!important}
+.card.pv-on .pic::after{display:none}

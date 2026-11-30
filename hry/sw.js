@@ -1,6 +1,6 @@
 /* BrosWars Games – offline úvodní stránka a rychlé načítání.
    Při každé úpravě webu zvyš číslo verze (build.js to dělá sám). */
-const VERSION = 'bwg-b46da9f154';
+const VERSION = 'bwg-394fe1d05e';
 const SHELL = ['./', 'index.html', 'offline.html', 'about.html', 'config.js', 'games.js',
   'assets/style.css', 'assets/app.js', 'assets/home.js', 'assets/play.js', 'assets/og.jpg', 'assets/studio-emblem.png',
   'assets/emblem-sm.png',
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url); if (url.origin !== location.origin) return;
   const path = url.pathname;
-  if (path.includes('/games/')) return;                       // hry se načítají vždy ze sítě
+  if (path.includes('/games/') || path.includes('/previews/')) return;                       // hry se načítají vždy ze sítě
   if (req.mode === 'navigate' || /\.(js|css)$/.test(path)) {   // stránky a seznam her: nejdřív síť
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); return r; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('offline.html') : undefined))));
