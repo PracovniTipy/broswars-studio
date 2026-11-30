@@ -12,7 +12,7 @@ window.BW_CONFIG = {
   // ---- REKLAMY -------------------------------------------------------------
   // Sem vlož své AdSense ID ve tvaru 'ca-pub-1234567890123456'.
   // Dokud je prázdné, na místech reklam se ukáže jen nenápadný rámeček.
-  adsenseClient: '',
+  adsenseClient: 'ca-pub-8372177693491161',
 
   // ID reklamních bloků z AdSense (Reklamy → Podle reklamní jednotky → Grafická).
   // Když necháš prázdné, použije se automatický blok.

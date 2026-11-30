@@ -74,7 +74,8 @@ for (const f of ['config.js', 'games.js', 'index.html', 'assets/style.css', 'ass
   const v = h.copy().digest('hex').slice(0, 8);
   const htmls = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'offline.html', '404.html', 'hra/_template.html', ...GAMES.map(g => `hra/${g.id}/index.html`)];
   const re = /((?:config|games|app|home|play|style|three\.min)\.(?:js|css))(?:\?v=[0-9a-f]+)?(["'])/g;
-  for (const f of htmls) { try { const t = read(f); write(f, t.replace(re, `$1?v=${v}$2`)); } catch (e) {} }
+  const meta = pub ? `<meta name="google-adsense-account" content="ca-pub-${pub[1]}">` : '';
+  for (const f of htmls) { try { let t = read(f).replace(re, `$1?v=${v}$2`).replace(/\n?<meta name="google-adsense-account"[^>]*>/, ''); if (meta) t = t.replace(/(<meta charset="utf-8">)/i, `$1\n${meta}`); write(f, t); } catch (e) {} }
 }
 write('sw.js', read('sw.js').replace(/const VERSION = '[^']*';/, `const VERSION = 'bwg-${h.digest('hex').slice(0, 10)}';`));
 

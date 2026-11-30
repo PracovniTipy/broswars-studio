@@ -176,7 +176,7 @@
   function fillSlots(scope) {
     (scope || document).querySelectorAll('.ad[data-slot]').forEach(el => {
       if (el.dataset.done) return;
-      if (!hasAds()) { document.documentElement.classList.add('no-ads'); return; }
+      if (!hasAds() || !Object.values(CFG.adSlots || {}).some(Boolean)) { document.documentElement.classList.add('no-ads'); return; }
       if (!consent()) { el.classList.add('placeholder'); el.dataset.label = t('ad'); return; }
       el.dataset.done = 1; el.classList.remove('placeholder');
       const ins = document.createElement('ins'); ins.className = 'adsbygoogle';
