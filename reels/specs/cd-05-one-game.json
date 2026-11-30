@@ -1,0 +1,94 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#3a1660 0%,#160a30 55%,#07040f 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffc23d",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {
+  "src": "../assets/music/pulse.mp3",
+  "ss": 55
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "../assets/img/cd-feature.jpg",
+   "dur": 2.0,
+   "kicker": "Castle Dimension",
+   "text": "This is *ONE* game 🤯",
+   "size": 124,
+   "y": 1150,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cd_conq.mp4",
+   "ss": 0.5,
+   "dur": 2.6,
+   "kicker": "Game 1?",
+   "text": "Army vs army ⚔️",
+   "size": 96,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.25,
+   "anim": "rise"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cd_td.mp4",
+   "ss": 1.5,
+   "dur": 2.6,
+   "kicker": "Game 2?",
+   "text": "Tower defense 🏰",
+   "size": 96,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.25,
+   "anim": "rise"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cd_arena.mp4",
+   "ss": 2.0,
+   "dur": 2.6,
+   "kicker": "Game 3?",
+   "text": "Hero arenas 🛡️",
+   "size": 96,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.25,
+   "anim": "rise"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cd_melee.mp4",
+   "ss": 1.0,
+   "dur": 2.4,
+   "kicker": "Nope. Same game.",
+   "text": "*3* modes · *10* dimensions 🌌",
+   "size": 96,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.3,
+   "anim": "rise"
+  },
+  {
+   "type": "cta",
+   "dur": 3.0,
+   "head": "Which mode first? *⚔️* *🏰* or *🛡️*",
+   "size": 100,
+   "pill": "Free · CrazyGames · itch.io",
+   "foot": "Castle Dimension 👇",
+   "cardY": 420,
+   "art": "../assets/img/cd-wide.jpg"
+  }
+ ]
+}
