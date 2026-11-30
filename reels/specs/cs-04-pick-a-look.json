@@ -1,0 +1,93 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#ff7ac8 0%,#8a2a6e 50%,#22091e 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffd34a",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {
+  "src": "../assets/music/bravery_run.mp3",
+  "ss": 15
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "../assets/img/cs-feature.jpg",
+   "dur": 2.2,
+   "kicker": "Poll",
+   "text": "Bruno needs a *new look* 👷",
+   "size": 110,
+   "y": 1150,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cs_tower.mp4",
+   "ss": 5.0,
+   "dur": 3.0,
+   "kicker": "Wardrobe",
+   "text": "*20* outfits + *20* hats 🎩",
+   "size": 80,
+   "y": 230,
+   "bandY": 480,
+   "bandH": 1300,
+   "zoom": 1.0,
+   "anim": "rise"
+  },
+  {
+   "type": "list",
+   "dur": 3.4,
+   "kicker": "Rarity",
+   "text": "Pick *one* 👇",
+   "size": 110,
+   "y": 330,
+   "listY": 720,
+   "items": [
+    {
+     "i": "⚪",
+     "t": "Common"
+    },
+    {
+     "i": "🔵",
+     "t": "Rare"
+    },
+    {
+     "i": "🟣",
+     "t": "Epic"
+    },
+    {
+     "i": "🟡",
+     "t": "Legendary"
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/cs_land.mp4",
+   "ss": 9.0,
+   "dur": 3.0,
+   "kicker": "Build",
+   "text": "Stack in *style* 🏰",
+   "size": 90,
+   "y": 260,
+   "bandY": 600,
+   "bandH": 920,
+   "zoom": 1.3,
+   "anim": "rise"
+  },
+  {
+   "type": "cta",
+   "dur": 3.2,
+   "head": "Which one? *Comment* 👇",
+   "size": 108,
+   "pill": "Free · CrazyGames · itch.io",
+   "foot": "Common, Rare, Epic or Legendary?",
+   "cardY": 420,
+   "art": "../assets/img/cs-wide.jpg"
+  }
+ ]
+}
