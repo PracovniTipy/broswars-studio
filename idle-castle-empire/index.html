@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Idle Castle Empire</title>
+<style>
+@font-face{font-family:'Lilita One';src:url(fonts/lilita-one-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Lilita One';src:url(fonts/lilita-one-latin-ext-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext-900-normal.woff2) format('woff2');font-weight:900;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a1020;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;touch-action:none}
+canvas{display:block}
+button{font:inherit;cursor:pointer;color:#fff;border:0}
+.ico{display:inline-block;width:22px;height:22px;vertical-align:middle;background:center/contain no-repeat}
+.ico.sm{width:20px;height:20px}.ico.mid{width:44px;height:44px;display:block;margin:0 auto 4px}
+.ico.coin{background-image:var(--i-coin)}.ico.gem{background-image:var(--i-gem)}
+.ico.big{width:54px;height:54px;border-radius:14px;background-color:rgba(255,211,77,.14);background-size:78%;box-shadow:inset 0 0 0 2px rgba(255,211,77,.45);flex:none}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) 12px 12px}
+#hud>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 6px;border-radius:22px;background:linear-gradient(180deg,rgba(40,24,70,.92),rgba(20,12,40,.92));box-shadow:0 0 0 2.5px #ffc83a,0 4px 0 #6a3a00,0 8px 18px rgba(0,0,0,.4);font-size:19px;font-family:'Lilita One';font-weight:400;letter-spacing:.5px}
+.pill .ico{width:32px;height:32px}
+.bump{animation:bump .25s}@keyframes bump{50%{transform:scale(1.15)}}
+#top{position:absolute;left:12px;top:max(10px,env(safe-area-inset-top));display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#lv{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 4px;border-radius:22px;background:linear-gradient(180deg,#ffd34d,#d07a10);color:#3a1a00;box-shadow:0 0 0 2.5px #fff2b0,0 4px 0 #6a3a00;font-family:'Lilita One';font-weight:400;font-size:17px}
+#lv b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3a1a00;color:#ffd34d;font-size:20px;font-weight:400}
+#inc{font-size:13px;font-family:Nunito;color:#7dee5a;text-shadow:0 2px 3px #000;margin-left:4px}
+#vault{position:absolute;left:12px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);font-size:12px;padding:4px 10px;border-radius:10px;background:rgba(20,12,40,.75);color:#ffd34d}
+#side{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px}
+.mb{position:relative;width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,#7a4a24,#4a2a12);box-shadow:0 0 0 2.5px #ffc83a,0 4px 0 #2a1406,0 8px 16px rgba(0,0,0,.4);display:grid;place-items:center;background-size:cover}
+.mb i{width:40px;height:40px;background-size:contain}
+.mb small{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:#ff3a4a;font-size:12px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px #fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.mb:active{transform:translateY(3px)}
+#bBoost{position:absolute;left:12px;bottom:max(16px,env(safe-area-inset-bottom));width:auto;padding:0 16px 0 8px;display:flex;gap:6px;align-items:center;height:52px;background:linear-gradient(180deg,#5adf4a,#249a2a);box-shadow:0 0 0 2.5px #e8ffd0,0 4px 0 #0e4a12;font-family:'Lilita One';font-weight:400;font-size:18px}
+#bBoost.act{background:linear-gradient(180deg,#ffd34d,#d07a10);color:#3a1a00}
+#hint{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%) scale(.8);opacity:0;padding:10px 20px;border-radius:16px;background:rgba(20,12,40,.88);box-shadow:0 0 0 2px #ffc83a;font-size:17px;transition:.25s;white-space:nowrap;pointer-events:none}
+#hint.on{opacity:1;transform:translateX(-50%) scale(1)}
+#cap{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 14px;border-radius:12px;background:rgba(20,12,40,.8);font-size:15px}
+#toast{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:16px;background:rgba(20,12,40,.92);box-shadow:0 0 0 2.5px #ffc83a;font-size:17px;opacity:0;pointer-events:none;text-align:center;max-width:86vw}
+#toast.on{animation:toast 2.6s}@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%)}10%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-70%)}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ft{position:absolute;left:0;top:0;font-family:'Lilita One';font-weight:400;font-size:24px;text-shadow:0 3px 0 #5a2a00,0 0 10px rgba(0,0,0,.6);white-space:nowrap}
+.fly{position:absolute;width:28px;height:28px;margin:-14px;transition:left .55s cubic-bezier(.5,-.2,.6,1),top .55s cubic-bezier(.5,-.2,.6,1),opacity .55s}
+#joy{position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);pointer-events:none;opacity:0;transition:opacity .15s}
+#joy.on{opacity:1}#joyK{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc83a 55%,#b86a00);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+/* panely */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,3,15,.6);backdrop-filter:blur(3px);z-index:20}
+.modal.on{display:flex}
+.box{position:relative;width:min(94vw,640px);max-height:86vh;display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(180deg,#2a1a4a,#160e2c);box-shadow:0 0 0 3px #ffc83a,0 0 0 7px #5a3000,0 20px 60px rgba(0,0,0,.6);overflow:hidden;animation:pop .25s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.box h2{padding:16px 64px 14px 22px;font-size:28px;background:linear-gradient(180deg,#8a5a2a,#5a3414);color:#ffd34d;text-shadow:0 3px 0 #2a1406;border-bottom:3px solid #ffc83a}
+.x{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#d81e2a);box-shadow:0 0 0 3px #ffd34d,0 3px 0 #5a0a0a;font-size:22px;font-family:'Lilita One'}
+.body{overflow:auto;padding:14px 16px 18px}
+.note{margin:2px 0 12px;font-size:14px;opacity:.85;font-weight:800;line-height:1.4}
+.row{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,220,140,.18)}
+.row.done{background:rgba(125,238,90,.12);box-shadow:inset 0 0 0 1.5px #7dee5a}
+.ri{flex:1;min-width:0}.ri b{display:block;font-size:16px}.ri small{display:block;font-size:12px;opacity:.8;font-weight:800;margin-top:2px}
+.lv{display:flex;gap:3px;margin-top:6px}.lv i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}.lv i.on{background:linear-gradient(90deg,#ffd34d,#ff9a1a)}
+.bar{height:9px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,#7dee5a,#2fae3a)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#6a5a9a,#3a2a6a);box-shadow:0 3px 0 #1a1030;font-size:15px;white-space:nowrap}
+.btn.gold{background:linear-gradient(180deg,#ffd34d,#e08a10);color:#3a1a00;box-shadow:0 3px 0 #6a3a00}.btn.green{background:linear-gradient(180deg,#6aef5a,#249a2a);box-shadow:0 3px 0 #0e4a12}
+.btn.big{display:flex;margin:14px auto 0;font-size:22px;padding:14px 34px;font-family:'Lilita One';font-weight:400}
+.btn:disabled{filter:grayscale(.8) brightness(.7);cursor:default}
+.tag{padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.3);font-size:14px;white-space:nowrap;display:inline-flex;gap:5px;align-items:center}.tag.ok{background:#2fae3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{border-radius:16px;padding:6px 6px 10px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);cursor:pointer}
+.card canvas{width:100%;height:auto}.card b{display:block;font-size:14px}.card small{display:block;font-size:12px;margin:2px 0 6px}
+.card.sel{box-shadow:inset 0 0 0 3px #7dee5a,0 0 16px rgba(125,238,90,.5)}
+.r-rare{box-shadow:inset 0 0 0 2px #4fb0ff}.r-epic{box-shadow:inset 0 0 0 2px #c07aff}.r-legendary{box-shadow:inset 0 0 0 2px #ffb02e}.r-mythic{box-shadow:inset 0 0 0 2px #ff4d6d}
+.medal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:'Lilita One';font-size:20px;flex:none;background:radial-gradient(circle at 35% 30%,#fff,#9fb4c8);color:#2a3a4a}
+.medal.t1{background:radial-gradient(circle at 35% 30%,#fff,#e0a060);color:#4a2000}.medal.t2{background:radial-gradient(circle at 35% 30%,#fff,#c0c8d8)}.medal.t3{background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc83a);color:#5a3000}.medal.t4{background:radial-gradient(circle at 35% 30%,#ffe0f0,#ff4d9d);color:#fff}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.day{border-radius:14px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.06);font-size:14px}.day small{display:block;font-size:11px;opacity:.7}.day.now{box-shadow:inset 0 0 0 3px #7dee5a;background:rgba(125,238,90,.15);animation:pulse 1.4s infinite}.day.past{opacity:.4}
+.center{text-align:center}.center h3{font-family:'Lilita One';font-weight:400;font-size:52px;color:#ffd34d;margin:6px 0;text-shadow:0 4px 0 #5a2a00}
+/* načítání: pod textem běží 3D scéna, kde se hrad staví ze skutečných modelů */
+#loading{position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
+#loading.on{display:block}#loading.out{opacity:0;transition:opacity .8s}
+.ld-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#4a7ad0,#14244a 70%);transition:opacity 1.2s}.ld-bg.off{opacity:0}
+.ld-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(10,5,30,.55) 100%)}
+.ld-ui{position:absolute;left:0;right:0;top:6%;text-align:center}
+.ld-title{margin:0;display:flex;flex-direction:column;align-items:center;font-family:'Lilita One';font-weight:400;line-height:.9;letter-spacing:2px}
+.ld-title span{font-size:clamp(40px,8vw,88px);background:linear-gradient(180deg,#fffbe0 0%,#ffd34d 45%,#e8860e 80%,#b85a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #5a2a00) drop-shadow(0 10px 22px rgba(0,0,0,.55));animation:tin 1s cubic-bezier(.3,1.6,.5,1) both}
+.ld-title .e{font-size:clamp(30px,6vw,64px);letter-spacing:10px;animation-delay:.15s}
+@keyframes tin{from{opacity:0;transform:translateY(-30px) scale(.8)}}
+.ld-sub{margin:10px 0 0;font-size:17px;color:#fff;text-shadow:0 2px 6px #000;min-height:22px;letter-spacing:1px}
+.ld-bot{position:absolute;left:0;right:0;bottom:6%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ld-bar{position:relative;width:min(70vw,460px);height:16px;border-radius:10px;background:rgba(10,6,30,.55);box-shadow:0 0 0 2px rgba(255,211,77,.8),0 6px 18px rgba(0,0,0,.4)}
+#lbar{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#ffb020,#ffe070);box-shadow:0 0 16px rgba(255,200,60,.8);transition:width .3s}
+#ldGem{position:absolute;top:50%;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;background:var(--i-gem,none) center/contain no-repeat;filter:drop-shadow(0 0 8px #6ab0ff);transition:left .3s}
+#ldPct{font-family:'Lilita One';font-weight:400;font-size:20px;color:#ffd34d;text-shadow:0 2px 0 #4a2000,0 0 8px #000}
+#ldTip{margin:0;font-size:14px;color:#fff;text-shadow:0 2px 5px #000;max-width:86vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="loading" class="on">
+  <div class="ld-bg"></div><div class="ld-vig"></div>
+  <div class="ld-ui">
+    <h1 class="ld-title"><span>IDLE CASTLE</span><span class="e">EMPIRE</span></h1>
+    <p class="ld-sub" id="ldStage"></p>
+  </div>
+  <div class="ld-bot"><div class="ld-bar"><div id="lbar"></div><i id="ldGem"></i></div><b id="ldPct">0 %</b><p id="ldTip"></p></div>
+</div>
+<div id="hud">
+  <div id="top"><div class="pill" id="hCoin"><i class="ico coin"></i><span id="cN">0</span></div><div class="pill" id="hGem"><i class="ico gem"></i><span id="gN">0</span></div><div id="lv"><b id="lvN">1</b><span data-cs="Hrad" data-en="Castle">Castle</span><span id="inc"></span></div></div>
+  <div id="vault"></div>
+  <div id="side">
+    <button class="mb" id="bCam"><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd34d' stroke='%235a3000' d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%235a3000'/%3E%3Ccircle cx='13.5' cy='10.5' r='1.4' fill='%23fff'/%3E%3C/svg%3E&quot;)"></i></button>
+    <button class="mb" id="bSet"><i style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd34d' stroke='%235a3000' d='M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm8.6 4.9l1.9 1.5-1.9 3.3-2.3-.8a7.6 7.6 0 01-1.6.9l-.4 2.4H9.7l-.4-2.4a7.6 7.6 0 01-1.6-.9l-2.3.8-1.9-3.3 1.9-1.5a7.7 7.7 0 010-1.8L3.5 10l1.9-3.3 2.3.8a7.6 7.6 0 011.6-.9l.4-2.4h3.8l.4 2.4a7.6 7.6 0 011.6.9l2.3-.8 1.9 3.3-1.9 1.5a7.7 7.7 0 010 1.8z'/%3E%3C/svg%3E&quot;)"></i></button>
+    <button class="mb" id="bDaily"><i style="background-image:var(--i-chest)"></i><small id="dBadge">!</small></button>
+    <button class="mb" id="bQuests"><i style="background-image:var(--i-book)"></i><small id="qBadge"></small></button>
+    <button class="mb" id="bAch"><i style="background-image:var(--i-trophy)"></i><small id="aBadge"></small></button>
+    <button class="mb" id="bSkins"><i style="background-image:var(--i-crate)"></i></button>
+    <button class="mb" id="bExp" style="display:none"><i style="background-image:var(--i-flag)"></i><small id="eBadge"></small></button>
+  </div>
+  <button class="mb" id="bBoost"><i style="background-image:var(--i-star);width:34px;height:34px"></i><span data-cs="Příjem" data-en="Income">Income</span> <b id="boostT">2×</b></button>
+  <div id="hint"></div><div id="cap"></div>
+</div>
+<div id="joy"><div id="joyK"></div></div>
+<div id="fx"></div><div id="toast"></div>
+<div class="modal" id="panel"><div class="box"><h2 id="pT"></h2><button class="x" id="pX">✕</button><div class="body" id="pB"></div></div></div>
+<div class="modal" id="off"><div class="box"><h2 data-cs="Vítej zpět, králi!" data-en="Welcome back, King!">Welcome back</h2><div class="body center"><p class="note"><span data-cs="Během tvé nepřítomnosti" data-en="While you were away">While you were away</span> (<span id="offT"></span>) <span data-cs="tvůj hrad vydělal" data-en="your castle earned">your castle earned</span></p><h3><i class="ico coin" style="width:48px;height:48px"></i> <span id="offN"></span></h3><button class="btn gold big" id="offAd" data-cs="2× za reklamu" data-en="2× with an ad">2×</button><button class="btn green big" id="offOk" data-cs="Vybrat" data-en="Collect">Collect</button></div></div></div>
+<div class="modal" id="lvup"><div class="box"><h2 data-cs="Hrad vylepšen!" data-en="Castle upgraded!">Castle upgraded!</h2><div class="body center"><h3><span data-cs="Úroveň" data-en="Level">Level</span> <span id="luN"></span></h3><p class="note" id="luT"></p><button class="btn green big" id="luOk">OK</button></div></div></div>
+<div class="modal" id="rw"><div class="box"><h2 id="rwT"></h2><div class="body center"><div class="days" id="rwL" style="justify-content:center"></div><button class="btn green big" id="rwOk">OK</button></div></div></div>
+
+<script src="game.js"></script>
+<script>/* BrosWars – výzva k testování na Google Play (jen web a itch.io) */
+(function(){try{
+var ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(ua)||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return;
+var K='bw-gp-tester',st;try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+if(st.done||(st.n||0)>=3||(st.next&&Date.now()<st.next))return;
+var cs=/^(cs|sk)/i.test(navigator.language||''),L=function(a,b){return cs?a:b};
+var URL_T='https://broswarsstudio.chatnelo.com/tester/';
+var played=0,NEED=300,shown=false;
+var iv=setInterval(function(){if(document.visibilityState!=='visible'||shown)return;played+=5;if(played>=NEED){clearInterval(iv);show()}},5000);
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function show(){shown=true;st.n=(st.n||0)+1;st.next=Date.now()+3*864e5;save();
+var w=document.createElement('div');w.id='bw-gp';w.setAttribute('role','dialog');
+w.innerHTML='<div class="bwb"><button class="bwx" aria-label="'+L('Zavřít','Close')+'">×</button>'+
+'<div class="bwi">▶</div><h3>'+L('Hraj naše hry na Androidu jako první!','Play our games on Android first!')+'</h3>'+
+'<p>'+L('Pomoz nám dostat hry BrosWars Studio na Google Play – staň se testerem. Zabere to 2 minuty, je to zdarma a stačí telefon s Androidem.','Help us bring BrosWars Studio games to Google Play – become a tester. It takes 2 minutes, it\'s free and all you need is an Android phone.')+'</p>'+
+'<a class="bwy" href="'+URL_T+'" target="_blank" rel="noopener">'+L('Chci být tester','I want to test')+'</a><button class="bwn">'+L('Teď ne','Not now')+'</button></div>';
+var s=document.createElement('style');s.textContent='#bw-gp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(4,6,15,.62);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#bw-gp .bwb{position:relative;width:min(380px,88vw);background:linear-gradient(180deg,#141a33,#0a0e1f);color:#eef3ff;border:1px solid #3b6cff;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 0 30px rgba(59,108,255,.45)}#bw-gp h3{margin:6px 0 8px;font-size:19px}#bw-gp p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#c9d3f0}#bw-gp .bwi{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#34a853;color:#fff;font-size:20px;line-height:44px}#bw-gp .bwy{display:block;padding:12px;border-radius:12px;background:#3b6cff;color:#fff;text-decoration:none;font-weight:700;font-size:16px}#bw-gp .bwn{margin-top:8px;background:none;border:0;color:#9fb0dd;font-size:14px;cursor:pointer;padding:8px}#bw-gp .bwx{position:absolute;right:8px;top:6px;background:none;border:0;color:#9fb0dd;font-size:24px;cursor:pointer}';
+document.body.appendChild(s);document.body.appendChild(w);
+var close=function(){w.remove()};
+w.querySelector('.bwx').onclick=close;w.querySelector('.bwn').onclick=close;
+w.querySelector('.bwy').onclick=function(){st.done=1;save();setTimeout(close,300)};
+}
+}catch(e){}})();</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+Idle Castle Empire – použité volné zdroje / third-party assets (all CC0 1.0, public domain)
+
+3D models:
+- Kenney (www.kenney.nl): Castle Kit, Fantasy Town Kit, Survival Kit, Nature Kit, Graveyard Kit, Pirate Kit, Platformer Kit, Mini Arena, Retro Fantasy Kit, Tower Defense Kit, Holiday Kit, Food Kit – CC0 1.0
+- KayKit Character Pack: Adventurers 1.0 and Skeletons 1.0 by Kay Lousberg (www.kaylousberg.com) – CC0 1.0
+
+Sounds:
+- Kenney: RPG Audio, Interface Sounds, Music Jingles – CC0 1.0
+
+Music (OpenGameArt.org, CC0):
+- "A Knight's Challenge" and a win fanfare (same CC0 tracks as used in Crown Rush)
+
+Fonts:
+- Lilita One, Nunito – SIL Open Font License 1.1
