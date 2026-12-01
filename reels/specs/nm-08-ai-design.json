@@ -1,0 +1,87 @@
+{
+ "theme": {
+  "bg": "#0b0912",
+  "grad": "radial-gradient(90% 60% at 80% 20%,#ff4fa355,transparent 60%),radial-gradient(90% 60% at 10% 85%,#7b4dff55,transparent 60%),#0b0912",
+  "fg": "#ffffff",
+  "mut": "#b3a9c4",
+  "accent": "#ff5fae",
+  "accent2": "linear-gradient(180deg,#ffd0e8,#ff5fae 60%,#b34dff)",
+  "pill": "linear-gradient(180deg,#ffffff,#ffd7ec)"
+ },
+ "tag": "Načti.me · BrosWars Studio",
+ "music": {
+  "src": "../assets/music/pulse.mp3",
+  "ss": 96
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 2.4,
+   "kicker": "Salon · café · shop",
+   "text": "A QR code that *matches* your *brand.*",
+   "size": 118,
+   "y": 560,
+   "anim": "slam"
+  },
+  {
+   "type": "phone",
+   "dur": 3.4,
+   "src": "../assets/clips/nm_app.mp4",
+   "ss": 2.0,
+   "phoneW": 560,
+   "phoneY": 560,
+   "kicker": "Step 1",
+   "text": "Type your *link.*",
+   "size": 110,
+   "y": 300
+  },
+  {
+   "type": "phone",
+   "dur": 3.4,
+   "src": "../assets/clips/nm_app.mp4",
+   "ss": 15.8,
+   "phoneW": 560,
+   "phoneY": 560,
+   "kicker": "Step 2",
+   "text": "Describe your *style.*",
+   "size": 110,
+   "y": 300
+  },
+  {
+   "type": "list",
+   "dur": 3.4,
+   "text": "AI designs it. You *print.*",
+   "size": 110,
+   "y": 320,
+   "listY": 680,
+   "items": [
+    {
+     "i": "💼",
+     "t": "Business card 85 × 55 mm"
+    },
+    {
+     "i": "🪧",
+     "t": "A6 table card"
+    },
+    {
+     "i": "🏷️",
+     "t": "Sticker 50 × 50 mm"
+    },
+    {
+     "i": "🖼️",
+     "t": "PNG + SVG download"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "icon": "../../img/nacti-icon.png",
+   "dur": 3.2,
+   "head": "Make it *yours* – free",
+   "size": 110,
+   "pill": "nacti.me",
+   "foot": "Free · no sign-up · works forever",
+   "cardY": 520
+  }
+ ]
+}
