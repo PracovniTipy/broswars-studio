@@ -1,0 +1,20 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#8be36a 0%,#2f8a4a 50%,#0a2016 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffd34a",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {"src": "../assets/music/pulse.mp3", "ss": 40},
+ "scenes": [
+  {"type": "hook", "bg": "../assets/img/cs-feature.jpg", "dur": 2.2, "kicker": "Be honest", "text": "*Levels* or *Endless*? 🤔", "size": 96, "y": 1150, "center": true, "anim": "slam"},
+  {"type": "clip", "src": "../assets/clips/cs_land.mp4", "ss": 1.0, "dur": 3.2, "kicker": "Option 1", "text": "*400* levels, *20* worlds 🌍", "size": 80, "y": 260, "bandY": 600, "bandH": 920, "zoom": 1.3, "anim": "rise"},
+  {"type": "clip", "src": "../assets/clips/cs_tower.mp4", "ss": 6.0, "dur": 3.2, "kicker": "Option 2", "text": "*Endless* – no limit ♾️", "size": 82, "y": 230, "bandY": 480, "bandH": 1300, "zoom": 1.0, "anim": "rise"},
+  {"type": "list", "dur": 3.4, "kicker": "Either way you get", "text": "Stack with *Bruno* 👷", "size": 100, "y": 330, "listY": 720,
+   "items": [{"i": "🚀", "t": "6 boosters"}, {"i": "🎩", "t": "20 outfits + 20 hats"}, {"i": "🎁", "t": "Daily rewards"}, {"i": "🎟️", "t": "Battle Pass"}]},
+  {"type": "cta", "dur": 3.4, "head": "Play *free* now 🏰", "size": 108, "pill": "Free · CrazyGames · itch.io", "foot": "Levels or Endless? Comment 👇", "cardY": 420, "art": "../assets/img/cs-wide.jpg"}
+ ]
+}
