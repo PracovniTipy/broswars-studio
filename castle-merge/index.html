@@ -17,6 +17,9 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#0d0f1d;overflow:hidden;touch-action:none;font-family:var(--font);color:var(--txt)}
+#stage{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden}
+#stage.rot{transform-origin:0 0}
+#rotate{display:none!important}
 #cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
 #ui{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;pointer-events:none}
 #ui > *{pointer-events:auto}
@@ -460,17 +463,19 @@ small{font-family:system-ui,sans-serif;font-weight:700}
 .coins.bump{animation:cbump .18s}
 @keyframes cbump{50%{transform:scale(1.12)}}
 </style>
+<script>/* Na mobilu na výšku: hra se otočí o 90°, takže jde hrát i se zamčenou rotací */
+window.__cmRotOn=false;window.__cmRot=function(){var w=window.innerWidth,h=window.innerHeight,on=h>w&&w<=900,st=document.getElementById('stage');window.__cmRotOn=on;if(st){if(on){st.className='rot';st.style.width=h+'px';st.style.height=w+'px';st.style.transform='translateX('+w+'px) rotate(90deg)';}else{st.className='';st.style.width='100%';st.style.height='100%';st.style.transform='';}}return on;};</script>
 </head>
 <body>
 <div id="loading">Castle Merge…</div>
-<canvas id="cv"></canvas>
+<div id="stage"><canvas id="cv"></canvas>
 <div id="ui">
   <div id="screen" class="hide"></div>
   <div id="battle" class="hide"></div>
   <div id="modal" class="hide"></div>
   <div id="reward" class="hide"></div>
   <div id="toasts"></div>
-</div>
+</div></div>
 <div id="rotate">📱↻<br>Turn your device sideways<br>Otoč zařízení na šířku</div>
 <script>
 /* ==========================================================================
@@ -2829,6 +2834,7 @@ const Game = (() => {
   }
   function toLogical(e) {
     const rect = cv.getBoundingClientRect();
+    if (window.__cmRotOn) return { x: (e.clientY - rect.top) / rect.height * W, y: (1 - (e.clientX - rect.left) / rect.width) * H };
     return { x: (e.clientX - rect.left) / rect.width * W, y: (e.clientY - rect.top) / rect.height * H };
   }
   function onDown(e) {
@@ -3221,7 +3227,7 @@ const Game = (() => {
 
   /* ---------- velikost ---------- */
   function resize() {
-    const vw = window.innerWidth, vh = window.innerHeight;
+    const R = window.__cmRot(), vw = R ? window.innerHeight : window.innerWidth, vh = R ? window.innerWidth : window.innerHeight;
     k = Math.min(vw / W, vh / H);
     dpr = Math.min(window.devicePixelRatio || 1, S && S.settings.quality === 'low' ? 1 : 2);
     cv.style.width = W * k + 'px'; cv.style.height = H * k + 'px';
