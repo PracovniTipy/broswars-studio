@@ -3232,7 +3232,7 @@ const UI = (() => {
     if (n === 'pass') { const sc = m.querySelector('#bpscroll'); if (sc) sc.scrollLeft = Math.max(0, (BP.level() - 3) * 92); }
   }
   function closeModal() { const m = $('#modal'); m.classList.add('hide'); m.innerHTML = ''; m.dataset.open = ''; if (!$('#screen').classList.contains('hide')) { const k = $('#screen').scrollTop; show(screen); $('#screen').scrollTop = k; } }
-  function refreshModal() { const m = $('#modal'); if (m.dataset.open) openModal(m.dataset.open); }
+  function refreshModal() { const m = $('#modal'); if (!m.dataset.open) return; const sv = [...m.querySelectorAll('*')].map((e, i) => [i, e.scrollTop, e.scrollLeft]).filter(v => v[1] || v[2]); const mt = m.scrollTop; openModal(m.dataset.open); m.scrollTop = mt; const all = m.querySelectorAll('*'); sv.forEach(([i, t, l]) => { const e = all[i]; if (e) { e.scrollTop = t; e.scrollLeft = l; } }); }
 
   function rewards(title, got, after) {
     if (!got || !got.length) { after && after(); return; }
