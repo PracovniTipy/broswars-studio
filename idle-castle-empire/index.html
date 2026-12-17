@@ -125,7 +125,6 @@ button{font:inherit;cursor:pointer;color:#fff;border:0}
 <div class="modal" id="off"><div class="box"><h2 data-cs="Vítej zpět, králi!" data-en="Welcome back, King!">Welcome back</h2><div class="body center"><p class="note"><span data-cs="Během tvé nepřítomnosti" data-en="While you were away">While you were away</span> (<span id="offT"></span>) <span data-cs="tvůj hrad vydělal" data-en="your castle earned">your castle earned</span></p><h3><i class="ico coin" style="width:48px;height:48px"></i> <span id="offN"></span></h3><button class="btn gold big" id="offAd" data-cs="2× za reklamu" data-en="2× with an ad">2×</button><button class="btn green big" id="offOk" data-cs="Vybrat" data-en="Collect">Collect</button></div></div></div>
 <div class="modal" id="lvup"><div class="box"><h2 data-cs="Hrad vylepšen!" data-en="Castle upgraded!">Castle upgraded!</h2><div class="body center"><h3><span data-cs="Úroveň" data-en="Level">Level</span> <span id="luN"></span></h3><p class="note" id="luT"></p><button class="btn green big" id="luOk">OK</button></div></div></div>
 <div class="modal" id="rw"><div class="box"><h2 id="rwT"></h2><div class="body center"><div class="days" id="rwL" style="justify-content:center"></div><button class="btn green big" id="rwOk">OK</button></div></div></div>
-
 <script src="game.js"></script>
 <script>/* BrosWars – výzva k testování na Google Play (jen web a itch.io) */
 (function(){try{
@@ -150,6 +149,5 @@ w.querySelector('.bwx').onclick=close;w.querySelector('.bwn').onclick=close;
 w.querySelector('.bwy').onclick=function(){st.done=1;save();setTimeout(close,300)};
 }
 }catch(e){}})();</script>
-
 </body>
 </html>
