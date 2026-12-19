@@ -908,6 +908,12 @@ x-i{display:contents}
 .tabs.signs .dot{border-color:#8a1a4a}
 .regtitle .arrow{border-color:#8a1a4a}
 #coach .cbox{background:linear-gradient(#fffafc,#ffe0ec);color:#5a1a3a;border-color:#8a1a4a;box-shadow:0 6px 0 #8a1a4a,0 12px 30px rgba(60,0,30,.4)}
+.packimg{width:140px;height:140px;margin:-6px auto 0;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform .2s}.packimg:hover{transform:scale(1.06) rotate(-2deg)}
+.lrw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,215,90,.18);border:2px dashed #ffb84a;font-size:15px}.lrw span{background:#fff;color:#7a2448;border-radius:10px;padding:2px 8px;font-weight:900}
+.nextrw{margin:10px auto 0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.85);color:#7a2448;box-shadow:0 3px 0 rgba(0,0,0,.2);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:560px}.nextrw h4{margin:0;font-size:15px}.nr{display:flex;align-items:center;gap:6px;background:#ffe9f2;border-radius:10px;padding:3px 9px;font-size:14px}.nr i{font-style:normal;font-size:18px}.nr b{color:#d81b60}
+.nav button{position:relative}.nav em{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#ff2d55;color:#fff;border:2px solid #5a1a3a;font-style:normal;font-size:13px;display:grid;place-items:center;font-family:system-ui;font-weight:900;animation:bdg 1.2s ease-in-out infinite}.nav em:empty{display:none}.sbtn em{animation:bdg 1.2s ease-in-out infinite}
+@keyframes bdg{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,45,85,.7)}50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(255,45,85,0)}}
+[data-act$="Claim"],[data-act="mine"],[data-act="dailyClaim"]{animation:clp 1.1s ease-in-out infinite}@keyframes clp{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.06);filter:brightness(1.2)}}
 </style>
 </head>
 <body>
@@ -1174,13 +1180,229 @@ function bpReward(lv, premium) {
 }
 
 /* ---------- obchod (sladký krámek) ---------- */
+/* PackArt – ručně kreslené ilustrace balíčků gemů (canvas), 5 úrovní:
+   0 sametový měšec · 1 kožená brašna · 2 kovaná truhla · 3 zlatá královská truhla · 4 dračí poklad */
+const PackArt = (() => {
+  const cache = {};
+  function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+  const GEM = [ // [světlá, střední, tmavá]
+    ['#e9fbff', '#38c8ff', '#0a5fa8'], ['#fff0fb', '#ff4fb4', '#8a0f5c'], ['#f0ffe9', '#3fe07a', '#0b7a3a'],
+    ['#fff8e0', '#ffc433', '#a86500'], ['#f3ecff', '#a46bff', '#4a1aa8'], ['#ffeceb', '#ff4a4a', '#8a0c0c']];
+  function gem(x, c, cx, cy, r, ang, col) {
+    const [hi, mid, lo] = GEM[col % GEM.length];
+    x.save(); x.translate(cx, cy); x.rotate(ang);
+    // stín
+    x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); x.ellipse(r * .12, r * .95, r * .8, r * .22, 0, 0, 7); x.fill();
+    // obrys briliantu: koruna + pavilon
+    const top = -r * .55, gird = -r * .05, w = r, tw = r * .55;
+    const P = (a, b) => [a, b];
+    const crownL = P(-tw, top), crownR = P(tw, top), gL = P(-w, gird), gR = P(w, gird), tip = P(0, r * 1.0);
+    const g = x.createLinearGradient(-w, top, w, r);
+    g.addColorStop(0, hi); g.addColorStop(.45, mid); g.addColorStop(1, lo);
+    x.fillStyle = g; x.beginPath(); x.moveTo(...crownL); x.lineTo(...crownR); x.lineTo(...gR); x.lineTo(...tip); x.lineTo(...gL); x.closePath(); x.fill();
+    // fasety koruny
+    const facet = (pts, a) => { x.fillStyle = a; x.beginPath(); x.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) x.lineTo(...pts[i]); x.closePath(); x.fill(); };
+    const m1 = P(-tw * .35, top), m2 = P(tw * .35, top), q1 = P(-w * .5, gird), q2 = P(0, gird), q3 = P(w * .5, gird);
+    facet([crownL, m1, q1, gL], 'rgba(255,255,255,.38)');
+    facet([m1, m2, q2], 'rgba(255,255,255,.55)');
+    facet([m1, q1, q2], 'rgba(255,255,255,.22)');
+    facet([m2, q2, q3], 'rgba(0,0,0,.08)');
+    facet([m2, crownR, gR, q3], 'rgba(0,0,0,.18)');
+    // fasety pavilonu
+    facet([gL, q1, tip], 'rgba(255,255,255,.18)');
+    facet([q1, q2, tip], 'rgba(255,255,255,.06)');
+    facet([q2, q3, tip], 'rgba(0,0,0,.14)');
+    facet([q3, gR, tip], 'rgba(0,0,0,.3)');
+    // obrys + rondista
+    x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = Math.max(1, r * .05);
+    x.beginPath(); x.moveTo(...gL); x.lineTo(...gR); x.stroke();
+    x.strokeStyle = lo; x.lineWidth = Math.max(1, r * .06); x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(...crownL); x.lineTo(...crownR); x.lineTo(...gR); x.lineTo(...tip); x.lineTo(...gL); x.closePath(); x.stroke();
+    // odlesk
+    x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.ellipse(-tw * .45, top + r * .16, r * .16, r * .07, -.5, 0, 7); x.fill();
+    x.restore();
+  }
+  function sparkle(x, cx, cy, r, a) {
+    x.save(); x.globalAlpha = a; x.translate(cx, cy);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.fillStyle = '#fff';
+    for (const rot of [0, Math.PI / 2]) { x.save(); x.rotate(rot); x.beginPath(); x.moveTo(-r * 1.6, 0); x.quadraticCurveTo(0, -r * .12, r * 1.6, 0); x.quadraticCurveTo(0, r * .12, -r * 1.6, 0); x.fill(); x.restore(); }
+    x.restore();
+  }
+  function coin(x, cx, cy, r, tilt) {
+    x.save(); x.translate(cx, cy); x.scale(1, tilt);
+    x.fillStyle = '#8a5a00'; x.beginPath(); x.ellipse(0, r * .18, r, r, 0, 0, 7); x.fill();
+    const g = x.createRadialGradient(-r * .35, -r * .35, r * .1, 0, 0, r); g.addColorStop(0, '#fff3b0'); g.addColorStop(.5, '#ffc52e'); g.addColorStop(1, '#b77800');
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(120,70,0,.7)'; x.lineWidth = r * .1; x.beginPath(); x.arc(0, 0, r * .72, 0, 7); x.stroke();
+    // korunka na minci
+    x.fillStyle = 'rgba(140,85,0,.75)'; x.beginPath(); x.moveTo(-r * .38, r * .18); x.lineTo(-r * .38, -r * .16); x.lineTo(-r * .19, 0); x.lineTo(0, -r * .26); x.lineTo(r * .19, 0); x.lineTo(r * .38, -r * .16); x.lineTo(r * .38, r * .18); x.closePath(); x.fill();
+    x.restore();
+  }
+  function wood(x, X, Y, W, H, base, dark, R) {
+    const g = x.createLinearGradient(X, Y, X, Y + H); g.addColorStop(0, base); g.addColorStop(1, dark);
+    x.fillStyle = g; x.fillRect(X, Y, W, H);
+    // léta dřeva
+    x.strokeStyle = 'rgba(40,18,4,.28)'; x.lineWidth = Math.max(1, H * .02);
+    for (let i = 0; i < 7; i++) { const yy = Y + H * (.1 + i * .13) + R() * 4; x.beginPath(); x.moveTo(X, yy); for (let k = 1; k <= 8; k++) x.quadraticCurveTo(X + W * (k - .5) / 8, yy + (R() - .5) * H * .08, X + W * k / 8, yy + (R() - .5) * 3); x.stroke(); }
+    // suky
+    for (let i = 0; i < 2; i++) { x.strokeStyle = 'rgba(40,18,4,.35)'; x.beginPath(); x.ellipse(X + W * (.2 + R() * .6), Y + H * (.3 + R() * .4), W * .03, H * .05, 0, 0, 7); x.stroke(); }
+  }
+  function metalBand(x, X, Y, W, H, gold) {
+    const g = x.createLinearGradient(X, Y, X, Y + H);
+    if (gold) { g.addColorStop(0, '#fff1a8'); g.addColorStop(.4, '#f0b52a'); g.addColorStop(1, '#8a5600'); }
+    else { g.addColorStop(0, '#e6ecf2'); g.addColorStop(.45, '#8c99a8'); g.addColorStop(1, '#3a4450'); }
+    x.fillStyle = g; x.fillRect(X, Y, W, H);
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(X, Y, W, H * .15);
+  }
+  function rivet(x, cx, cy, r, gold) {
+    const g = x.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r);
+    g.addColorStop(0, gold ? '#fff7c4' : '#ffffff'); g.addColorStop(1, gold ? '#9a6200' : '#4a5562');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+  }
+  function rays(x, cx, cy, R, col, n, a) {
+    x.save(); x.translate(cx, cy); x.globalAlpha = a;
+    for (let i = 0; i < n; i++) { x.rotate(Math.PI * 2 / n); const g = x.createLinearGradient(0, 0, 0, -R); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-R * .05, 0); x.lineTo(0, -R); x.lineTo(R * .05, 0); x.fill(); }
+    x.restore();
+  }
+  function glow(x, cx, cy, r, col) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+  function pile(x, R, cx, cy, w, h, n, sz, cols) {
+    const items = [];
+    for (let i = 0; i < n; i++) { const t = R(), u = R(); items.push({ x: cx + (t - .5) * w * (1 - u * .5), y: cy - u * h + (R() - .5) * h * .2, r: sz * (.75 + R() * .5), a: (R() - .5) * .9, c: cols[Math.floor(R() * cols.length)], coin: R() < .35 }); }
+    items.sort((a, b) => a.y - b.y);
+    for (const it of items) it.coin ? coin(x, it.x, it.y, it.r * .7, .55 + R() * .4) : gem(x, null, it.x, it.y, it.r, it.a, it.c);
+  }
+
+  // ---------- jednotlivé balíčky ----------
+  function pouch(x, S, R) { // 0: sametový měšec se šňůrkou a 3 gemy
+    glow(x, S * .5, S * .55, S * .45, 'rgba(120,200,255,.35)');
+    const cx = S * .5, by = S * .86;
+    x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(cx, by + S * .02, S * .28, S * .05, 0, 0, 7); x.fill();
+    const g = x.createRadialGradient(cx - S * .1, S * .55, S * .05, cx, S * .62, S * .32); g.addColorStop(0, '#5b7cff'); g.addColorStop(.6, '#2a3fb8'); g.addColorStop(1, '#101a5c');
+    x.fillStyle = g; x.beginPath();
+    x.moveTo(cx - S * .12, S * .38); x.bezierCurveTo(cx - S * .36, S * .48, cx - S * .34, by, cx, by); x.bezierCurveTo(cx + S * .34, by, cx + S * .36, S * .48, cx + S * .12, S * .38); x.closePath(); x.fill();
+    // záhyby látky
+    x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = S * .012;
+    for (const k of [-.12, 0, .1]) { x.beginPath(); x.moveTo(cx + S * k * .6, S * .42); x.quadraticCurveTo(cx + S * k * 1.6, S * .62, cx + S * k * 1.1, by - S * .04); x.stroke(); }
+    // límec
+    x.fillStyle = '#1b2a8a'; x.beginPath(); x.moveTo(cx - S * .17, S * .36); x.quadraticCurveTo(cx, S * .3, cx + S * .17, S * .36); x.quadraticCurveTo(cx, S * .44, cx - S * .17, S * .36); x.fill();
+    // zlatá šňůrka a střapce
+    x.strokeStyle = '#ffcc3d'; x.lineWidth = S * .022; x.beginPath(); x.moveTo(cx - S * .15, S * .4); x.quadraticCurveTo(cx, S * .46, cx + S * .15, S * .4); x.stroke();
+    x.lineWidth = S * .012; x.beginPath(); x.moveTo(cx + S * .02, S * .44); x.bezierCurveTo(cx + S * .12, S * .5, cx + S * .1, S * .58, cx + S * .16, S * .62); x.stroke();
+    for (let i = 0; i < 6; i++) { x.strokeStyle = i % 2 ? '#ffe28a' : '#d9961a'; x.beginPath(); x.moveTo(cx + S * .16, S * .62); x.lineTo(cx + S * (.13 + i * .012), S * .7); x.stroke(); }
+    // gemy na vršku
+    gem(x, 0, cx - S * .06, S * .3, S * .07, -.3, 0); gem(x, 0, cx + S * .07, S * .29, S * .065, .35, 1); gem(x, 0, cx, S * .25, S * .075, 0, 4);
+    sparkle(x, cx + S * .2, S * .24, S * .03, .9); sparkle(x, cx - S * .22, S * .5, S * .02, .7);
+  }
+  function satchel(x, S, R) { // 1: kožená brašna, gemy se sypou ven
+    glow(x, S * .5, S * .55, S * .48, 'rgba(255,120,200,.3)');
+    const cx = S * .5;
+    x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(cx, S * .88, S * .36, S * .05, 0, 0, 7); x.fill();
+    // popruh
+    x.strokeStyle = '#5a2e12'; x.lineWidth = S * .035; x.beginPath(); x.moveTo(cx - S * .26, S * .5); x.bezierCurveTo(cx - S * .3, S * .12, cx + S * .3, S * .12, cx + S * .26, S * .5); x.stroke();
+    x.strokeStyle = 'rgba(255,220,180,.25)'; x.lineWidth = S * .006; x.setLineDash([S * .012, S * .01]); x.beginPath(); x.moveTo(cx - S * .25, S * .5); x.bezierCurveTo(cx - S * .29, S * .14, cx + S * .29, S * .14, cx + S * .25, S * .5); x.stroke(); x.setLineDash([]);
+    // tělo
+    const g = x.createLinearGradient(0, S * .45, 0, S * .88); g.addColorStop(0, '#b0622a'); g.addColorStop(1, '#5a2a0e');
+    x.fillStyle = g; x.beginPath(); x.moveTo(cx - S * .3, S * .48); x.quadraticCurveTo(cx - S * .34, S * .86, cx - S * .18, S * .87); x.lineTo(cx + S * .18, S * .87); x.quadraticCurveTo(cx + S * .34, S * .86, cx + S * .3, S * .48); x.closePath(); x.fill();
+    // prošití
+    x.strokeStyle = 'rgba(255,225,190,.55)'; x.lineWidth = S * .006; x.setLineDash([S * .014, S * .01]);
+    x.beginPath(); x.moveTo(cx - S * .27, S * .52); x.quadraticCurveTo(cx - S * .3, S * .83, cx - S * .17, S * .84); x.lineTo(cx + S * .17, S * .84); x.quadraticCurveTo(cx + S * .3, S * .83, cx + S * .27, S * .52); x.stroke(); x.setLineDash([]);
+    // gemy uvnitř (vykukují)
+    pile(x, R, cx, S * .5, S * .5, S * .12, 9, S * .06, [0, 1, 4, 2]);
+    // klopa
+    const f = x.createLinearGradient(0, S * .4, 0, S * .66); f.addColorStop(0, '#c97a3a'); f.addColorStop(1, '#7a3a14');
+    x.fillStyle = f; x.beginPath(); x.moveTo(cx - S * .31, S * .47); x.quadraticCurveTo(cx, S * .42, cx + S * .31, S * .47); x.lineTo(cx + S * .2, S * .62); x.quadraticCurveTo(cx, S * .7, cx - S * .2, S * .62); x.closePath(); x.fill();
+    // přezka
+    x.fillStyle = '#e8b13a'; x.fillRect(cx - S * .045, S * .6, S * .09, S * .07); x.fillStyle = '#5a2a0e'; x.fillRect(cx - S * .025, S * .615, S * .05, S * .04);
+    // gemy vysypané vedle
+    gem(x, 0, cx + S * .33, S * .82, S * .055, .5, 1); gem(x, 0, cx + S * .24, S * .86, S * .045, -.3, 2); coin(x, cx - S * .33, S * .84, S * .04, .5);
+    sparkle(x, cx + S * .3, S * .3, S * .03, 1); sparkle(x, cx - S * .3, S * .36, S * .022, .8);
+  }
+  function chest(x, S, R, gold) { // 2: kovaná truhla, 3: zlatá královská
+    const cx = S * .5, W = S * .66, X = cx - W / 2, Y = S * .5, H = S * .3;
+    if (gold) { rays(x, cx, S * .48, S * .55, 'rgba(255,220,120,.9)', 18, .55); glow(x, cx, S * .45, S * .5, 'rgba(255,200,60,.45)'); }
+    else glow(x, cx, S * .5, S * .45, 'rgba(120,255,170,.3)');
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx, Y + H + S * .02, W * .58, S * .05, 0, 0, 7); x.fill();
+    // otevřené víko (za pokladem)
+    x.save(); x.beginPath(); x.moveTo(X + S * .02, Y); x.lineTo(X + S * .06, Y - S * .25); x.quadraticCurveTo(cx, Y - S * .36, X + W - S * .06, Y - S * .25); x.lineTo(X + W - S * .02, Y); x.closePath(); x.clip();
+    wood(x, X, Y - S * .4, W, S * .4, gold ? '#8a2b1e' : '#7a4a22', gold ? '#3e0e08' : '#3a1e0a', R);
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(X, Y - S * .1, W, S * .1);
+    x.restore();
+    metalBand(x, X + S * .03, Y - S * .27, W - S * .06, S * .025, gold);
+    // poklad
+    if (gold) glow(x, cx, Y - S * .02, S * .28, 'rgba(255,240,170,.8)');
+    pile(x, R, cx, Y + S * .02, W * .95, S * .16, gold ? 26 : 16, S * (gold ? .07 : .065), gold ? [3, 1, 0, 4, 5, 2] : [2, 0, 1, 4]);
+    // tělo truhly
+    wood(x, X, Y, W, H, gold ? '#9a3322' : '#8a5428', gold ? '#4a120a' : '#45220c', R);
+    for (const yy of [Y, Y + H * .45, Y + H - S * .03]) metalBand(x, X - S * .01, yy, W + S * .02, S * .035, gold);
+    for (const xx of [X + S * .04, X + W - S * .08]) metalBand(x, xx, Y, S * .04, H, gold);
+    for (const [xx, yy] of [[X + S * .06, Y + S * .02], [X + W - S * .06, Y + S * .02], [X + S * .06, Y + H - S * .015], [X + W - S * .06, Y + H - S * .015]]) rivet(x, xx, yy, S * .011, gold);
+    // zámek
+    const lg = x.createLinearGradient(0, Y + H * .3, 0, Y + H * .7); lg.addColorStop(0, gold ? '#fff1a8' : '#dfe6ee'); lg.addColorStop(1, gold ? '#9a6200' : '#4a5562');
+    x.fillStyle = lg; x.beginPath(); x.moveTo(cx - S * .055, Y + H * .3); x.lineTo(cx + S * .055, Y + H * .3); x.lineTo(cx + S * .055, Y + H * .62); x.quadraticCurveTo(cx, Y + H * .78, cx - S * .055, Y + H * .62); x.closePath(); x.fill();
+    x.fillStyle = '#1a0c04'; x.beginPath(); x.arc(cx, Y + H * .44, S * .012, 0, 7); x.fill(); x.fillRect(cx - S * .005, Y + H * .44, S * .01, S * .03);
+    if (gold) { // koruna na vršku + rubín v zámku
+      gem(x, 0, cx, Y + H * .52, S * .022, 0, 5);
+      const ky = Y - S * .2, kc = cx;
+      x.save(); x.translate(kc, ky); x.rotate(-.12);
+      const cg = x.createLinearGradient(0, -S * .1, 0, S * .04); cg.addColorStop(0, '#fff3b0'); cg.addColorStop(.5, '#ffc22e'); cg.addColorStop(1, '#a86500');
+      x.fillStyle = cg; x.beginPath(); x.moveTo(-S * .12, S * .04); x.lineTo(-S * .13, -S * .06); x.lineTo(-S * .065, -S * .015); x.lineTo(0, -S * .1); x.lineTo(S * .065, -S * .015); x.lineTo(S * .13, -S * .06); x.lineTo(S * .12, S * .04); x.closePath(); x.fill();
+      x.strokeStyle = '#8a5600'; x.lineWidth = S * .006; x.stroke();
+      for (const [px, py, c] of [[-S * .13, -S * .065, 1], [0, -S * .105, 5], [S * .13, -S * .065, 0]]) { x.fillStyle = GEM[c][1]; x.beginPath(); x.arc(px, py, S * .016, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(px - S * .005, py - S * .005, S * .005, 0, 7); x.fill(); }
+      gem(x, 0, 0, S * .005, S * .028, 0, 4);
+      x.restore();
+    }
+    for (let i = 0; i < (gold ? 7 : 4); i++) sparkle(x, cx + (R() - .5) * W * 1.1, Y - S * .05 - R() * S * .3, S * (.015 + R() * .02), .7 + R() * .3);
+  }
+  function hoard(x, S, R) { // 4: dračí poklad – hora pokladu, drak z obrysu, hvězdný třpyt
+    // noční jeskyně
+    const bg = x.createRadialGradient(S * .5, S * .55, S * .05, S * .5, S * .5, S * .5); bg.addColorStop(0, 'rgba(255,190,80,.55)'); bg.addColorStop(.5, 'rgba(160,40,140,.35)'); bg.addColorStop(1, 'rgba(20,0,40,0)');
+    x.fillStyle = bg; x.fillRect(0, 0, S, S);
+    rays(x, S * .5, S * .62, S * .48, 'rgba(255,230,150,.95)', 24, .45);
+    // silueta draka obtočeného kolem pokladu (křídla, krk, hlava)
+    x.save(); x.fillStyle = 'rgba(60,10,70,.9)';
+    x.beginPath(); x.moveTo(S * .1, S * .78); x.bezierCurveTo(S * .02, S * .45, S * .18, S * .2, S * .34, S * .3); x.bezierCurveTo(S * .26, S * .36, S * .24, S * .5, S * .3, S * .58);
+    x.bezierCurveTo(S * .34, S * .4, S * .46, S * .22, S * .62, S * .18); x.bezierCurveTo(S * .7, S * .16, S * .78, S * .2, S * .8, S * .14); x.lineTo(S * .86, S * .2); x.bezierCurveTo(S * .8, S * .26, S * .72, S * .26, S * .66, S * .3);
+    x.bezierCurveTo(S * .7, S * .36, S * .78, S * .32, S * .92, S * .3); x.bezierCurveTo(S * .98, S * .5, S * .9, S * .7, S * .9, S * .8); x.closePath(); x.fill();
+    // blány křídel
+    x.strokeStyle = 'rgba(200,120,255,.35)'; x.lineWidth = S * .008;
+    for (const [a, b, c, d] of [[.14, .72, .22, .34], [.2, .74, .3, .32], [.86, .74, .9, .36], [.8, .76, .84, .34]]) { x.beginPath(); x.moveTo(S * a, S * b); x.quadraticCurveTo(S * (a + c) / 2 - S * .04, S * (b + d) / 2, S * c, S * d); x.stroke(); }
+    // oko
+    x.fillStyle = '#ffd23a'; x.beginPath(); x.ellipse(S * .79, S * .19, S * .018, S * .009, -.3, 0, 7); x.fill(); x.fillStyle = '#300'; x.fillRect(S * .788, S * .182, S * .004, S * .016);
+    x.restore();
+    glow(x, S * .5, S * .7, S * .34, 'rgba(255,230,150,.85)');
+    // hora pokladu
+    pile(x, R, S * .5, S * .86, S * .8, S * .3, 46, S * .065, [3, 3, 1, 0, 4, 5, 2]);
+    // velký diamant na vrcholu
+    glow(x, S * .5, S * .5, S * .16, 'rgba(255,255,255,.9)');
+    gem(x, 0, S * .5, S * .5, S * .11, 0, 4);
+    // pohár a koruna
+    x.save(); x.translate(S * .25, S * .66); x.rotate(-.25);
+    const cg = x.createLinearGradient(-S * .05, 0, S * .05, 0); cg.addColorStop(0, '#9a6200'); cg.addColorStop(.5, '#fff1a8'); cg.addColorStop(1, '#9a6200');
+    x.fillStyle = cg; x.beginPath(); x.moveTo(-S * .05, -S * .08); x.quadraticCurveTo(-S * .05, S * .0, 0, S * .01); x.quadraticCurveTo(S * .05, S * .0, S * .05, -S * .08); x.closePath(); x.fill();
+    x.fillRect(-S * .008, S * .01, S * .016, S * .05); x.fillRect(-S * .035, S * .055, S * .07, S * .012);
+    gem(x, 0, 0, -S * .045, S * .018, 0, 5); x.restore();
+    for (let i = 0; i < 12; i++) sparkle(x, S * (.08 + R() * .84), S * (.08 + R() * .6), S * (.012 + R() * .025), .6 + R() * .4);
+  }
+
+  function draw(tier, size) {
+    const key = tier + ':' + size;
+    if (cache[key]) return cache[key];
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const x = c.getContext('2d'), R = rng(1234 + tier * 97);
+    [pouch, satchel, (a, b, r) => chest(a, b, r, false), (a, b, r) => chest(a, b, r, true), hoard][Math.max(0, Math.min(4, tier))](x, size, R);
+    return (cache[key] = c);
+  }
+  return { draw, url: (t, s) => draw(t, s).toDataURL() };
+})();
+
 const SHOP_GEMS = [
-  { id: 'gems_s',   gems: 120,   price: '0,99 €' },
-  { id: 'gems_m',   gems: 650,   price: '4,99 €',  bonus: 10 },
-  { id: 'gems_l',   gems: 1400,  price: '9,99 €',  bonus: 20, hot: true },
-  { id: 'gems_xl',  gems: 3800,  price: '24,99 €', bonus: 35 },
-  { id: 'gems_xxl', gems: 8500,  price: '49,99 €', bonus: 50 },
-  { id: 'gems_max', gems: 18000, price: '99,99 €', bonus: 70, best: true }
+  { id: 'gems_29',   gems: 150,   price: '29 Kč' },
+  { id: 'gems_89',   gems: 500,   price: '89 Kč',   bonus: 10 },
+  { id: 'gems_139',  gems: 850,   price: '139 Kč',  bonus: 20, hot: true },
+  { id: 'gems_600',  gems: 4000,  price: '600 Kč',  bonus: 35 },
+  { id: 'gems_1499', gems: 11000, price: '1 499 Kč', bonus: 50, best: true }
 ];
 const SHOP_GOLD = [
   { gold: 2000, gems: 20 }, { gold: 5500, gems: 50 }, { gold: 12000, gems: 100, hot: true },
@@ -1203,9 +1425,9 @@ const MERCHANT_LINES = [
   ['Dnešní nabídky platí jen do půlnoci!', "Today's deals last only until midnight!"],
   ['Když dojdou životy, nezoufej – mám tu plné srdce.', "Out of lives? Don't worry – I have a full heart for you."]
 ];
-const NO_ADS = { id: 'no_ads', price: '2,99 €' };
-const STARTER_PACK = { id: 'starter', price: '1,99 €', gems: 300, gold: 5000, chest: 'gold', boosters: 6, lives: 10, inf: 120 };
-const PREMIUM_PASS = { id: 'bp_premium', price: '4,99 €' };
+const NO_ADS = { id: 'no_ads', price: '89 Kč' };
+const STARTER_PACK = { id: 'starter', price: '29 Kč', gems: 300, gold: 5000, chest: 'gold', boosters: 6, lives: 10, inf: 120 };
+const PREMIUM_PASS = { id: 'bp_premium', price: '139 Kč' };
 
 /* ---------- příběh: Bobík a Kyselý mrak ---------- */
 const STORY = {
@@ -1497,6 +1719,7 @@ const Portal = (() => {
           pgRw = { ok: false, done: ok => resolve(done(ok)) }; bridge.advertisement.showRewarded('bonus'); return;
         }
         if (name === 'gamepix' && sdkReady) { GamePix.ads.rewarded().then(r => resolve(done(!!(r && r.success))), () => resolve(done(false))); return; }
+        if (name === 'android' && window.BWAdMob && BWAdMob.available()) { BWAdMob.rewarded().then(ok => resolve(done(ok))); return; }
         if (name !== 'web') { resolve(done(false)); return; }
       } catch (e) { /* spadne do testovací reklamy */ }
       // bez SDK: testovací reklama (jen vývoj / samostatný web)
@@ -1525,16 +1748,39 @@ const Portal = (() => {
 
   /* nákupy: Google Play Billing (Capacitor plugin), jinde vývojový režim */
   function iapAvailable() { return name === 'android' || dev; }
+  /* gemy jdou koupit opakovaně (spotřebují se), ostatní (starter, bez reklam, premium) jen jednou a obnoví se po přeinstalaci */
+  const IAP_ONCE = ['starter', 'no_ads', 'bp_premium'];
   async function purchase(productId) {
     try {
-      if (name === 'android' && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativePurchases) {
-        const r = await Capacitor.Plugins.NativePurchases.purchaseProduct({ productIdentifier: productId, productType: productId === 'no_ads' ? 'inapp' : 'inapp' });
-        return !!(r && (r.transactionId || r.purchaseToken));
+      const P = name === 'android' && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativePurchases;
+      if (P) {
+        const r = await P.purchaseProduct({ productIdentifier: productId, productType: 'inapp', quantity: 1 });
+        const ok = !!(r && (r.transactionId || r.purchaseToken));
+        if (ok && r.purchaseToken && !IAP_ONCE.includes(productId)) { try { await P.consumePurchase({ purchaseToken: r.purchaseToken }); } catch (e) {} }
+        return ok;
       }
     } catch (e) { return false; }
     if (dev) { await UI.fakeAd(L('Testovací nákup', 'Test purchase'), 900); return true; }
     return false;
   }
+
+  /* Android: obnovení jednorázových nákupů (bez reklam, premium, starter) a dokončení nedoručených gemů */
+  async function restoreAndroid() {
+    try {
+      const P = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativePurchases;
+      if (!P || !S) return;
+      const r = await P.getPurchases({ productType: 'inapp' });
+      let ch = false;
+      for (const p of (r && r.purchases) || []) {
+        const id = p.productIdentifier || p.productId;
+        if (id === 'no_ads' && !S.noAds) { S.noAds = true; ch = true; }
+        else if (id === 'bp_premium' && !S.bp.premium) { S.bp.premium = true; ch = true; }
+        else if (id === 'starter' && !S.starter) { S.starter = true; ch = true; }
+      }
+      if (ch) save(true);
+    } catch (e) {}
+  }
+  if (name === 'android') setTimeout(restoreAndroid, 4000);
 
   /* cloud: CrazyGames data modul (ukládá k účtu hráče); jinde jen lokálně */
   let pgSaveT = 0;
@@ -4311,11 +4557,32 @@ const Game = (() => {
   async function bonusRound(g) {
     g.over = true; g.busy = true;
     if (!g.fast) { Audio2.play('win'); g.texts.push({ x: BOARD_CX, y: BOARD_CY, t: 0, txt: L('Bobulová bonanza!', 'Berry Bonanza!'), col: '#ffe27a', big: true }); g.bob = 1.2; await wait(g, 800); }
-    // zbylé střely jako ohňostroj
+    // zbylé střely jako ohňostroj: každá vyletí z praku, rozbije bublinu a vybuchne
+    const BCOL = ['#ff5a6e', '#ffd23f', '#5be06f', '#5aa0ff', '#c27bff', '#ff9a3a'];
     while (g.moves > 0) {
       g.moves--; g.score += 300;
-      if (!g.fast) { const x = X0 + 40 + Math.random() * (X1 - X0 - 80), y = 120 + Math.random() * 260; popFx(g, x, y, Math.floor(Math.random() * 6), 14); g.texts.push({ x, y, t: 0, txt: '+300', col: '#ffffff' }); Audio2.play('pop', 4 + (g.moves % 6)); UI.gameHud(g); await wait(g, 110); }
+      if (!g.fast) {
+        const cells = []; g.b.forEach((row, r) => row.forEach((q, c) => { if (q) cells.push([r, c]); }));
+        let x, y, hit = null;
+        if (cells.length) { const [r, c] = cells[Math.floor(Math.random() * cells.length)]; hit = [r, c]; x = cxOf(r, c); y = cyOf(g, r); }
+        else { x = X0 + 40 + Math.random() * (X1 - X0 - 80); y = 120 + Math.random() * 260; }
+        const col = BCOL[Math.floor(Math.random() * BCOL.length)];
+        g.fx.push({ kind: 'rocket', x0: SX, y0: SY - 20, x1: x, y1: y, t: 0, life: 0.32, col });
+        Audio2.play('shoot');
+        setTimeout(() => {
+          if (hit && g.b[hit[0]] && g.b[hit[0]][hit[1]]) { const q = g.b[hit[0]][hit[1]]; g.b[hit[0]][hit[1]] = null; g.fx.push({ kind: 'pop', q, x, y, t: 0, life: 0.25 }); }
+          g.fx.push({ kind: 'blast', x, y, t: 0, life: 0.6, rad: D * 2.4, c0: '#ffffff', c1: col });
+          g.fx.push({ kind: 'ring', x, y, t: 0, life: 0.5, col, big: true });
+          popFx(g, x, y, Math.floor(Math.random() * 6), 22);
+          for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283; g.fx.push({ kind: 'spark', x, y, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, t: 0, life: 0.55, col }); }
+          g.texts.push({ x, y: y - 10, t: 0, txt: '+300', col });
+          g.flash = Math.max(g.flash || 0, 0.05); shake = Math.max(shake, 3);
+          Audio2.play('pop', 4 + (g.moves % 6)); UI.gameHud(g);
+        }, 320);
+        await wait(g, 230);
+      }
     }
+    if (!g.fast) await wait(g, 450);
     // všechny bubliny spadnou
     let n = 0;
     g.b.forEach((row, r) => row.forEach((q, c) => { if (!q) return; n++; if (!g.fast) g.falling.push({ q, x: cxOf(r, c), y: cyOf(g, r), vx: (Math.random() - 0.5) * 220, vy: -200 - Math.random() * 200, rot: 0, vr: (Math.random() - 0.5) * 6 }); g.b[r][c] = null; }));
@@ -4457,7 +4724,7 @@ const Game = (() => {
       const f = g.falling[i]; f.vy += 1800 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt;
       if (f.y > H - 70 && f.vy > 0) { if (!f.b) { f.b = 1; popFx(g, f.x, H - 70, f.q.c, 6); g.texts.push({ x: f.x, y: H - 100, t: 0, txt: '+40', col: '#ffffff' }); g.falling.splice(i, 1); Audio2.play('pop', 2); } }
     }
-    for (let i = g.fx.length - 1; i >= 0; i--) { const f = g.fx[i]; f.t += dt; if (f.kind === 'part') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; } if (f.t > f.life) g.fx.splice(i, 1); }
+    for (let i = g.fx.length - 1; i >= 0; i--) { const f = g.fx[i]; f.t += dt; if (f.kind === 'part') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 600 * dt; } else if (f.kind === 'spark') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= 0.94; f.vy = f.vy * 0.94 + 260 * dt; } if (f.t > f.life) g.fx.splice(i, 1); }
     for (let i = g.texts.length - 1; i >= 0; i--) { const s0 = g.texts[i]; s0.t += dt; if (s0.t > (s0.big ? 1.4 : 1)) g.texts.splice(i, 1); }
     if (g.confetti) { g.confetti.forEach(c => { c.y += c.vy * dt; c.x += c.vx * dt; c.r += c.vr * dt; if (c.life) { c.life -= dt; c.vy += 700 * dt; c.vx *= 1 - 1.5 * dt; } }); g.confetti = g.confetti.filter(c => !c.life || c.life > 0); }
     ['flash', 'recoil', 'bob', 'villain', 'swapAnim'].forEach(k0 => { if (g[k0] > 0) g[k0] = Math.max(0, g[k0] - dt); });
@@ -4602,6 +4869,8 @@ const Game = (() => {
       else if (f.kind === 'blast') { if (p < 0) continue; const R1 = f.rad * (0.35 + 0.65 * Math.sqrt(p)); cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = cx.createRadialGradient(f.x, f.y, 0, f.x, f.y, R1); gr.addColorStop(0, Sweet.rgba(f.c0, 1 - p)); gr.addColorStop(0.45, Sweet.rgba(f.c1, (1 - p) * 0.8)); gr.addColorStop(1, Sweet.rgba(f.c1, 0)); cx.fillStyle = gr; cx.beginPath(); cx.arc(f.x, f.y, R1, 0, Math.PI * 2); cx.fill(); cx.restore(); }
       else if (f.kind === 'zap') { if (p < 0) continue; cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round'; const mx = (f.x0 + f.x1) / 2 + Math.sin(f.t * 40 + f.x1) * 16, my = (f.y0 + f.y1) / 2 + Math.cos(f.t * 37) * 10; [[9, Sweet.rgba(f.col, (1 - p) * 0.55)], [3, `rgba(255,255,255,${1 - p})`]].forEach(([lw, st]) => { cx.strokeStyle = st; cx.lineWidth = lw; cx.beginPath(); cx.moveTo(f.x0, f.y0); cx.quadraticCurveTo(mx, my, f.x1, f.y1); cx.stroke(); }); cx.restore(); }
       else if (f.kind === 'beam2') { const a0 = 1 - p; cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round'; [[D * 1.1 * (1 - p * 0.5), Sweet.rgba(f.c, a0 * 0.6)], [D * 0.35, `rgba(255,240,200,${a0})`]].forEach(([lw, st]) => { cx.strokeStyle = st; cx.lineWidth = lw; cx.lineJoin = 'round'; cx.beginPath(); f.pts.forEach(([px, py], k) => k ? cx.lineTo(px, py) : cx.moveTo(px, py)); cx.stroke(); }); cx.restore(); }
+      else if (f.kind === 'rocket') { const e = Math.min(1, p), x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e - Math.sin(e * Math.PI) * 60; const e2 = Math.max(0, e - 0.25), xb = f.x0 + (f.x1 - f.x0) * e2, yb = f.y0 + (f.y1 - f.y0) * e2 - Math.sin(e2 * Math.PI) * 60; cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round'; [[14, Sweet.rgba(f.col, 0.35)], [6, Sweet.rgba(f.col, 0.9)], [2.5, '#ffffff']].forEach(([lw, st]) => { cx.strokeStyle = st; cx.lineWidth = lw; cx.beginPath(); cx.moveTo(xb, yb); cx.lineTo(x, y); cx.stroke(); }); const gr = cx.createRadialGradient(x, y, 0, x, y, 22); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, Sweet.rgba(f.col, 0.9)); gr.addColorStop(1, Sweet.rgba(f.col, 0)); cx.fillStyle = gr; cx.beginPath(); cx.arc(x, y, 22, 0, 7); cx.fill(); cx.restore(); }
+      else if (f.kind === 'spark') { cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = Math.max(0, 1 - p); cx.strokeStyle = f.col; cx.lineWidth = 4 * (1 - p) + 1; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x - f.vx * 0.05, f.y - f.vy * 0.05); cx.stroke(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(f.x, f.y, 2.2, 0, 7); cx.fill(); cx.restore(); }
       else if (f.kind === 'ring') { if (p < 0) continue; const R0 = (f.big ? 130 : 40) * p + 10; cx.strokeStyle = Sweet.rgba(f.col, 1 - p); cx.lineWidth = (f.big ? 12 : 5) * (1 - p) + 1; Sweet.ell(cx, f.x, f.y, R0, R0); cx.stroke(); }
       else if (f.kind === 'fly') { const tx = 150, ty = 300, e = p * p; const x = f.x + (tx - f.x) * e, y = f.y + (ty - f.y) * e - Math.sin(p * Math.PI) * 80; cx.globalAlpha = 1 - p * 0.3; cx.drawImage(Sweet.tile(S.tiles.eq, f.ci, 64), x - 18, y - 18, 36, 36); cx.globalAlpha = 1; }
     }
@@ -4623,11 +4892,16 @@ const Game = (() => {
   }
   function tutHand(g, t) {
     if (aim != null || g.shot) return;
-    const best = bestShot(g); if (!best) return;
-    const p = (t * 0.6) % 1, e = Math.min(1, p / 0.6);
-    const tx = SX + Math.cos(best.ang) * 220, ty = SY - Math.sin(best.ang) * 220;
+    // cíl se drží, dokud hráč nevystřelí – ruka neskáče sem a tam
+    const key = g.moves;
+    if (!g.tutB || g.tutK !== key) { g.tutB = bestShot(g); g.tutK = key; }
+    const best = g.tutB; if (!best) return;
+    const p = (t / 3.2) % 1;                      // jeden pohyb za 3,2 s
+    const e0 = Math.min(1, p / 0.55), e = e0 < 0.5 ? 2 * e0 * e0 : 1 - Math.pow(-2 * e0 + 2, 2) / 2;
+    const tx = SX + Math.cos(best.ang) * 200, ty = SY - Math.sin(best.ang) * 200;
     const x = SX + (tx - SX) * e, y = SY + (ty - SY) * e;
-    cx.drawImage(Icons.canvas('hand'), x - 14, y - 4, 64, 64);
+    const al = p < 0.08 ? p / 0.08 : p > 0.85 ? Math.max(0, (1 - p) / 0.15) : 1;
+    cx.save(); cx.globalAlpha = al; cx.drawImage(Icons.canvas('hand'), x - 14, y - 4, 64, 64); cx.restore();
   }
   function drawMenu(t) {
     cx.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
@@ -4802,6 +5076,10 @@ const UI = (() => {
     const set = (id, n) => document.querySelectorAll('[data-badge="' + id + '"]').forEach(b => { b.textContent = n ? n : ''; b.style.display = n ? '' : 'none'; });
     set('daily', Daily.canClaim() ? 1 : 0); set('wheel', Wheel.freeReady() ? 1 : 0); set('quests', Quests.claimable());
     set('ach', Ach.count()); set('pass', BP.count()); set('tour', [0, 1, 2, 3].filter(i => Tour.can(i)).length);
+    const side = (Daily.canClaim() ? 1 : 0) + (Wheel.freeReady() ? 1 : 0) + Quests.claimable() + Ach.count() + BP.count() + [0, 1, 2, 3].filter(i => Tour.can(i)).length + (S.dch && !S.dch.done ? 1 : 0);
+    set('nav_home', side);
+    set('nav_shop', S.mine !== dayNum() ? 1 : 0);
+    set('nav_collection', 0);
   }
   function topbar() {
     const fr = FRAMES.find(f => f.id === S.frames.eq) || FRAMES[0];
@@ -4812,9 +5090,28 @@ const UI = (() => {
       <div class="cur"><span>💎</span><b id="gems">${fmt(S.gems)}</b><button class="plus" data-go="shop:gems">+</button></div>
       <button class="ib" data-go="settings" aria-label="settings">⚙️</button></div>`;
   }
+  /* co hráč dostane za výhru – aby věděl, na co hraje */
+  function lvRewards(L0) {
+    const first = L0 >= S.unlocked, out = [];
+    out.push('🪙 ' + fmt(Math.round((40 + Math.min(L0, 500) * 2) * (first ? 1.5 : 1) * 1.2)) + '+');
+    const lv = Levels.get(L0);
+    if (first && lv.hard) out.push('💎 10'); else if (first && L0 % 5 === 0) out.push('💎 3');
+    if (first && L0 % EP_LEVELS === 0) out.push('🎁 ' + N(CHESTS.gold), '❤️ +5');
+    else if (first && L0 % 5 === 0) out.push('❤️ +1');
+    out.push('⭐⭐⭐ = ❤️ +1');
+    return out;
+  }
+  function nextRewards() {
+    const L0 = Math.min(S.unlocked, MAX_LEVEL);
+    const nGem = Math.ceil(L0 / 5) * 5, nEp = Math.ceil(L0 / EP_LEVELS) * EP_LEVELS;
+    const it = [];
+    it.push(`<div class="nr"><i>💎</i><span>${L('Úroveň', 'Level')} ${nGem}</span><b>${nGem === L0 ? L('teď!', 'now!') : L('za', 'in') + ' ' + (nGem - L0)}</b></div>`);
+    it.push(`<div class="nr"><i>🎁</i><span>${N(CHESTS.gold)} · ${L('úroveň', 'level')} ${nEp}</span><b>${nEp === L0 ? L('teď!', 'now!') : L('za', 'in') + ' ' + (nEp - L0)}</b></div>`);
+    return `<div class="nextrw"><h4>🎯 ${L('Další odměny', 'Next rewards')}</h4>${it.join('')}</div>`;
+  }
   function nav(a) {
     const t = [['shop', '🛒', L('Obchod', 'Shop')], ['home', '🍓', L('Hrát', 'Play')], ['collection', '🎨', L('Kolekce', 'Collection')]];
-    return '<nav class="nav">' + t.map(([id, ic, n]) => `<button class="${a === id ? 'on' : ''}" data-go="${id}"><i>${ic}</i><span>${n}</span></button>`).join('') + '</nav>';
+    return '<nav class="nav">' + t.map(([id, ic, n]) => `<button class="${a === id ? 'on' : ''}" data-go="${id}"><i>${ic}</i><span>${n}</span><em data-badge="nav_${id}"></em></button>`).join('') + '</nav>';
   }
   function sideBtn(id, ic, n) { return `<button class="sbtn" data-go="${id}"><i>${ic}</i><span>${n}</span><em data-badge="${id}"></em></button>`; }
 
@@ -4848,6 +5145,7 @@ const UI = (() => {
             <button class="mode" data-go="map"><i>🗺️</i><b>${L('Mapa', 'Map')}</b><small>★ ${fmt(S.stats.stars)}</small></button>
             <button class="mode hot2" data-go="tour"><i>🏅</i><b>${L('Týdenní turnaj', 'Weekly')}</b><small>${L('Výher', 'Wins')}: ${S.tour.best}</small></button>
           </div>
+          ${nextRewards()}
         </div>
         <div class="side right">${sideBtn('pass', '🎖️', 'Pass')}${sideBtn('lives', '❤️', L('Životy', 'Lives'))}${sideBtn('lb', '📊', L('Rekordy', 'Records'))}${!S.starter ? `<button class="sbtn hot" data-go="starter"><i>🎁</i><span>${L('Start balíček', 'Starter')}</span></button>` : sideBtn('shop', '💎', L('Obchod', 'Shop'))}</div>
       </div>` + nav('home');
@@ -4940,9 +5238,9 @@ const UI = (() => {
           + SHOP_CHESTS.map((c, k) => stall((c.best ? 'best ' : '') + (c.n ? 'multi' : ''), `<div class="cstack">${Array.from({ length: c.n || 1 }, (_, q) => `<img src="${Art.chest(c.c, 160).toDataURL()}" style="--q:${q}" width="${c.n ? 78 : 104}" height="${c.n ? 78 : 104}" alt="">`).join('')}</div><h4>${c.n ? c.n + '× ' : ''}${N(CHESTS[c.c])}</h4><small>🪙 ${fmt(CHESTS[c.c].gold[0])}+ · 🧰×${CHESTS[c.c].boosters} · ${Math.round(CHESTS[c.c].skin * 100)} % ${L('skin', 'skin')}</small>${gemBtn('buyChest', k, c.gems)}`, c.save ? tag('-' + c.save + ' %', 'red') : c.best ? tag(L('NEJVZÁCNĚJŠÍ', 'RAREST'), 'purple') : c.hot ? tag(L('OBLÍBENÁ', 'POPULAR'), 'gold') : '')).join('') + `</div>`;
       }
       if (cur === 'gems') {
-        items += `<div class="srow">` + stall('free', `<div class="bigico">⛏️💎</div><h4>${L('Drahokamový důl', 'Gem mine')}</h4><small>${L('Každý den 5 gemů zdarma', '5 free gems every day')}</small><button class="btn ok big" ${S.mine !== dayNum() ? 'data-act="mine"' : 'disabled'}>${S.mine !== dayNum() ? L('Vytěžit', 'Mine') : '✔ ' + L('Zítra', 'Tomorrow')}</button>`, tag(L('ZDARMA', 'FREE'), 'green'))
+        items += `<div class="srow">` + stall('free', `<div class="bigico">⛏️💎</div><h4>${L('Drahokamový důl', 'Gem mine')}</h4><small>${L('Každý den 30 gemů zdarma', '30 free gems every day')}</small><button class="btn ok big" ${S.mine !== dayNum() ? 'data-act="mine"' : 'disabled'}>${S.mine !== dayNum() ? L('Vytěžit', 'Mine') : '✔ ' + L('Zítra', 'Tomorrow')}</button>`, tag(L('ZDARMA', 'FREE'), 'green'))
           + stall('free', `<div class="bigico">📺💎</div><h4>💎 15</h4><small>${L('Za krátké video', 'For a short video')}</small>${adBtn('adGems', 5 - S.adc.gems)}`, tag(L('ZDARMA', 'FREE'), 'green'))
-          + SHOP_GEMS.map((p0, k) => stall(p0.best ? 'best' : '', `<div class="gpile g${k}">${'💎'.repeat(Math.min(6, k + 1))}</div><h4>💎 ${fmt(p0.gems)}</h4><small>${p0.bonus ? '+' + p0.bonus + ' % ' + L('navíc', 'bonus') : L('Malý měšec', 'Small pouch')}</small><button class="btn ok big" ${iap ? `data-act="iap" data-arg="${p0.id}"` : 'disabled'}>${iap ? p0.price : L('V aplikaci', 'In app')}</button>`, p0.best ? tag(L('NEJLEPŠÍ HODNOTA', 'BEST VALUE'), 'purple') : p0.hot ? tag(L('OBLÍBENÉ', 'POPULAR'), 'gold') : p0.bonus ? tag('+' + p0.bonus + ' %', 'green') : '')).join('') + `</div>`
+          + SHOP_GEMS.map((p0, k) => stall(p0.best ? 'best' : '', `<img class="packimg" src="${PackArt.url(k, 220)}" width="140" height="140" alt=""><h4>💎 ${fmt(p0.gems)}</h4><small>${p0.bonus ? '+' + p0.bonus + ' % ' + L('navíc', 'bonus') : L('Malý měšec', 'Small pouch')}</small><button class="btn ok big" ${iap ? `data-act="iap" data-arg="${p0.id}"` : 'disabled'}>${iap ? p0.price : L('V aplikaci', 'In app')}</button>`, p0.best ? tag(L('NEJLEPŠÍ HODNOTA', 'BEST VALUE'), 'purple') : p0.hot ? tag(L('OBLÍBENÉ', 'POPULAR'), 'gold') : p0.bonus ? tag('+' + p0.bonus + ' %', 'green') : '')).join('') + `</div>`
           + (iap ? '' : `<p class="note">${L('Gemy za peníze jsou v aplikaci pro Android. Na webu je získáš zdarma v dole, za videa, v truhlách a v Battle Passu.', 'Gems for money are in the Android app. On the web, get them free from the mine, videos, chests and the Battle Pass.')}</p>`);
       }
       if (cur === 'gold') {
@@ -5035,6 +5333,7 @@ const UI = (() => {
       const pre = BOOSTERS.filter(b => b.pre);
       return `<h2>${L('Úroveň', 'Level')} ${fmt(lv.L)}${lv.hard ? ` <span class="hardtag">${L('TĚŽKÁ', 'HARD')}</span>` : ''}</h2>
         <div class="lgoal">${goal}</div>
+        <div class="lrw"><b>🎁 ${L('Za výhru dostaneš', 'Win to get')}:</b> ${lvRewards(lv.L).map(t => `<span>${t}</span>`).join('')}</div>
         <p class="note">👣 ${lv.moves} ${L('střel', 'shots')} · ⭐ ${fmt(lv.stars[0])} · ⭐⭐ ${fmt(lv.stars[1])} · ⭐⭐⭐ ${fmt(lv.stars[2])}${S.best[lv.L] ? ' · ' + L('Rekord', 'Best') + ' ' + fmt(S.best[lv.L]) : ''}</p>
         <div class="prebs">${pre.map(b => `<button class="preb ${PRE.has(b.id) ? 'on' : ''} ${S.boosters[b.id] ? '' : 'empty'}" data-act="preToggle" data-arg="${b.id}:${lv.L}"><i>${b.icon}</i><span>${N(b)}</span><em>${S.boosters[b.id] || '+'}</em></button>`).join('')}</div>
         <button class="btn big ok" data-act="startLevel" data-arg="${lv.L}">▶ ${L('Hrát', 'Play')} <small>❤️ ${Lives.count() === Infinity ? '∞' : Lives.count()}</small></button>`;
@@ -5160,7 +5459,7 @@ const UI = (() => {
     bundleBuy(id) { const b = BUNDLES.find(x => x.id === id); if (S.bundles.includes(id)) return; if (!spendGems(b.gems)) { noGems(); return; } S.bundles.push(id); const got = []; Object.entries(b.abil || {}).forEach(([a, n]) => { S.boosters[a] = (S.boosters[a] || 0) + n; const B = BOOSTERS.find(x => x.id === a); got.push({ icon: B.icon, txt: '+' + n + ' ' + N(B) }); }); got.push(...grant(b.rew)); checkCollections(); save(true); rewards(N(b), got, () => show('shop')); },
     adGems() { if (S.adc.gems >= 5) return; Portal.rewarded().then(ok => { if (ok) { S.adc.gems++; rewards('💎', grant({ gems: 15 }), () => show('shop')); } }); },
     adGold() { if (S.adc.gold >= 5) return; Portal.rewarded().then(ok => { if (ok) { S.adc.gold++; rewards('🪙', grant({ gold: 500 }), () => show('shop')); } }); },
-    mine() { if (S.mine === dayNum()) return; S.mine = dayNum(); Audio2.play('coin'); rewards('⛏️ ' + L('Drahokamový důl', 'Gem mine'), grant({ gems: 5 }), () => show('shop')); },
+    mine() { if (S.mine === dayNum()) return; S.mine = dayNum(); Audio2.play('coin'); rewards('⛏️ ' + L('Drahokamový důl', 'Gem mine'), grant({ gems: 30 }), () => show('shop')); },
     abilBuy(a) { const [id, n, cur] = a.split(':'); const b = BOOSTERS.find(x => x.id === id); const ok = cur === 'gold' ? spendGold(b.gems * 40) : spendGems(b.gems * 4); if (!ok) { if (cur === 'gold') { Audio2.play('error'); toast(L('Nedostatek mincí', 'Not enough coins')); } else noGems(); return; } S.boosters[id] = (S.boosters[id] || 0) + +n; save(); Audio2.play('buy'); toast(b.icon + ' +' + n + ' ' + N(b)); const k0 = $('#screen .mbody').scrollTop; show('shop'); $('#screen .mbody').scrollTop = k0; },
     abilAll() { if (!spendGems(620)) { noGems(); return; } BOOSTERS.forEach(b => S.boosters[b.id] = (S.boosters[b.id] || 0) + 5); save(); rewards(L('Mlsná krabice', 'Treat Box'), BOOSTERS.map(b => ({ icon: b.icon, txt: '+5 ' + N(b) })), () => show('shop')); },
     skinBuy(a) { const [kind, id] = a.split(':'); const o = Shop.skins().find(x => x.kind === kind && x.id === id); if (!o || S[kind].own.includes(id)) return; if (o.gems ? !spendGems(o.gems) : !spendGold(o.gold)) { if (o.gems) noGems(); else { Audio2.play('error'); toast(L('Nedostatek mincí', 'Not enough coins')); } return; } const it = COSM[kind].list.find(x => x.id === id); S[kind].own.push(id); S[kind].eq = id; checkCollections(); save(true); rewards(L('Nový skin!', 'New skin!'), [{ icon: COSM[kind].icon, txt: N(it), rar: it.rar }], () => show('shop')); },
@@ -5372,32 +5671,9 @@ const UI = (() => {
   // první spuštění → rovnou do první úrovně s ručičkou (žádný úvod)
   if (S.stats.games === 0 && S.unlocked === 1) UI.startGame({ mode: 'level', level: 1 });
   else { UI.show('home'); UI.welcomeChain(); }
-  setInterval(() => { if (UI.screen === 'home' && !document.getElementById('screen').classList.contains('hide')) UI.badges(); }, 5000);
+  setInterval(() => { if (!document.getElementById('screen').classList.contains('hide')) UI.badges(); }, 5000);
 })();
 
 </script>
-<script>/* BrosWars – výzva k testování na Google Play (jen web a itch.io) */
-(function(){try{
-var ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(ua)||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return;
-var K='bw-gp-tester',st;try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
-if(st.done||(st.n||0)>=3||(st.next&&Date.now()<st.next))return;
-var cs=/^(cs|sk)/i.test(navigator.language||''),L=function(a,b){return cs?a:b};
-var URL_T='https://broswarsstudio.chatnelo.com/tester/';
-var played=0,NEED=300,shown=false;
-var iv=setInterval(function(){if(document.visibilityState!=='visible'||shown)return;played+=5;if(played>=NEED){clearInterval(iv);show()}},5000);
-function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
-function show(){shown=true;st.n=(st.n||0)+1;st.next=Date.now()+3*864e5;save();
-var w=document.createElement('div');w.id='bw-gp';w.setAttribute('role','dialog');
-w.innerHTML='<div class="bwb"><button class="bwx" aria-label="'+L('Zavřít','Close')+'">×</button>'+
-'<div class="bwi">▶</div><h3>'+L('Hraj naše hry na Androidu jako první!','Play our games on Android first!')+'</h3>'+
-'<p>'+L('Pomoz nám dostat hry BrosWars Studio na Google Play – staň se testerem. Zabere to 2 minuty, je to zdarma a stačí telefon s Androidem.','Help us bring BrosWars Studio games to Google Play – become a tester. It takes 2 minutes, it\'s free and all you need is an Android phone.')+'</p>'+
-'<a class="bwy" href="'+URL_T+'" target="_blank" rel="noopener">'+L('Chci být tester','I want to test')+'</a><button class="bwn">'+L('Teď ne','Not now')+'</button></div>';
-var s=document.createElement('style');s.textContent='#bw-gp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(4,6,15,.62);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#bw-gp .bwb{position:relative;width:min(380px,88vw);background:linear-gradient(180deg,#141a33,#0a0e1f);color:#eef3ff;border:1px solid #3b6cff;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 0 30px rgba(59,108,255,.45)}#bw-gp h3{margin:6px 0 8px;font-size:19px}#bw-gp p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#c9d3f0}#bw-gp .bwi{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#34a853;color:#fff;font-size:20px;line-height:44px}#bw-gp .bwy{display:block;padding:12px;border-radius:12px;background:#3b6cff;color:#fff;text-decoration:none;font-weight:700;font-size:16px}#bw-gp .bwn{margin-top:8px;background:none;border:0;color:#9fb0dd;font-size:14px;cursor:pointer;padding:8px}#bw-gp .bwx{position:absolute;right:8px;top:6px;background:none;border:0;color:#9fb0dd;font-size:24px;cursor:pointer}';
-document.body.appendChild(s);document.body.appendChild(w);
-var close=function(){w.remove()};
-w.querySelector('.bwx').onclick=close;w.querySelector('.bwn').onclick=close;
-w.querySelector('.bwy').onclick=function(){st.done=1;save();setTimeout(close,300)};
-}
-}catch(e){}})();</script>
 </body>
 </html>
