@@ -49,6 +49,9 @@ small{font-family:system-ui,sans-serif;font-weight:700}
 .nav button.on{background:linear-gradient(#ffd75a,#f4a521);color:var(--ink);transform:translateY(-8px);text-shadow:none}
 .nav em,.sbtn em{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--no);border:2px solid var(--ink);font-style:normal;font-size:13px;display:grid;place-items:center;font-family:system-ui;font-weight:900}
 .nav em:empty,.sbtn em:empty{display:none}
+.nav em,.sbtn em,em.tb{animation:bdg 1.2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,60,60,.7)}@keyframes bdg{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,70,70,.7)}50%{transform:scale(1.18);box-shadow:0 0 0 7px rgba(255,70,70,0)}}
+[data-act$="Claim"],[data-act="adMs"],[data-act="offCollect"],[data-act="heroUp"]{animation:clp 1.1s ease-in-out infinite}@keyframes clp{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.07);filter:brightness(1.25)}}
+.tabs button{position:relative}em.tb{position:absolute;top:-3px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--no);border:2px solid var(--ink);font-style:normal;font-size:13px;display:grid;place-items:center;font-family:system-ui;font-weight:900;color:#fff}em.tb:empty{display:none}
 
 /* --- lobby --- */
 .home{position:absolute;inset:72px 0 86px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
@@ -4182,6 +4185,12 @@ const UI = (() => {
     set('pass', BP.count());
     set('tour', Tour.active() ? [0, 1, 2, 3].filter(i => Tour.can(i)).length || '!' : 0);
     set('heroes', HEROES.filter(h => S.heroes[h.id] && S.heroes[h.id].lv < 10 && S.heroes[h.id].cards >= HERO_CARDS_NEED[S.heroes[h.id].lv]).length);
+    const q = adqDay(), ms = ADQ_MILESTONES.filter((m, i) => q.n >= m.n && !q.claimed.includes(i)).length;
+    set('shopnav', ms + (Wheel.freeReady() ? 0 : 0));
+    set('shopfree', ms);
+    const side = (Daily.canClaim() ? 1 : 0) + (Wheel.freeReady() ? 1 : 0) + Quests.claimable() + Ach.count() + BP.count() + (Tour.active() ? [0, 1, 2, 3].filter(i => Tour.can(i)).length : 0);
+    set('homenav', side);
+    set('collnav', 0);
     set('upg', UPGRADES.filter(u => upLv(u.id) < u.max && S.gold >= upCost(u)).length);
   }
 
@@ -4198,7 +4207,7 @@ const UI = (() => {
 
   function nav(active) {
     const t = [['shop', '🛒', L('Obchod', 'Shop')], ['heroes', '🦸', L('Hrdinové', 'Heroes')], ['home', '⚔️', L('Bitva', 'Battle')], ['upgrades', '🏰', L('Hrad', 'Castle')], ['collection', '🎨', L('Kolekce', 'Collection')]];
-    return '<nav class="nav">' + t.map(([id, ic, n]) => `<button class="${active === id ? 'on' : ''}" data-go="${id}"><i>${ic}</i><span>${n}</span>${id === 'heroes' ? '<em data-badge="heroes"></em>' : id === 'upgrades' ? '<em data-badge="upg"></em>' : ''}</button>`).join('') + '</nav>';
+    return '<nav class="nav">' + t.map(([id, ic, n]) => `<button class="${active === id ? 'on' : ''}" data-go="${id}"><i>${ic}</i><span>${n}</span><em data-badge="${{ heroes: 'heroes', upgrades: 'upg', shop: 'shopnav', home: 'homenav', collection: 'collnav' }[id]}"></em></button>`).join('') + '</nav>';
   }
 
   function show(name, arg) {
@@ -4394,7 +4403,7 @@ const UI = (() => {
       if (cur === 'gold') items = SHOP_GOLD.map((p, i) => `
         <div class="card shopc"><div class="sico">🪙</div><h3>${fmt(p.gold)}</h3><button class="btn gem big" data-act="buyGold" data-arg="${i}">💎 ${p.gems}</button></div>`).join('');
       return topbar() + `<div class="panel shop2">
-        <div class="tabs center">${tabs.map(([id, ic, n]) => `<button class="${cur === id ? 'on' : ''}" data-go="shop:${id}">${ic} ${n}</button>`).join('')}</div>
+        <div class="tabs center">${tabs.map(([id, ic, n]) => `<button class="${cur === id ? 'on' : ''}" data-go="shop:${id}">${ic} ${n}${id === 'free' ? '<em class="tb" data-badge="shopfree"></em>' : ''}</button>`).join('')}</div>
         <div class="shoprow">${items}</div>
         ${['gems', 'skins', 'bundles'].includes(cur) && !iap ? `<p class="note">${L('Nákupy za peníze jsou v aplikaci pro Android.', 'Real-money purchases are in the Android app.')}</p>` : ''}
       </div>` + nav('shop');
@@ -4916,7 +4925,7 @@ const UI = (() => {
     UI.show('home');
     UI.welcomeChain();
   }
-  setInterval(() => { if (UI.screen === 'home' && document.getElementById('screen') && !document.getElementById('screen').classList.contains('hide')) UI.badges(); }, 5000);
+  setInterval(() => { if (document.getElementById('screen') && !document.getElementById('screen').classList.contains('hide')) UI.badges(); }, 5000);
 })();
 
 </script>
