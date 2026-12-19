@@ -303,6 +303,11 @@ small{font-family:system-ui,sans-serif;font-weight:700}
 
 .merge,.autom{position:relative;height:96px;border-radius:22px;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;text-shadow:0 2px 0 var(--ink)}
 .merge{width:150px;background:linear-gradient(#5a6a9e,#3a4676)}
+.mgrp{display:flex;flex-direction:column;gap:6px;width:170px;height:100px}
+.merge2{position:relative;overflow:hidden;flex:1;border-radius:16px;border:4px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:linear-gradient(#5a6a9e,#3a4676);display:flex;align-items:center;gap:6px;padding:0 8px;font-size:15px;line-height:1.05;text-align:left;text-shadow:0 2px 0 var(--ink)}
+.merge2 i{font-style:normal;font-size:22px}
+.merge2.ready{background:linear-gradient(#c27bff,#8a3be0);animation:glow 1.2s infinite}
+.merge2:active{transform:translateY(3px);box-shadow:none}
 .merge i,.autom i{font-style:normal;font-size:40px;line-height:1}
 .merge.ready{background:linear-gradient(#c27bff,#8a3be0);animation:glow 1.2s infinite}
 .autom{width:96px;background:linear-gradient(#5a6a9e,#3a4676)}
@@ -460,8 +465,27 @@ small{font-family:system-ui,sans-serif;font-weight:700}
 .card.shopc{width:220px;min-height:330px}
 .shoprow{margin-top:40px}
 
+.ib.adcoin{width:auto;padding:0 14px;font-size:18px;background:linear-gradient(#ffb03a,#e0661a);color:#fff;animation:adpulse 1.6s ease-in-out infinite}@keyframes adpulse{50%{transform:scale(1.07)}}
 .coins.bump{animation:cbump .18s}
 @keyframes cbump{50%{transform:scale(1.12)}}
+.packc{position:relative}.packc .packimg{width:150px;height:150px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));transition:transform .2s}.packc:hover .packimg{transform:scale(1.06) rotate(-2deg)}
+.packtag{position:absolute;top:8px;left:8px;background:linear-gradient(#ff5a8a,#c41755);color:#fff;font-weight:900;font-size:12px;padding:3px 8px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:2}
+.card.shopc.mini{width:180px;min-height:260px;padding:12px 10px 14px}.card.shopc.mini .packimg{width:120px;height:120px}.card.shopc.mini h3{font-size:21px}
+.mythc{position:relative;width:250px!important;min-height:360px!important;overflow:hidden;background:linear-gradient(160deg,#2a0f3a,#14081f 60%,#3a0f24)!important;box-shadow:0 0 0 2px #ff3d8a,0 0 26px rgba(255,61,138,.45)}
+.mythc .mythbg{position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,61,138,.22),transparent 30%,rgba(255,215,90,.18),transparent 60%,rgba(120,200,255,.18),transparent);animation:mspin 9s linear infinite;pointer-events:none}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.mythc>*{position:relative}.mythc.eq{box-shadow:0 0 0 3px #7dff9a,0 0 26px rgba(125,255,154,.5)}
+.packtag.myth{background:linear-gradient(#ff7ab0,#c4176a)}
+.mythpair{display:flex;align-items:flex-end;justify-content:center;gap:0;min-height:120px}.mythpair img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.sbon{display:block;font-size:12px;line-height:1.3;color:#9dffb0;font-weight:700;text-shadow:0 1px 0 #000;margin:2px 0}
+.mythsub{opacity:.8;font-size:13px}
+.bundc{position:relative;width:250px!important;min-height:380px!important;box-shadow:0 0 0 2px var(--bc),0 0 22px color-mix(in srgb,var(--bc) 50%,transparent)}
+.bl{list-style:none;margin:0;padding:0;text-align:left;font-size:14px;line-height:1.55;width:100%}.bl li{padding:1px 4px;border-bottom:1px dashed rgba(255,255,255,.12)}
+.adms{width:100%;max-width:1000px;margin:10px auto 0;background:rgba(0,0,0,.3);border-radius:16px;padding:12px 16px;border:2px solid rgba(255,200,90,.35)}
+.adms h3{margin:0 0 10px;font-size:20px;text-align:center}.admsrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.adm{display:flex;flex-direction:column;align-items:center;gap:4px;width:170px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12)}
+.adm i{font-style:normal;font-size:28px}.adm.ok{border-color:#7dff9a;background:rgba(125,255,154,.12)}.adm.cl{opacity:.55}.adm em{font-style:normal;opacity:.7}
+.packtag.best{left:auto;right:8px;background:linear-gradient(#ffe07a,#e09a00);color:#4a2500}.packc.best{box-shadow:0 0 0 2px #ffd54a,0 0 24px rgba(255,200,60,.55)}
 </style>
 <script>/* Na mobilu na výšku: hra se otočí o 90°, takže jde hrát i se zamčenou rotací */
 window.__cmRotOn=false;window.__cmRot=function(){var w=window.innerWidth,h=window.innerHeight,on=h>w&&w<=900,st=document.getElementById('stage');window.__cmRotOn=on;if(st){if(on){st.className='rot';st.style.width=h+'px';st.style.height=w+'px';st.style.transform='translateX('+w+'px) rotate(90deg)';}else{st.className='';st.style.width='100%';st.style.height='100%';st.style.transform='';}}return on;};</script>
@@ -543,6 +567,23 @@ const SKIN_SETS = [
   { id: 'jade',     en: 'Jade Emperor',cs: 'Nefritový císař',rar: 3, armor: '#8fe0b8', cloth: '#0f6a4a', plume: '#ffcf3f', skin: '#f0c8a0' },
   { id: 'dragon',   en: 'Dragonscale', cs: 'Dračí šupina',   rar: 3, armor: '#a8262f', cloth: '#2a0a10', plume: '#ffb03a', skin: '#e0b090' }
 ];
+/* Mýtické skiny – jen za skutečné peníze, platí pro všechny vojáky najednou */
+const MYTHIC = [
+  { id: 'seraph',    en: 'Seraph',          cs: 'Serafín',          rar: 4, myth: 'seraph', bd: 12, bs: 8, bg: 5,    pid: 'skin_seraph',    price: '49 Kč',  armor: '#f6f1e4', cloth: '#f3f6ff', plume: '#ffd86a', skin: '#f6dcc8' },
+  { id: 'phoenix',   en: 'Phoenix',         cs: 'Fénix',            rar: 4, myth: 'phoenix', bd: 14, bs: 9, bg: 6,   pid: 'skin_phoenix',   price: '79 Kč',  armor: '#ffcf6a', cloth: '#e4381c', plume: '#ffe04a', skin: '#f0c49a' },
+  { id: 'frostking', en: 'Frost King',      cs: 'Ledový král',      rar: 4, myth: 'frostking', bd: 15, bs: 10, bg: 6, pid: 'skin_frostking', price: '99 Kč',  armor: '#e6f6ff', cloth: '#2f7fd0', plume: '#bff0ff', skin: '#f6dcc8' },
+  { id: 'voidlord',  en: 'Void Lord',       cs: 'Pán prázdnoty',    rar: 4, myth: 'voidlord', bd: 17, bs: 10, bg: 7,  pid: 'skin_voidlord',  price: '149 Kč', armor: '#3a2a54', cloth: '#1a0c34', plume: '#c05cff', skin: '#d8b8a8' },
+  { id: 'hellfire',  en: 'Hellfire',        cs: 'Pekelný oheň',     rar: 4, myth: 'hellfire', bd: 19, bs: 11, bg: 8,  pid: 'skin_hellfire',  price: '199 Kč', armor: '#3a2420', cloth: '#7a1408', plume: '#ff5a1a', skin: '#c98b62' },
+  { id: 'thunder',   en: 'Thunder God',     cs: 'Bůh hromu',        rar: 4, myth: 'thunder', bd: 21, bs: 12, bg: 9,   pid: 'skin_thunder',   price: '299 Kč', armor: '#cfe0ff', cloth: '#1c2a6a', plume: '#7fe8ff', skin: '#f0c8a0' },
+  { id: 'grove',     en: 'Ancient Grove',   cs: 'Pradávný háj',     rar: 4, myth: 'grove', bd: 23, bs: 13, bg: 10,     pid: 'skin_grove',     price: '449 Kč', armor: '#8fbf6a', cloth: '#2a5a2a', plume: '#f0e060', skin: '#e9b98f' },
+  { id: 'emperor',   en: 'Golden Emperor',  cs: 'Zlatý císař',      rar: 4, myth: 'emperor', bd: 25, bs: 15, bg: 12,   pid: 'skin_emperor',   price: '599 Kč', armor: '#ffd76a', cloth: '#a01428', plume: '#ffffff', skin: '#f0c8a0' }
+];
+/* bonusy za lepší zbroj: síla (útok) %, rychlost útoku %, zlato % */
+const SKIN_BONUS = [{ d: 0, s: 0, g: 0 }, { d: 3, s: 2, g: 0 }, { d: 6, s: 4, g: 0 }, { d: 10, s: 6, g: 3 }];
+function bonusOf(def) { return def.myth ? { d: def.bd, s: def.bs, g: def.bg } : SKIN_BONUS[def.rar] || SKIN_BONUS[0]; }
+function skinBonus(kind, tier) { return bonusOf(skinDef(eqSkin(kind, tier))); }
+function bonusTxt(b) { const p = []; if (b.d) p.push('⚔️ +' + b.d + ' % ' + L('síla', 'power')); if (b.s) p.push('⚡ +' + b.s + ' % ' + L('rychlost', 'speed')); if (b.g) p.push('🪙 +' + b.g + ' % ' + L('zlato', 'gold')); return p.join(' · '); }
+function skinDef(id) { return SKIN_SETS.find(s => s.id === id) || MYTHIC.find(s => s.id === id) || SKIN_SETS[0]; }
 const WALL_SKINS = [
   { id: 'stone',  en: 'Stone Wall',  cs: 'Kamenná hradba',  rar: 0, a: '#8d8f99', b: '#6b6d78' },
   { id: 'sand',   en: 'Sandstone',   cs: 'Pískovcová',      rar: 1, a: '#d9b77a', b: '#b8945a' },
@@ -569,7 +610,8 @@ const RARITY = [
   { en: 'Common', cs: 'Běžná', c: '#9aa4b2' },
   { en: 'Rare', cs: 'Vzácná', c: '#3d8bff' },
   { en: 'Epic', cs: 'Epická', c: '#a24bff' },
-  { en: 'Legendary', cs: 'Legendární', c: '#ff8a1f' }
+  { en: 'Legendary', cs: 'Legendární', c: '#ff8a1f' },
+  { en: 'Mythic', cs: 'Mýtická', c: '#ff3d8a' }
 ];
 
 /* Hrdinové – stojí na hradbě, mají pasivní bonus + aktivní úder */
@@ -705,19 +747,260 @@ function bpReward(lv, premium) {
 }
 
 /* Obchod */
+/* PackArt – ručně kreslené ilustrace balíčků gemů (canvas), 5 úrovní:
+   0 sametový měšec · 1 kožená brašna · 2 kovaná truhla · 3 zlatá královská truhla · 4 dračí poklad */
+const PackArt = (() => {
+  const cache = {};
+  function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+  const GEM = [ // [světlá, střední, tmavá]
+    ['#e9fbff', '#38c8ff', '#0a5fa8'], ['#fff0fb', '#ff4fb4', '#8a0f5c'], ['#f0ffe9', '#3fe07a', '#0b7a3a'],
+    ['#fff8e0', '#ffc433', '#a86500'], ['#f3ecff', '#a46bff', '#4a1aa8'], ['#ffeceb', '#ff4a4a', '#8a0c0c']];
+  function gem(x, c, cx, cy, r, ang, col) {
+    const [hi, mid, lo] = GEM[col % GEM.length];
+    x.save(); x.translate(cx, cy); x.rotate(ang);
+    // stín
+    x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); x.ellipse(r * .12, r * .95, r * .8, r * .22, 0, 0, 7); x.fill();
+    // obrys briliantu: koruna + pavilon
+    const top = -r * .55, gird = -r * .05, w = r, tw = r * .55;
+    const P = (a, b) => [a, b];
+    const crownL = P(-tw, top), crownR = P(tw, top), gL = P(-w, gird), gR = P(w, gird), tip = P(0, r * 1.0);
+    const g = x.createLinearGradient(-w, top, w, r);
+    g.addColorStop(0, hi); g.addColorStop(.45, mid); g.addColorStop(1, lo);
+    x.fillStyle = g; x.beginPath(); x.moveTo(...crownL); x.lineTo(...crownR); x.lineTo(...gR); x.lineTo(...tip); x.lineTo(...gL); x.closePath(); x.fill();
+    // fasety koruny
+    const facet = (pts, a) => { x.fillStyle = a; x.beginPath(); x.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) x.lineTo(...pts[i]); x.closePath(); x.fill(); };
+    const m1 = P(-tw * .35, top), m2 = P(tw * .35, top), q1 = P(-w * .5, gird), q2 = P(0, gird), q3 = P(w * .5, gird);
+    facet([crownL, m1, q1, gL], 'rgba(255,255,255,.38)');
+    facet([m1, m2, q2], 'rgba(255,255,255,.55)');
+    facet([m1, q1, q2], 'rgba(255,255,255,.22)');
+    facet([m2, q2, q3], 'rgba(0,0,0,.08)');
+    facet([m2, crownR, gR, q3], 'rgba(0,0,0,.18)');
+    // fasety pavilonu
+    facet([gL, q1, tip], 'rgba(255,255,255,.18)');
+    facet([q1, q2, tip], 'rgba(255,255,255,.06)');
+    facet([q2, q3, tip], 'rgba(0,0,0,.14)');
+    facet([q3, gR, tip], 'rgba(0,0,0,.3)');
+    // obrys + rondista
+    x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = Math.max(1, r * .05);
+    x.beginPath(); x.moveTo(...gL); x.lineTo(...gR); x.stroke();
+    x.strokeStyle = lo; x.lineWidth = Math.max(1, r * .06); x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(...crownL); x.lineTo(...crownR); x.lineTo(...gR); x.lineTo(...tip); x.lineTo(...gL); x.closePath(); x.stroke();
+    // odlesk
+    x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.ellipse(-tw * .45, top + r * .16, r * .16, r * .07, -.5, 0, 7); x.fill();
+    x.restore();
+  }
+  function sparkle(x, cx, cy, r, a) {
+    x.save(); x.globalAlpha = a; x.translate(cx, cy);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.fillStyle = '#fff';
+    for (const rot of [0, Math.PI / 2]) { x.save(); x.rotate(rot); x.beginPath(); x.moveTo(-r * 1.6, 0); x.quadraticCurveTo(0, -r * .12, r * 1.6, 0); x.quadraticCurveTo(0, r * .12, -r * 1.6, 0); x.fill(); x.restore(); }
+    x.restore();
+  }
+  function coin(x, cx, cy, r, tilt) {
+    x.save(); x.translate(cx, cy); x.scale(1, tilt);
+    x.fillStyle = '#8a5a00'; x.beginPath(); x.ellipse(0, r * .18, r, r, 0, 0, 7); x.fill();
+    const g = x.createRadialGradient(-r * .35, -r * .35, r * .1, 0, 0, r); g.addColorStop(0, '#fff3b0'); g.addColorStop(.5, '#ffc52e'); g.addColorStop(1, '#b77800');
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(120,70,0,.7)'; x.lineWidth = r * .1; x.beginPath(); x.arc(0, 0, r * .72, 0, 7); x.stroke();
+    // korunka na minci
+    x.fillStyle = 'rgba(140,85,0,.75)'; x.beginPath(); x.moveTo(-r * .38, r * .18); x.lineTo(-r * .38, -r * .16); x.lineTo(-r * .19, 0); x.lineTo(0, -r * .26); x.lineTo(r * .19, 0); x.lineTo(r * .38, -r * .16); x.lineTo(r * .38, r * .18); x.closePath(); x.fill();
+    x.restore();
+  }
+  function wood(x, X, Y, W, H, base, dark, R) {
+    const g = x.createLinearGradient(X, Y, X, Y + H); g.addColorStop(0, base); g.addColorStop(1, dark);
+    x.fillStyle = g; x.fillRect(X, Y, W, H);
+    // léta dřeva
+    x.strokeStyle = 'rgba(40,18,4,.28)'; x.lineWidth = Math.max(1, H * .02);
+    for (let i = 0; i < 7; i++) { const yy = Y + H * (.1 + i * .13) + R() * 4; x.beginPath(); x.moveTo(X, yy); for (let k = 1; k <= 8; k++) x.quadraticCurveTo(X + W * (k - .5) / 8, yy + (R() - .5) * H * .08, X + W * k / 8, yy + (R() - .5) * 3); x.stroke(); }
+    // suky
+    for (let i = 0; i < 2; i++) { x.strokeStyle = 'rgba(40,18,4,.35)'; x.beginPath(); x.ellipse(X + W * (.2 + R() * .6), Y + H * (.3 + R() * .4), W * .03, H * .05, 0, 0, 7); x.stroke(); }
+  }
+  function metalBand(x, X, Y, W, H, gold) {
+    const g = x.createLinearGradient(X, Y, X, Y + H);
+    if (gold) { g.addColorStop(0, '#fff1a8'); g.addColorStop(.4, '#f0b52a'); g.addColorStop(1, '#8a5600'); }
+    else { g.addColorStop(0, '#e6ecf2'); g.addColorStop(.45, '#8c99a8'); g.addColorStop(1, '#3a4450'); }
+    x.fillStyle = g; x.fillRect(X, Y, W, H);
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(X, Y, W, H * .15);
+  }
+  function rivet(x, cx, cy, r, gold) {
+    const g = x.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r);
+    g.addColorStop(0, gold ? '#fff7c4' : '#ffffff'); g.addColorStop(1, gold ? '#9a6200' : '#4a5562');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+  }
+  function rays(x, cx, cy, R, col, n, a) {
+    x.save(); x.translate(cx, cy); x.globalAlpha = a;
+    for (let i = 0; i < n; i++) { x.rotate(Math.PI * 2 / n); const g = x.createLinearGradient(0, 0, 0, -R); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-R * .05, 0); x.lineTo(0, -R); x.lineTo(R * .05, 0); x.fill(); }
+    x.restore();
+  }
+  function glow(x, cx, cy, r, col) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+  function pile(x, R, cx, cy, w, h, n, sz, cols) {
+    const items = [];
+    for (let i = 0; i < n; i++) { const t = R(), u = R(); items.push({ x: cx + (t - .5) * w * (1 - u * .5), y: cy - u * h + (R() - .5) * h * .2, r: sz * (.75 + R() * .5), a: (R() - .5) * .9, c: cols[Math.floor(R() * cols.length)], coin: R() < .35 }); }
+    items.sort((a, b) => a.y - b.y);
+    for (const it of items) it.coin ? coin(x, it.x, it.y, it.r * .7, .55 + R() * .4) : gem(x, null, it.x, it.y, it.r, it.a, it.c);
+  }
+
+  // ---------- jednotlivé balíčky ----------
+  function pouch(x, S, R) { // 0: sametový měšec se šňůrkou a 3 gemy
+    glow(x, S * .5, S * .55, S * .45, 'rgba(120,200,255,.35)');
+    const cx = S * .5, by = S * .86;
+    x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(cx, by + S * .02, S * .28, S * .05, 0, 0, 7); x.fill();
+    const g = x.createRadialGradient(cx - S * .1, S * .55, S * .05, cx, S * .62, S * .32); g.addColorStop(0, '#5b7cff'); g.addColorStop(.6, '#2a3fb8'); g.addColorStop(1, '#101a5c');
+    x.fillStyle = g; x.beginPath();
+    x.moveTo(cx - S * .12, S * .38); x.bezierCurveTo(cx - S * .36, S * .48, cx - S * .34, by, cx, by); x.bezierCurveTo(cx + S * .34, by, cx + S * .36, S * .48, cx + S * .12, S * .38); x.closePath(); x.fill();
+    // záhyby látky
+    x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = S * .012;
+    for (const k of [-.12, 0, .1]) { x.beginPath(); x.moveTo(cx + S * k * .6, S * .42); x.quadraticCurveTo(cx + S * k * 1.6, S * .62, cx + S * k * 1.1, by - S * .04); x.stroke(); }
+    // límec
+    x.fillStyle = '#1b2a8a'; x.beginPath(); x.moveTo(cx - S * .17, S * .36); x.quadraticCurveTo(cx, S * .3, cx + S * .17, S * .36); x.quadraticCurveTo(cx, S * .44, cx - S * .17, S * .36); x.fill();
+    // zlatá šňůrka a střapce
+    x.strokeStyle = '#ffcc3d'; x.lineWidth = S * .022; x.beginPath(); x.moveTo(cx - S * .15, S * .4); x.quadraticCurveTo(cx, S * .46, cx + S * .15, S * .4); x.stroke();
+    x.lineWidth = S * .012; x.beginPath(); x.moveTo(cx + S * .02, S * .44); x.bezierCurveTo(cx + S * .12, S * .5, cx + S * .1, S * .58, cx + S * .16, S * .62); x.stroke();
+    for (let i = 0; i < 6; i++) { x.strokeStyle = i % 2 ? '#ffe28a' : '#d9961a'; x.beginPath(); x.moveTo(cx + S * .16, S * .62); x.lineTo(cx + S * (.13 + i * .012), S * .7); x.stroke(); }
+    // gemy na vršku
+    gem(x, 0, cx - S * .06, S * .3, S * .07, -.3, 0); gem(x, 0, cx + S * .07, S * .29, S * .065, .35, 1); gem(x, 0, cx, S * .25, S * .075, 0, 4);
+    sparkle(x, cx + S * .2, S * .24, S * .03, .9); sparkle(x, cx - S * .22, S * .5, S * .02, .7);
+  }
+  function satchel(x, S, R) { // 1: kožená brašna, gemy se sypou ven
+    glow(x, S * .5, S * .55, S * .48, 'rgba(255,120,200,.3)');
+    const cx = S * .5;
+    x.fillStyle = 'rgba(0,0,0,.3)'; x.beginPath(); x.ellipse(cx, S * .88, S * .36, S * .05, 0, 0, 7); x.fill();
+    // popruh
+    x.strokeStyle = '#5a2e12'; x.lineWidth = S * .035; x.beginPath(); x.moveTo(cx - S * .26, S * .5); x.bezierCurveTo(cx - S * .3, S * .12, cx + S * .3, S * .12, cx + S * .26, S * .5); x.stroke();
+    x.strokeStyle = 'rgba(255,220,180,.25)'; x.lineWidth = S * .006; x.setLineDash([S * .012, S * .01]); x.beginPath(); x.moveTo(cx - S * .25, S * .5); x.bezierCurveTo(cx - S * .29, S * .14, cx + S * .29, S * .14, cx + S * .25, S * .5); x.stroke(); x.setLineDash([]);
+    // tělo
+    const g = x.createLinearGradient(0, S * .45, 0, S * .88); g.addColorStop(0, '#b0622a'); g.addColorStop(1, '#5a2a0e');
+    x.fillStyle = g; x.beginPath(); x.moveTo(cx - S * .3, S * .48); x.quadraticCurveTo(cx - S * .34, S * .86, cx - S * .18, S * .87); x.lineTo(cx + S * .18, S * .87); x.quadraticCurveTo(cx + S * .34, S * .86, cx + S * .3, S * .48); x.closePath(); x.fill();
+    // prošití
+    x.strokeStyle = 'rgba(255,225,190,.55)'; x.lineWidth = S * .006; x.setLineDash([S * .014, S * .01]);
+    x.beginPath(); x.moveTo(cx - S * .27, S * .52); x.quadraticCurveTo(cx - S * .3, S * .83, cx - S * .17, S * .84); x.lineTo(cx + S * .17, S * .84); x.quadraticCurveTo(cx + S * .3, S * .83, cx + S * .27, S * .52); x.stroke(); x.setLineDash([]);
+    // gemy uvnitř (vykukují)
+    pile(x, R, cx, S * .5, S * .5, S * .12, 9, S * .06, [0, 1, 4, 2]);
+    // klopa
+    const f = x.createLinearGradient(0, S * .4, 0, S * .66); f.addColorStop(0, '#c97a3a'); f.addColorStop(1, '#7a3a14');
+    x.fillStyle = f; x.beginPath(); x.moveTo(cx - S * .31, S * .47); x.quadraticCurveTo(cx, S * .42, cx + S * .31, S * .47); x.lineTo(cx + S * .2, S * .62); x.quadraticCurveTo(cx, S * .7, cx - S * .2, S * .62); x.closePath(); x.fill();
+    // přezka
+    x.fillStyle = '#e8b13a'; x.fillRect(cx - S * .045, S * .6, S * .09, S * .07); x.fillStyle = '#5a2a0e'; x.fillRect(cx - S * .025, S * .615, S * .05, S * .04);
+    // gemy vysypané vedle
+    gem(x, 0, cx + S * .33, S * .82, S * .055, .5, 1); gem(x, 0, cx + S * .24, S * .86, S * .045, -.3, 2); coin(x, cx - S * .33, S * .84, S * .04, .5);
+    sparkle(x, cx + S * .3, S * .3, S * .03, 1); sparkle(x, cx - S * .3, S * .36, S * .022, .8);
+  }
+  function chest(x, S, R, gold) { // 2: kovaná truhla, 3: zlatá královská
+    const cx = S * .5, W = S * .66, X = cx - W / 2, Y = S * .5, H = S * .3;
+    if (gold) { rays(x, cx, S * .48, S * .55, 'rgba(255,220,120,.9)', 18, .55); glow(x, cx, S * .45, S * .5, 'rgba(255,200,60,.45)'); }
+    else glow(x, cx, S * .5, S * .45, 'rgba(120,255,170,.3)');
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx, Y + H + S * .02, W * .58, S * .05, 0, 0, 7); x.fill();
+    // otevřené víko (za pokladem)
+    x.save(); x.beginPath(); x.moveTo(X + S * .02, Y); x.lineTo(X + S * .06, Y - S * .25); x.quadraticCurveTo(cx, Y - S * .36, X + W - S * .06, Y - S * .25); x.lineTo(X + W - S * .02, Y); x.closePath(); x.clip();
+    wood(x, X, Y - S * .4, W, S * .4, gold ? '#8a2b1e' : '#7a4a22', gold ? '#3e0e08' : '#3a1e0a', R);
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(X, Y - S * .1, W, S * .1);
+    x.restore();
+    metalBand(x, X + S * .03, Y - S * .27, W - S * .06, S * .025, gold);
+    // poklad
+    if (gold) glow(x, cx, Y - S * .02, S * .28, 'rgba(255,240,170,.8)');
+    pile(x, R, cx, Y + S * .02, W * .95, S * .16, gold ? 26 : 16, S * (gold ? .07 : .065), gold ? [3, 1, 0, 4, 5, 2] : [2, 0, 1, 4]);
+    // tělo truhly
+    wood(x, X, Y, W, H, gold ? '#9a3322' : '#8a5428', gold ? '#4a120a' : '#45220c', R);
+    for (const yy of [Y, Y + H * .45, Y + H - S * .03]) metalBand(x, X - S * .01, yy, W + S * .02, S * .035, gold);
+    for (const xx of [X + S * .04, X + W - S * .08]) metalBand(x, xx, Y, S * .04, H, gold);
+    for (const [xx, yy] of [[X + S * .06, Y + S * .02], [X + W - S * .06, Y + S * .02], [X + S * .06, Y + H - S * .015], [X + W - S * .06, Y + H - S * .015]]) rivet(x, xx, yy, S * .011, gold);
+    // zámek
+    const lg = x.createLinearGradient(0, Y + H * .3, 0, Y + H * .7); lg.addColorStop(0, gold ? '#fff1a8' : '#dfe6ee'); lg.addColorStop(1, gold ? '#9a6200' : '#4a5562');
+    x.fillStyle = lg; x.beginPath(); x.moveTo(cx - S * .055, Y + H * .3); x.lineTo(cx + S * .055, Y + H * .3); x.lineTo(cx + S * .055, Y + H * .62); x.quadraticCurveTo(cx, Y + H * .78, cx - S * .055, Y + H * .62); x.closePath(); x.fill();
+    x.fillStyle = '#1a0c04'; x.beginPath(); x.arc(cx, Y + H * .44, S * .012, 0, 7); x.fill(); x.fillRect(cx - S * .005, Y + H * .44, S * .01, S * .03);
+    if (gold) { // koruna na vršku + rubín v zámku
+      gem(x, 0, cx, Y + H * .52, S * .022, 0, 5);
+      const ky = Y - S * .2, kc = cx;
+      x.save(); x.translate(kc, ky); x.rotate(-.12);
+      const cg = x.createLinearGradient(0, -S * .1, 0, S * .04); cg.addColorStop(0, '#fff3b0'); cg.addColorStop(.5, '#ffc22e'); cg.addColorStop(1, '#a86500');
+      x.fillStyle = cg; x.beginPath(); x.moveTo(-S * .12, S * .04); x.lineTo(-S * .13, -S * .06); x.lineTo(-S * .065, -S * .015); x.lineTo(0, -S * .1); x.lineTo(S * .065, -S * .015); x.lineTo(S * .13, -S * .06); x.lineTo(S * .12, S * .04); x.closePath(); x.fill();
+      x.strokeStyle = '#8a5600'; x.lineWidth = S * .006; x.stroke();
+      for (const [px, py, c] of [[-S * .13, -S * .065, 1], [0, -S * .105, 5], [S * .13, -S * .065, 0]]) { x.fillStyle = GEM[c][1]; x.beginPath(); x.arc(px, py, S * .016, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(px - S * .005, py - S * .005, S * .005, 0, 7); x.fill(); }
+      gem(x, 0, 0, S * .005, S * .028, 0, 4);
+      x.restore();
+    }
+    for (let i = 0; i < (gold ? 7 : 4); i++) sparkle(x, cx + (R() - .5) * W * 1.1, Y - S * .05 - R() * S * .3, S * (.015 + R() * .02), .7 + R() * .3);
+  }
+  function hoard(x, S, R) { // 4: dračí poklad – hora pokladu, drak z obrysu, hvězdný třpyt
+    // noční jeskyně
+    const bg = x.createRadialGradient(S * .5, S * .55, S * .05, S * .5, S * .5, S * .5); bg.addColorStop(0, 'rgba(255,190,80,.55)'); bg.addColorStop(.5, 'rgba(160,40,140,.35)'); bg.addColorStop(1, 'rgba(20,0,40,0)');
+    x.fillStyle = bg; x.fillRect(0, 0, S, S);
+    rays(x, S * .5, S * .62, S * .48, 'rgba(255,230,150,.95)', 24, .45);
+    // silueta draka obtočeného kolem pokladu (křídla, krk, hlava)
+    x.save(); x.fillStyle = 'rgba(60,10,70,.9)';
+    x.beginPath(); x.moveTo(S * .1, S * .78); x.bezierCurveTo(S * .02, S * .45, S * .18, S * .2, S * .34, S * .3); x.bezierCurveTo(S * .26, S * .36, S * .24, S * .5, S * .3, S * .58);
+    x.bezierCurveTo(S * .34, S * .4, S * .46, S * .22, S * .62, S * .18); x.bezierCurveTo(S * .7, S * .16, S * .78, S * .2, S * .8, S * .14); x.lineTo(S * .86, S * .2); x.bezierCurveTo(S * .8, S * .26, S * .72, S * .26, S * .66, S * .3);
+    x.bezierCurveTo(S * .7, S * .36, S * .78, S * .32, S * .92, S * .3); x.bezierCurveTo(S * .98, S * .5, S * .9, S * .7, S * .9, S * .8); x.closePath(); x.fill();
+    // blány křídel
+    x.strokeStyle = 'rgba(200,120,255,.35)'; x.lineWidth = S * .008;
+    for (const [a, b, c, d] of [[.14, .72, .22, .34], [.2, .74, .3, .32], [.86, .74, .9, .36], [.8, .76, .84, .34]]) { x.beginPath(); x.moveTo(S * a, S * b); x.quadraticCurveTo(S * (a + c) / 2 - S * .04, S * (b + d) / 2, S * c, S * d); x.stroke(); }
+    // oko
+    x.fillStyle = '#ffd23a'; x.beginPath(); x.ellipse(S * .79, S * .19, S * .018, S * .009, -.3, 0, 7); x.fill(); x.fillStyle = '#300'; x.fillRect(S * .788, S * .182, S * .004, S * .016);
+    x.restore();
+    glow(x, S * .5, S * .7, S * .34, 'rgba(255,230,150,.85)');
+    // hora pokladu
+    pile(x, R, S * .5, S * .86, S * .8, S * .3, 46, S * .065, [3, 3, 1, 0, 4, 5, 2]);
+    // velký diamant na vrcholu
+    glow(x, S * .5, S * .5, S * .16, 'rgba(255,255,255,.9)');
+    gem(x, 0, S * .5, S * .5, S * .11, 0, 4);
+    // pohár a koruna
+    x.save(); x.translate(S * .25, S * .66); x.rotate(-.25);
+    const cg = x.createLinearGradient(-S * .05, 0, S * .05, 0); cg.addColorStop(0, '#9a6200'); cg.addColorStop(.5, '#fff1a8'); cg.addColorStop(1, '#9a6200');
+    x.fillStyle = cg; x.beginPath(); x.moveTo(-S * .05, -S * .08); x.quadraticCurveTo(-S * .05, S * .0, 0, S * .01); x.quadraticCurveTo(S * .05, S * .0, S * .05, -S * .08); x.closePath(); x.fill();
+    x.fillRect(-S * .008, S * .01, S * .016, S * .05); x.fillRect(-S * .035, S * .055, S * .07, S * .012);
+    gem(x, 0, 0, -S * .045, S * .018, 0, 5); x.restore();
+    for (let i = 0; i < 12; i++) sparkle(x, S * (.08 + R() * .84), S * (.08 + R() * .6), S * (.012 + R() * .025), .6 + R() * .4);
+  }
+
+  function draw(tier, size) {
+    const key = tier + ':' + size;
+    if (cache[key]) return cache[key];
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const x = c.getContext('2d'), R = rng(1234 + tier * 97);
+    [pouch, satchel, (a, b, r) => chest(a, b, r, false), (a, b, r) => chest(a, b, r, true), hoard][Math.max(0, Math.min(4, tier))](x, size, R);
+    return (cache[key] = c);
+  }
+  return { draw, url: (t, s) => draw(t, s).toDataURL() };
+})();
+
 const SHOP_GEMS = [
-  { id: 'gems_s',  gems: 120,  price: '0,99 €', bonus: 0 },
-  { id: 'gems_m',  gems: 650,  price: '4,99 €', bonus: 10 },
-  { id: 'gems_l',  gems: 1400, price: '9,99 €', bonus: 20 },
-  { id: 'gems_xl', gems: 3800, price: '24,99 €', bonus: 35 },
-  { id: 'gems_xxl',gems: 8500, price: '49,99 €', bonus: 50, best: true }
+  { id: 'gems_29',   gems: 150,   price: '29 Kč',    kc: 29 },
+  { id: 'gems_59',   gems: 320,   price: '59 Kč',    kc: 59 },
+  { id: 'gems_89',   gems: 500,   price: '89 Kč',    kc: 89 },
+  { id: 'gems_139',  gems: 850,   price: '139 Kč',   kc: 139, hot: true },
+  { id: 'gems_199',  gems: 1250,  price: '199 Kč',   kc: 199 },
+  { id: 'gems_299',  gems: 1950,  price: '299 Kč',   kc: 299 },
+  { id: 'gems_449',  gems: 3000,  price: '449 Kč',   kc: 449 },
+  { id: 'gems_600',  gems: 4000,  price: '600 Kč',   kc: 600 },
+  { id: 'gems_899',  gems: 6200,  price: '899 Kč',   kc: 899 },
+  { id: 'gems_1199', gems: 8400,  price: '1 199 Kč', kc: 1199 },
+  { id: 'gems_1499', gems: 11000, price: '1 499 Kč', kc: 1499 },
+  { id: 'gems_1999', gems: 15500, price: '1 999 Kč', kc: 1999, best: true }
 ];
+SHOP_GEMS.forEach(p => { const b = Math.round((p.gems / p.kc / (150 / 29) - 1) * 100); if (b >= 5) p.bonus = b; });
+const ADQ_MILESTONES = [
+  { n: 3,  icon: '🎁', txt: () => N(CHESTS.silver), r: { chest: 'silver' } },
+  { n: 6,  icon: '💎', txt: () => '💎 60', r: { gems: 60 } },
+  { n: 10, icon: '🎁', txt: () => N(CHESTS.gold), r: { chest: 'gold' } },
+  { n: 15, icon: '💎', txt: () => '💎 150', r: { gems: 150 } },
+  { n: 20, icon: '🏆', txt: () => N(CHESTS.legend), r: { chest: 'legend' } }
+];
+/* balíčky – jednorázové, předměty v nich jsou trvalé */
+const BUNDLES = [
+  { id: 'bundle_knight',  price: '99 Kč',    cs: 'Rytířský balíček',   en: 'Knight Pack',    icon: '🛡️', c: '#3d8bff', gems: 600,   gold: 20000,  chests: ['silver', 'silver'] },
+  { id: 'bundle_royal',   price: '249 Kč',   cs: 'Královský balíček',  en: 'Royal Pack',     icon: '👑', c: '#a24bff', gems: 1500,  gold: 60000,  chests: ['gold', 'gold'], skins: ['seraph'] },
+  { id: 'bundle_dragon',  price: '499 Kč',   cs: 'Dračí poklad',       en: 'Dragon Hoard',   icon: '🐉', c: '#ff8a1f', gems: 3500,  gold: 150000, chests: ['legend', 'legend'], skins: ['phoenix', 'frostking'] },
+  { id: 'mythic_all',     price: '999 Kč',   cs: 'Všechny mýtické skiny', en: 'All Mythic Skins', icon: '✨', c: '#ff3d8a', skins: MYTHIC.map(m => m.id) },
+  { id: 'bundle_emperor', price: '1 999 Kč', cs: 'Císařská pokladnice', en: 'Emperor Treasury', icon: '🏆', c: '#ffd23f', gems: 12000, gold: 500000, chests: ['legend', 'legend', 'legend'], skins: MYTHIC.map(m => m.id), noAds: true, premium: true }
+];
+
 const SHOP_GOLD = [
   { gold: 2000,  gems: 20 }, { gold: 11000, gems: 100 }, { gold: 60000, gems: 500 }
 ];
-const STARTER_PACK = { id: 'starter', price: '1,99 €', gems: 300, gold: 5000, chest: 'gold', hero: 'ragnar' };
-const PREMIUM_PASS = { id: 'bp_premium', price: '4,99 €' };
-const NO_ADS = { id: 'no_ads', price: '2,99 €' };
+const STARTER_PACK = { id: 'starter', price: '29 Kč', gems: 300, gold: 5000, chest: 'gold', hero: 'ragnar' };
+const PREMIUM_PASS = { id: 'bp_premium', price: '139 Kč' };
+const NO_ADS = { id: 'no_ads', price: '89 Kč' };
 
 /* ==========================================================================
    Stav hráče, ukládání (nikdy se nemaže), jazyk, pomocné funkce
@@ -777,6 +1060,8 @@ function defaultSave() {
     ret: {},                   // bonus za návrat: {2:true,3:true,7:true}
     settings: { music: true, sfx: true, vib: true, quality: 'high', lang: navLang },
     noAds: false, starter: false, purchases: [],
+    mythic: [], mythicEq: null, bundles: [],
+    adq: { day: -1, n: 0, claimed: [], gold: 0, gems: 0, chest: 0, cards: 0, spd: 0 },
     tour: { week: -1, best: 0, claimed: [] },
     endlessBest: 0,
     tutorial: 0, autoMerge: false,
@@ -809,7 +1094,7 @@ function load() {
   }
 }
 function skinOf(kind, tier) { return S.skins2[kind === 'ranged' ? 'ranged' : 'melee'][tier]; }
-function eqSkin(kind, tier) { const s = skinOf(kind, tier); return (s && s.eq) || 'classic'; }
+function eqSkin(kind, tier) { if (S.mythicEq && S.mythic.includes(S.mythicEq)) return S.mythicEq; const s = skinOf(kind, tier); return (s && s.eq) || 'classic'; }
 
 let saveTimer = 0;
 function save(now) {
@@ -877,6 +1162,37 @@ function grant(r, src) {
   if (r.frame) { if (!S.frames.own.includes(r.frame)) S.frames.own.push(r.frame); const f = FRAMES.find(x => x.id === r.frame); got.push({ icon: '🖼️', txt: N(f), rar: f.rar }); }
   if (r.chest) { got.push(...openChest(r.chest, true)); }
   save();
+  return got;
+}
+
+function adqDay() { const d = dayNum(); if (S.adq.day !== d) S.adq = { day: d, n: 0, claimed: [], gold: 0, gems: 0, chest: 0, cards: 0, xp: 0 }; return S.adq; }
+/* trvalé věci z nákupu (skiny, bez reklam, premium) – bezpečné i při obnově */
+function applyPermanent(id) {
+  let ch = false;
+  const m = MYTHIC.find(q => q.pid === id), bd = BUNDLES.find(q => q.id === id);
+  const skins = m ? [m.id] : (bd && bd.skins) || [];
+  for (const sid of skins) if (!S.mythic.includes(sid)) { S.mythic.push(sid); ch = true; }
+  if (bd && bd.noAds && !S.noAds) { S.noAds = true; ch = true; }
+  if (bd && bd.premium && !S.bp.premium) { S.bp.premium = true; ch = true; }
+  if (bd && !S.bundles.includes(bd.id)) { S.bundles.push(bd.id); ch = true; }
+  return ch;
+}
+function grantPurchase(id) {
+  const got = [];
+  const m = MYTHIC.find(q => q.pid === id), bd = BUNDLES.find(q => q.id === id);
+  const first = bd ? !S.bundles.includes(bd.id) : true;
+  applyPermanent(id);
+  if (m) { got.push({ icon: '✨', txt: N(m), rar: 4 }); if (!S.mythicEq) S.mythicEq = m.id; }
+  if (bd) {
+    if (first) {
+      if (bd.gems || bd.gold) got.push(...grant({ gems: bd.gems, gold: bd.gold }));
+      for (const c of bd.chests || []) got.push(...openChest(c, true));
+    }
+    for (const sid of bd.skins || []) { const q = MYTHIC.find(z => z.id === sid); got.push({ icon: '✨', txt: N(q), rar: 4 }); }
+    if (bd.skins && !S.mythicEq) S.mythicEq = bd.skins[bd.skins.length - 1];
+    if (bd.noAds) got.push({ icon: '🚫', txt: L('Reklamy vypnuty', 'Ads removed') });
+    if (bd.premium) got.push({ icon: '👑', txt: 'Premium Pass' });
+  }
   return got;
 }
 
@@ -1012,7 +1328,8 @@ const Portal = (() => {
   function happy() { try { if (name === 'crazygames' && sdkReady) CrazyGames.SDK.game.happytime(); } catch (e) {} }
 
   /* reklama za odměnu → Promise<boolean> */
-  function rewarded() {
+  function rewarded() { return rewarded0().then(ok => { if (ok && S) { adqDay(); S.adq.n++; save(); } return ok; }); }
+  function rewarded0() {
     if (adBusy) return Promise.resolve(false);
     adBusy = true; Audio2.duck(true);
     const done = ok => { adBusy = false; Audio2.duck(false); return ok; };
@@ -1031,6 +1348,7 @@ const Portal = (() => {
           pgRw = { ok: false, done: ok => resolve(done(ok)) }; bridge.advertisement.showRewarded('bonus'); return;
         }
         if (name === 'gamepix' && sdkReady) { GamePix.ads.rewarded().then(r => resolve(done(!!(r && r.success))), () => resolve(done(false))); return; }
+        if (name === 'android' && window.BWAdMob && BWAdMob.available()) { BWAdMob.rewarded().then(ok => resolve(done(ok))); return; }
         if (name !== 'web') { resolve(done(false)); return; }
       } catch (e) { /* spadne do testovací reklamy */ }
       // bez SDK: testovací reklama (jen vývoj / samostatný web)
@@ -1059,16 +1377,40 @@ const Portal = (() => {
 
   /* nákupy: Google Play Billing (Capacitor plugin), jinde vývojový režim */
   function iapAvailable() { return name === 'android' || dev; }
+  /* gemy jdou koupit opakovaně (spotřebují se), ostatní (starter, bez reklam, premium) jen jednou a obnoví se po přeinstalaci */
+  const IAP_ONCE = ['starter', 'no_ads', 'bp_premium', ...MYTHIC.map(m => m.pid), ...BUNDLES.map(b => b.id)];
   async function purchase(productId) {
     try {
-      if (name === 'android' && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativePurchases) {
-        const r = await Capacitor.Plugins.NativePurchases.purchaseProduct({ productIdentifier: productId, productType: productId === 'no_ads' ? 'inapp' : 'inapp' });
-        return !!(r && (r.transactionId || r.purchaseToken));
+      const P = name === 'android' && window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativePurchases;
+      if (P) {
+        const r = await P.purchaseProduct({ productIdentifier: productId, productType: 'inapp', quantity: 1 });
+        const ok = !!(r && (r.transactionId || r.purchaseToken));
+        if (ok && r.purchaseToken && !IAP_ONCE.includes(productId)) { try { await P.consumePurchase({ purchaseToken: r.purchaseToken }); } catch (e) {} }
+        return ok;
       }
     } catch (e) { return false; }
     if (dev) { await UI.fakeAd(L('Testovací nákup', 'Test purchase'), 900); return true; }
     return false;
   }
+
+  /* Android: obnovení jednorázových nákupů (bez reklam, premium, starter) a dokončení nedoručených gemů */
+  async function restoreAndroid() {
+    try {
+      const P = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.NativePurchases;
+      if (!P || !S) return;
+      const r = await P.getPurchases({ productType: 'inapp' });
+      let ch = false;
+      for (const p of (r && r.purchases) || []) {
+        const id = p.productIdentifier || p.productId;
+        if (id === 'no_ads' && !S.noAds) { S.noAds = true; ch = true; }
+        else if (id === 'bp_premium' && !S.bp.premium) { S.bp.premium = true; ch = true; }
+        else if (id === 'starter' && !S.starter) { S.starter = true; ch = true; }
+        else { const m = MYTHIC.find(q => q.pid === id), bd = BUNDLES.find(q => q.id === id); if (bd && !S.bundles.includes(bd.id)) { grantPurchase(id); ch = true; } else if (m || bd) ch = applyPermanent(id) || ch; }
+      }
+      if (ch) save(true);
+    } catch (e) {}
+  }
+  if (name === 'android') setTimeout(restoreAndroid, 4000);
 
   /* cloud: CrazyGames data modul (ukládá k účtu hráče); jinde jen lokálně */
   let pgSaveT = 0;
@@ -1260,7 +1602,8 @@ const Art = (() => {
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function ell(ctx, x, y, rx, ry, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2); }
   function poly(ctx, pts) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
-  function path(ctx, d) { ctx.beginPath(); new Function('c', d)(ctx); }
+  const PATHS = new Map();
+  function path(ctx, d) { ctx.beginPath(); let f = PATHS.get(d); if (!f) { f = new Function('c', d); if (PATHS.size < 4000) PATHS.set(d, f); } f(ctx); }
   function lin(ctx, x0, y0, x1, y1, stops) { const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
   function rad(ctx, x, y, r0, r1, stops, fx, fy) { const g = ctx.createRadialGradient(fx == null ? x : fx, fy == null ? y : fy, r0, x, y, r1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
   function fillOut(ctx, fill, lw = 2.4, out = OUT) { ctx.fillStyle = fill; ctx.fill(); if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = out; ctx.stroke(); } }
@@ -1271,6 +1614,10 @@ const Art = (() => {
   function cloth(ctx, x0, y0, x1, y1, base) { return lin(ctx, x0, y0, x1, y1, [[0, shade(base, 0.22)], [1, shade(base, -0.38)]]); }
   function shine(ctx, x, y, w, h, rot = -0.5, a = 0.55) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ell(ctx, x, y, w, h, rot); ctx.fill(); ctx.restore(); }
   function glow(ctx, x, y, r, col, a = 0.6) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, x, y, 0, r, [[0, rgba(col, a)], [1, rgba(col, 0)]]); ell(ctx, x, y, r, r); ctx.fill(); ctx.restore(); }
+  const GLOWS = new Map();
+  function glowSprite(col, a) { const key = col + a; let c = GLOWS.get(key); if (!c) { c = mk(64, 64); const g = c.getContext('2d'); g.fillStyle = rad(g, 32, 32, 0, 32, [[0, rgba(col, a)], [1, rgba(col, 0)]]); g.fillRect(0, 0, 64, 64); GLOWS.set(key, c); } return c; }
+  const TINTS = new WeakMap();
+  function tinted(img, mode) { let m = TINTS.get(img); if (!m) { m = {}; TINTS.set(img, m); } if (!m[mode]) { const c = mk(img.width, img.height), g = c.getContext('2d'); g.filter = mode === 'ice' ? 'hue-rotate(180deg) saturate(0.6) brightness(1.2)' : 'grayscale(1)'; g.drawImage(img, 0, 0); g.filter = 'none'; if (mode === 'ice') { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(170,225,255,.35)'; g.fillRect(0, 0, c.width, c.height); } m[mode] = c; } return m[mode]; }
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   /* barva odznaku úrovně */
@@ -1280,13 +1627,291 @@ const Art = (() => {
   const GEM = [null, null, '#3aa0ff', '#3aa0ff', '#2fd38a', '#2fd38a', '#b46bff', '#ff4b5a', '#7fe6ff', '#ff7a1f', '#7fc4ff', '#ff3d3d'];
 
   /* =================================================================
+     MÝTICKÉ SKINY – křídla, aury, koruny, efekty (kreslí se kolem vojáka)
+     ================================================================= */
+  function feather(x, len, w, c0, c1, tip) {
+    // jedno pero: zaoblený list s ostnem a jemnými praporky
+    x.beginPath(); x.moveTo(0, 0);
+    x.bezierCurveTo(w * 0.9, -len * 0.25, w * 0.75, -len * 0.8, 0, -len);
+    x.bezierCurveTo(-w * 0.55, -len * 0.78, -w * 0.7, -len * 0.25, 0, 0); x.closePath();
+    fillOut(x, lin(x, 0, 0, 0, -len, [[0, c0], [0.7, c1], [1, tip || c1]]), 1.3);
+    x.strokeStyle = rgba('#ffffff', 0.55); x.lineWidth = 0.8; x.beginPath(); x.moveTo(0, -1); x.quadraticCurveTo(w * 0.12, -len * 0.5, 0, -len * 0.92); x.stroke();
+    x.strokeStyle = rgba(shade(c1, -0.5), 0.45); x.lineWidth = 0.6;
+    for (let i = 1; i < 5; i++) { const yy = -len * i / 5.5; x.beginPath(); x.moveTo(0.5, yy); x.lineTo(w * 0.45, yy - len * 0.06); x.stroke(); }
+  }
+  function featherWing(x, ox, oy, s, pal, dark) {
+    // tři vrstvy per (letky, krovky, malé krovky) na oblouku
+    x.save(); x.translate(ox, oy); x.scale(s, s);
+    const d = dark ? -0.28 : 0;
+    const P0 = shade(pal[0], d), P1 = shade(pal[1], d), P2 = shade(pal[2], d);
+    // letky
+    for (let i = 0; i < 8; i++) { const a = -0.25 - i * 0.2; x.save(); x.rotate(a - 0.55); x.translate(-2 - i * 1.2, -4); feather(x, 36 - i * 1.6, 7.5, P1, P0, pal[3]); x.restore(); }
+    // krovky
+    for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; x.save(); x.rotate(a - 0.5); x.translate(-1 - i * 0.8, -2); feather(x, 22 - i * 0.8, 7, P2, P1); x.restore(); }
+    // malé krovky (šupinky)
+    for (let i = 0; i < 6; i++) { const a = -0.45 - i * 0.22; x.save(); x.rotate(a - 0.4); feather(x, 12, 7, P2, shade(P2, 0.25)); x.restore(); }
+    x.restore();
+  }
+  function flameTongue(x, cx, by, h, w, cols) {
+    x.beginPath(); x.moveTo(cx - w, by);
+    x.bezierCurveTo(cx - w * 1.1, by - h * 0.45, cx - w * 0.1, by - h * 0.55, cx + w * 0.15, by - h);
+    x.bezierCurveTo(cx + w * 0.3, by - h * 0.6, cx + w * 1.2, by - h * 0.4, cx + w, by); x.closePath();
+    x.fillStyle = lin(x, cx, by, cx, by - h, cols); x.fill();
+  }
+  function bolt(x, pts, col, w) {
+    x.save(); x.globalCompositeOperation = 'lighter'; x.lineJoin = 'miter';
+    [[w * 3.2, rgba(col, 0.25)], [w * 1.7, rgba(col, 0.6)], [w * 0.7, '#ffffff']].forEach(([lw, c]) => { x.strokeStyle = c; x.lineWidth = lw; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); });
+    x.restore();
+  }
+  function leaf(x, cx, cy, l, a, col) {
+    x.save(); x.translate(cx, cy); x.rotate(a);
+    x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * 0.5, -l * 0.42, l, 0); x.quadraticCurveTo(l * 0.5, l * 0.42, 0, 0); x.closePath();
+    fillOut(x, lin(x, 0, -l * 0.3, 0, l * 0.3, [[0, shade(col, 0.35)], [1, shade(col, -0.3)]]), 1);
+    x.strokeStyle = rgba('#ffffff', 0.45); x.lineWidth = 0.6; x.beginPath(); x.moveTo(1, 0); x.lineTo(l * 0.85, 0); x.stroke();
+    x.restore();
+  }
+  function gemStone(x, cx, cy, r, col) {
+    poly(x, [[cx, cy - r], [cx + r * 0.85, cy - r * 0.2], [cx + r * 0.5, cy + r], [cx - r * 0.5, cy + r], [cx - r * 0.85, cy - r * 0.2]]);
+    fillOut(x, rad(x, cx - r * 0.3, cy - r * 0.3, 0, r * 1.4, [[0, '#ffffff'], [0.3, shade(col, 0.4)], [1, shade(col, -0.45)]]), 1);
+    x.strokeStyle = rgba('#ffffff', 0.5); x.lineWidth = 0.6; x.beginPath(); x.moveTo(cx - r * 0.85, cy - r * 0.2); x.lineTo(cx, cy + r * 0.15); x.lineTo(cx + r * 0.85, cy - r * 0.2); x.moveTo(cx, cy + r * 0.15); x.lineTo(cx, cy + r); x.stroke();
+  }
+  function crown(x, cx, cy, w, gold, gems) {
+    // obroučka se zuby, liliemi a drahokamy
+    x.save(); x.translate(cx, cy);
+    path(x, `c.moveTo(${-w},2);c.lineTo(${-w},-6);c.lineTo(${-w * 0.66},-2);c.lineTo(${-w * 0.45},-11);c.lineTo(${-w * 0.2},-3);c.lineTo(0,-14);c.lineTo(${w * 0.2},-3);c.lineTo(${w * 0.45},-11);c.lineTo(${w * 0.66},-2);c.lineTo(${w},-6);c.lineTo(${w},2);c.closePath();`);
+    fillOut(x, metal(x, -w, -14, w, 2, gold), 1.4);
+    rr(x, -w - 0.5, -1, w * 2 + 1, 4, 1.5); fillOut(x, lin(x, 0, -1, 0, 3, [[0, shade(gold, 0.3)], [1, shade(gold, -0.4)]]), 1.2);
+    [[-w * 0.45, -11], [0, -14], [w * 0.45, -11]].forEach(([gx, gy], i) => { ell(x, gx, gy, 1.8, 1.8); fillOut(x, rad(x, gx - 0.5, gy - 0.5, 0, 2.4, [[0, '#fff'], [1, gems[i % gems.length]]]), 0.9); });
+    [-w * 0.6, 0, w * 0.6].forEach((gx, i) => gemStone(x, gx, 1, 1.8, gems[(i + 1) % gems.length]));
+    shine(x, -w * 0.5, -3, 2, 1, -0.3, 0.6);
+    x.restore();
+  }
+  function sparkles(x, n, seed, col, box) {
+    const R = mulberry(seed);
+    for (let i = 0; i < n; i++) {
+      const px = box[0] + R() * box[2], py = box[1] + R() * box[3], r = 0.8 + R() * 1.8;
+      glow(x, px, py, r * 3.2, col, 0.5);
+      x.save(); x.fillStyle = '#ffffff'; x.globalAlpha = 0.95; x.beginPath();
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, q = k % 2 ? r * 0.3 : r * 1.7; x.lineTo(px + Math.cos(a) * q, py + Math.sin(a) * q); }
+      x.closePath(); x.fill(); x.restore();
+    }
+  }
+  function runeRing(x, cx, cy, rx, ry, col) {
+    x.save(); x.globalCompositeOperation = 'lighter';
+    x.strokeStyle = rgba(col, 0.85); x.lineWidth = 1.4; ell(x, cx, cy, rx, ry); x.stroke();
+    x.strokeStyle = rgba(col, 0.5); x.lineWidth = 0.9; ell(x, cx, cy, rx * 0.8, ry * 0.8); x.stroke();
+    x.fillStyle = rgba(col, 0.9);
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, px = cx + Math.cos(a) * rx * 0.9, py = cy + Math.sin(a) * ry * 0.9; x.fillRect(px - 0.6, py - 1.2, 1.2, 2.4); }
+    x.fillStyle = rad(x, cx, cy, 0, rx, [[0, rgba(col, 0.35)], [1, rgba(col, 0)]]); ell(x, cx, cy, rx, ry); x.fill();
+    x.restore();
+  }
+
+  function mythicBack(x, m) {
+    const id = m.myth;
+    if (id === 'seraph') {
+      glow(x, 40, 40, 44, '#fff2c0', 0.45);
+      featherWing(x, 42, 44, 0.9, ['#ffffff', '#f4ecd8', '#ffffff', '#ffe9a8'], true);
+      featherWing(x, 37, 48, 0.94, ['#ffffff', '#efe6cf', '#ffffff', '#ffd86a'], false);
+    } else if (id === 'phoenix') {
+      glow(x, 38, 44, 46, '#ff7a1a', 0.55);
+      featherWing(x, 42, 44, 0.9, ['#ffe04a', '#ff6a1a', '#ffb03a', '#c4160c'], true);
+      featherWing(x, 37, 48, 0.94, ['#fff27a', '#ff4a12', '#ffc040', '#9a0c08'], false);
+      // plamínky na koncích per
+      x.save(); x.globalCompositeOperation = 'lighter';
+      const R = mulberry(77);
+      for (let i = 0; i < 9; i++) { const a = -1.0 - i * 0.2, r = 30 + R() * 8; flameTongue(x, 34 + Math.cos(a - 0.6) * r * 0.9, 48 + Math.sin(a - 0.6) * r, 9 + R() * 6, 2.6, [[0, 'rgba(255,90,20,.0)'], [0.4, 'rgba(255,120,30,.7)'], [1, 'rgba(255,240,140,.9)']]); }
+      x.restore();
+    } else if (id === 'frostking') {
+      glow(x, 40, 44, 44, '#8fe4ff', 0.5);
+      // ledové krystalové křídlo z fazetovaných střepů
+      const shard = (bx, by, a, l, w2, al) => {
+        x.save(); x.translate(bx, by); x.rotate(a); x.globalAlpha = al;
+        poly(x, [[0, 0], [w2, -l * 0.35], [w2 * 0.4, -l], [-w2 * 0.6, -l * 0.55]]);
+        fillOut(x, lin(x, -w2, 0, w2, -l, [[0, '#2f7fd0'], [0.45, '#bfefff'], [1, '#ffffff']]), 1.2);
+        x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 0.8; x.beginPath(); x.moveTo(0, 0); x.lineTo(w2 * 0.4, -l); x.moveTo(w2, -l * 0.35); x.lineTo(-w2 * 0.1, -l * 0.5); x.stroke();
+        x.restore();
+      };
+      for (let i = 0; i < 7; i++) shard(42, 44, -0.65 - i * 0.24, 38 - i * 2.4, 6, 0.75);
+      for (let i = 0; i < 7; i++) shard(36, 48, -0.75 - i * 0.24, 34 - i * 2.2, 7, 1);
+      sparkles(x, 7, 404, '#bff0ff', [4, 6, 46, 50]);
+    } else if (id === 'voidlord') {
+      runeRing(x, 46, 88, 34, 8, '#c05cff');
+      glow(x, 46, 50, 46, '#6a1aff', 0.5);
+      // vesmírný plášť s hvězdami
+      path(x, 'c.moveTo(36,40);c.bezierCurveTo(14,50,4,74,2,92);c.quadraticCurveTo(16,86,24,93);c.quadraticCurveTo(36,86,46,92);c.quadraticCurveTo(54,82,62,86);c.bezierCurveTo(58,66,60,52,60,42);c.closePath();');
+      fillOut(x, lin(x, 0, 40, 60, 92, [[0, '#3a1a6a'], [0.5, '#140a30'], [1, '#05020e']]), 2.2);
+      x.save(); x.clip();
+      const R = mulberry(91);
+      for (let i = 0; i < 40; i++) { const px = R() * 62, py = 40 + R() * 54, r = R() * 1.1 + 0.3; x.fillStyle = rgba(['#ffffff', '#c9a8ff', '#8fe0ff'][i % 3], 0.6 + R() * 0.4); x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); }
+      x.fillStyle = rad(x, 22, 70, 0, 18, [[0, 'rgba(200,90,255,.45)'], [1, 'rgba(200,90,255,0)']]); x.fillRect(0, 40, 62, 56);
+      x.fillStyle = rad(x, 40, 84, 0, 12, [[0, 'rgba(90,200,255,.35)'], [1, 'rgba(90,200,255,0)']]); x.fillRect(0, 40, 62, 56);
+      x.restore();
+      x.strokeStyle = '#c05cff'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(2, 92); x.quadraticCurveTo(16, 86, 24, 93); x.quadraticCurveTo(36, 86, 46, 92); x.quadraticCurveTo(54, 82, 62, 86); x.stroke();
+    } else if (id === 'hellfire') {
+      // ohnivá zem a dračí blanitá křídla
+      x.save(); x.globalCompositeOperation = 'lighter';
+      const R0 = mulberry(5);
+      for (let i = 0; i < 9; i++) flameTongue(x, 14 + i * 8.5, 92, 14 + R0() * 14, 4.5, [[0, 'rgba(255,60,10,.85)'], [0.6, 'rgba(255,150,30,.7)'], [1, 'rgba(255,240,150,0)']]);
+      x.restore();
+      glow(x, 40, 46, 44, '#ff3a0a', 0.5);
+      const dw = (ox, oy, s, dk) => {
+        x.save(); x.translate(ox, oy); x.scale(s, s);
+        const bone = dk ? '#2a1010' : '#3e1414', mem = dk ? '#5a0a06' : '#8a140a';
+        const tips = [[-34, -30], [-40, -10], [-36, 8], [-26, 20]];
+        path(x, 'c.moveTo(0,0);c.lineTo(-12,-24);c.lineTo(-34,-30);c.quadraticCurveTo(-34,-18,-40,-10);c.quadraticCurveTo(-34,-2,-36,8);c.quadraticCurveTo(-28,10,-26,20);c.quadraticCurveTo(-12,12,0,8);c.closePath();');
+        fillOut(x, lin(x, 0, -30, -40, 20, [[0, shade(mem, 0.35)], [1, shade(mem, -0.3)]]), 1.8);
+        x.save(); x.clip(); x.strokeStyle = 'rgba(255,140,40,.45)'; x.lineWidth = 0.8;
+        for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(-12, -24); x.quadraticCurveTo(-20 - i * 3, -8 + i * 3, -30 + i * 2, 14 - i * 2); x.stroke(); }
+        x.restore();
+        x.strokeStyle = bone; x.lineWidth = 3; x.lineCap = 'round';
+        x.beginPath(); x.moveTo(0, 0); x.lineTo(-12, -24); x.stroke();
+        tips.forEach(([tx, ty]) => { x.beginPath(); x.moveTo(-12, -24); x.lineTo(tx, ty); x.lineWidth = 2; x.stroke(); });
+        x.fillStyle = '#e8dcc8'; [[-12, -24], ...tips].forEach(([tx, ty]) => { poly(x, [[tx, ty - 2.5], [tx - 3.5, ty - 4], [tx - 1, ty + 0.5]]); x.fill(); });
+        x.restore();
+      };
+      dw(42, 44, 1.0, true); dw(36, 48, 1.08, false);
+    } else if (id === 'thunder') {
+      glow(x, 46, 46, 46, '#4aa8ff', 0.55);
+      // bouřkový mrak za zády
+      x.save(); x.globalAlpha = 0.95;
+      [[18, 30, 12], [28, 22, 13], [40, 20, 11], [12, 42, 10], [24, 40, 12]].forEach(([cx, cy, r]) => { ell(x, cx, cy, r, r * 0.8); x.fillStyle = rad(x, cx - 3, cy - 4, 0, r * 1.2, [[0, '#8a9ac8'], [1, '#2a3460']]); x.fill(); });
+      x.restore();
+      bolt(x, [[20, 30], [14, 46], [22, 46], [10, 66]], '#7fd8ff', 1.4);
+      bolt(x, [[34, 24], [30, 36], [36, 36], [26, 52]], '#bfe8ff', 1.1);
+      bolt(x, [[80, 28], [86, 40], [80, 42], [90, 58]], '#7fd8ff', 1.1);
+    } else if (id === 'grove') {
+      glow(x, 44, 48, 44, '#9aff6a', 0.45);
+      // křídla z listí
+      const lw = (ox, oy, dk) => {
+        for (let i = 0; i < 11; i++) { const a = -2.0 - i * 0.12, l = 30 - Math.abs(i - 4) * 1.8; leaf(x, ox, oy, l, a, dk ? '#2e7a2a' : ['#6ac04a', '#4aa03a', '#8fd85a'][i % 3]); }
+        for (let i = 0; i < 8; i++) { const a = -2.05 - i * 0.15; leaf(x, ox - 2, oy, 16, a, dk ? '#3a8a2a' : '#b8e86a'); }
+      };
+      lw(42, 44, true); lw(36, 48, false);
+      // kořeny na zemi
+      x.strokeStyle = '#5a3a1a'; x.lineWidth = 2;
+      [[30, 88, 14, 94], [56, 88, 76, 94], [44, 90, 40, 96]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c2) / 2, b + 5, c2, d); x.stroke(); });
+    } else if (id === 'emperor') {
+      glow(x, 46, 48, 46, '#ffd76a', 0.5);
+      // královský plášť s hermelínem
+      path(x, 'c.moveTo(34,40);c.bezierCurveTo(16,52,8,74,6,92);c.lineTo(62,92);c.bezierCurveTo(58,70,60,52,60,42);c.closePath();');
+      fillOut(x, lin(x, 6, 40, 62, 92, [[0, '#e8283c'], [0.55, '#a01428'], [1, '#5a0814']]), 2.2);
+      x.save(); x.clip();
+      x.strokeStyle = 'rgba(255,215,106,.55)'; x.lineWidth = 0.9;
+      for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(22 + i * 8, 46); x.quadraticCurveTo(14 + i * 9, 70, 10 + i * 11, 92); x.stroke(); }
+      const R = mulberry(12); x.fillStyle = 'rgba(255,215,106,.8)';
+      for (let i = 0; i < 12; i++) { const px = 12 + R() * 44, py = 52 + R() * 36; poly(x, [[px, py - 1.6], [px + 1.2, py], [px, py + 1.6], [px - 1.2, py]]); x.fill(); }
+      x.restore();
+      // hermelínový lem
+      rr(x, 4, 87, 60, 7, 3.5); fillOut(x, lin(x, 0, 87, 0, 94, [[0, '#ffffff'], [1, '#d8d4e0']]), 1.6);
+      x.fillStyle = '#16121c'; for (let i = 0; i < 7; i++) { const px = 8 + i * 8.5; poly(x, [[px, 89], [px + 1.3, 91.5], [px, 92.5], [px - 1.3, 91.5]]); x.fill(); }
+      rr(x, 30, 38, 34, 7, 3.5); fillOut(x, lin(x, 0, 38, 0, 45, [[0, '#ffffff'], [1, '#d8d4e0']]), 1.6);
+      x.fillStyle = '#16121c'; for (let i = 0; i < 4; i++) { const px = 35 + i * 8; poly(x, [[px, 40], [px + 1.2, 42], [px, 43], [px - 1.2, 42]]); x.fill(); }
+    }
+  }
+
+  function mythicFront(x, m, P) {
+    const id = m.myth;
+    // zářící runy / filigrán na pancíři
+    const runes = (col, a) => {
+      x.save(); x.globalCompositeOperation = 'lighter'; x.strokeStyle = rgba(col, a); x.lineWidth = 1.1;
+      x.beginPath(); x.moveTo(36, 48); x.quadraticCurveTo(40, 52, 37, 57); x.moveTo(60, 48); x.quadraticCurveTo(56, 52, 59, 57);
+      x.moveTo(42, 46); x.lineTo(48, 50); x.lineTo(54, 46); x.stroke();
+      glow(x, 48, 51, 6, col, 0.7); x.restore();
+    };
+    if (id === 'seraph') {
+      runes('#ffe9a0', 0.9);
+      sparkles(x, 8, 11, '#fff2c0', [6, 4, 86, 80]);
+      gemStone(x, 48, 51, 2.6, '#7fd0ff');
+    } else if (id === 'phoenix') {
+      runes('#ffb03a', 0.9);
+      x.save(); x.globalCompositeOperation = 'lighter';
+      const R = mulberry(33);
+      for (let i = 0; i < 14; i++) { const px = 10 + R() * 80, py = 8 + R() * 70, r = 0.7 + R() * 1.4; glow(x, px, py, r * 3.5, '#ff8a1a', 0.7); x.fillStyle = '#fff2a0'; x.beginPath(); x.arc(px, py, r * 0.6, 0, 7); x.fill(); }
+      x.restore();
+      // ohnivý chochol
+      x.save(); x.globalCompositeOperation = 'lighter';
+      flameTongue(x, 44, 14, 16, 4, [[0, 'rgba(255,80,20,.9)'], [0.6, 'rgba(255,190,60,.85)'], [1, 'rgba(255,255,200,0)']]);
+      flameTongue(x, 38, 16, 11, 3, [[0, 'rgba(255,60,10,.8)'], [1, 'rgba(255,220,120,0)']]);
+      x.restore();
+    } else if (id === 'frostking') {
+      runes('#8fe4ff', 0.9);
+      // ledová koruna z krystalů
+      x.save(); x.translate(48, 15);
+      [[-9, 7, -0.35], [-4.5, 10, -0.15], [0, 13, 0], [4.5, 10, 0.15], [9, 7, 0.35]].forEach(([dx, h, a]) => {
+        x.save(); x.translate(dx, 0); x.rotate(a); poly(x, [[-2.2, 0], [0, -h], [2.2, 0], [0, 2]]);
+        fillOut(x, lin(x, -2, 0, 2, -h, [[0, '#4aa6e0'], [0.5, '#d8f6ff'], [1, '#ffffff']]), 1); x.restore();
+      });
+      x.restore();
+      x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(200,240,255,.35)';
+      const R = mulberry(8); for (let i = 0; i < 18; i++) { const px = 8 + R() * 80, py = 74 + R() * 18; ell(x, px, py, 4 + R() * 6, 1.5 + R() * 2); x.fill(); }
+      x.restore();
+      sparkles(x, 6, 19, '#d8f6ff', [50, 8, 40, 70]);
+    } else if (id === 'voidlord') {
+      runes('#c05cff', 1);
+      // obíhající koule prázdnoty
+      [[78, 34, 4.2], [14, 30, 3.2], [84, 66, 3]].forEach(([cx, cy, r]) => {
+        glow(x, cx, cy, r * 3.4, '#b05cff', 0.8);
+        ell(x, cx, cy, r, r); fillOut(x, rad(x, cx - r * 0.3, cy - r * 0.3, 0, r * 1.2, [[0, '#ffffff'], [0.3, '#c78bff'], [1, '#2a0a5a']]), 1);
+        x.strokeStyle = 'rgba(200,140,255,.7)'; x.lineWidth = 0.8; ell(x, cx, cy, r * 2, r * 0.6, -0.4); x.stroke();
+      });
+      // zářící oči pod přilbou
+      x.save(); x.globalCompositeOperation = 'lighter'; glow(x, 52, 31, 7, '#d08bff', 0.9); x.restore();
+    } else if (id === 'hellfire') {
+      // lávové praskliny na brnění
+      x.save(); x.globalCompositeOperation = 'lighter'; x.strokeStyle = 'rgba(255,120,20,.95)'; x.lineWidth = 1.1;
+      [[34, 47, 40, 52, 37, 58], [62, 47, 56, 51, 60, 58], [44, 48, 48, 54, 52, 49], [38, 70, 41, 76, 39, 81], [55, 70, 58, 76, 56, 81]].forEach(([a, b, c2, d, e, f]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.lineTo(e, f); x.stroke(); });
+      glow(x, 48, 52, 8, '#ff6a1a', 0.8); x.restore();
+      // zahnuté rohy na přilbě
+      [[38, 18, -1], [58, 18, 1]].forEach(([hx, hy, s]) => {
+        path(x, `c.moveTo(${hx},${hy});c.quadraticCurveTo(${hx + s * 4},${hy - 12},${hx + s * 12},${hy - 16});c.quadraticCurveTo(${hx + s * 6},${hy - 6},${hx + s * 5},${hy + 3});c.closePath();`);
+        fillOut(x, lin(x, hx, hy, hx + s * 12, hy - 16, [[0, '#3a2a24'], [0.6, '#c8b8a0'], [1, '#fff4e0']]), 1.6);
+      });
+      x.save(); x.globalCompositeOperation = 'lighter'; const R = mulberry(66);
+      for (let i = 0; i < 12; i++) { const px = 8 + R() * 82, py = 20 + R() * 66; glow(x, px, py, 3 + R() * 2, '#ff5a1a', 0.8); x.fillStyle = '#ffd27a'; x.fillRect(px - 0.6, py - 0.6, 1.2, 1.2); }
+      x.restore();
+    } else if (id === 'thunder') {
+      runes('#7fd8ff', 1);
+      // okřídlená přilba
+      [[37, 20], [59, 20]].forEach(([wx, wy], k) => {
+        const s = k ? 1 : -1;
+        for (let i = 0; i < 4; i++) { x.save(); x.translate(wx, wy); x.rotate(s * (0.9 + i * 0.28)); feather(x, 13 - i * 1.6, 4.5, '#dfe8ff', '#ffffff', '#9ac0ff'); x.restore(); }
+      });
+      bolt(x, [[72, 40], [78, 50], [72, 52], [80, 64]], '#bfe8ff', 1);
+      bolt(x, [[20, 70], [14, 78], [22, 80], [16, 90]], '#7fd8ff', 0.9);
+      sparkles(x, 6, 71, '#bfe8ff', [8, 8, 80, 70]);
+    } else if (id === 'grove') {
+      // parohy s lístky
+      x.strokeStyle = '#6a4424'; x.lineCap = 'round';
+      [[40, 18, -1], [56, 18, 1]].forEach(([ax, ay, s]) => {
+        x.lineWidth = 2.6; x.beginPath(); x.moveTo(ax, ay); x.quadraticCurveTo(ax + s * 4, ay - 10, ax + s * 10, ay - 16); x.stroke();
+        x.lineWidth = 1.8; x.beginPath(); x.moveTo(ax + s * 3, ay - 7); x.lineTo(ax + s * 0, ay - 14); x.moveTo(ax + s * 7, ay - 12); x.lineTo(ax + s * 12, ay - 10); x.stroke();
+        leaf(x, ax + s * 10, ay - 16, 6, s > 0 ? -0.5 : -2.6, '#8fd85a'); leaf(x, ax, ay - 14, 5, -1.6, '#6ac04a');
+      });
+      // popínavé šlahouny
+      x.strokeStyle = '#3a8a2a'; x.lineWidth = 1.3;
+      x.beginPath(); x.moveTo(32, 46); x.bezierCurveTo(40, 52, 36, 58, 46, 60); x.bezierCurveTo(56, 62, 52, 70, 62, 72); x.stroke();
+      [[36, 52], [46, 60], [56, 66]].forEach(([lx, ly], i) => leaf(x, lx, ly, 6, i * 1.3 - 0.6, '#6ac04a'));
+      // světlušky
+      x.save(); x.globalCompositeOperation = 'lighter'; const R = mulberry(44);
+      for (let i = 0; i < 10; i++) { const px = 6 + R() * 84, py = 10 + R() * 70; glow(x, px, py, 4, '#d8ff6a', 0.9); x.fillStyle = '#ffffe0'; x.beginPath(); x.arc(px, py, 0.8, 0, 7); x.fill(); }
+      x.restore();
+    } else if (id === 'emperor') {
+      runes('#ffe27a', 0.9);
+      gemStone(x, 48, 51, 3, '#e8283c');
+      [[38, 48], [58, 48]].forEach(([gx, gy]) => gemStone(x, gx, gy, 1.8, '#3aa0ff'));
+      crown(x, 48, 15, 11, '#ffd23f', ['#e8283c', '#3aa0ff', '#2ad070']);
+      sparkles(x, 7, 25, '#ffe27a', [6, 6, 84, 78]);
+    }
+  }
+
+  /* =================================================================
      VOJÁK  (96×96 logických jednotek, otočen doprava k nepříteli)
      ================================================================= */
   function soldier(tier, setId, size = 96, kind = 'melee') {
     const key = 's' + tier + setId + size + kind;
     if (cache.has(key)) return cache.get(key);
     const c = mk(size, size), x = c.getContext('2d');
-    const sk = SKIN_SETS.find(s => s.id === setId) || SKIN_SETS[0];
+    const sk = skinDef(setId);
     x.scale(size / 96, size / 96);
     x.lineJoin = 'round'; x.lineCap = 'round';
     const P = {
@@ -1305,7 +1930,8 @@ const Art = (() => {
     // stín na zemi
     x.fillStyle = rad(x, 46, 88, 2, 28, [[0, 'rgba(0,0,0,.42)'], [1, 'rgba(0,0,0,0)']]); ell(x, 46, 88, 28, 7); x.fill();
 
-    if (t >= 2 && !(P.ranged && (P.w === 6 || P.w === 10))) cape(x, P);
+    if (sk.myth) mythicBack(x, sk);
+    if (t >= 2 && !(P.ranged && (P.w === 6 || P.w === 10)) && sk.myth !== 'emperor' && sk.myth !== 'voidlord') cape(x, P);
     if (P.ranged && (P.w === 2 || P.w === 4)) quiver(x, P);
     if (P.ranged && (P.w === 6 || P.w === 10)) robe(x, P);
     legs(x, P);
@@ -1314,6 +1940,7 @@ const Art = (() => {
     head(x, P);
     helmet(x, t, P);
     hands(x, P);
+    if (sk.myth) mythicFront(x, sk, P);
     cache.set(key, c);
     return c;
   }
@@ -1683,144 +2310,273 @@ const Art = (() => {
      DÉMONI (100×100, otočeni doleva)
      ================================================================= */
   function demon(type, tint, size) {
-    const key = 'd' + type + tint + size;
+    const key = 'd2' + type + tint + size;
     if (cache.has(key)) return cache.get(key);
     const d = DEMONS[type];
     const c = mk(size, size), x = c.getContext('2d');
     x.scale(size / 100, size / 100); x.lineJoin = 'round'; x.lineCap = 'round';
     const col = tint || d.col;
-    const body = (x0, y0, x1, y1) => rad(x, (x0 + x1) / 2 - 4, (y0 + y1) / 2 - 6, 2, Math.max(x1 - x0, y1 - y0) * 0.7, [[0, shade(col, 0.35)], [0.55, col], [1, shade(col, -0.45)]], (x0 + x1) / 2 - 8, y0 + 6);
-    x.fillStyle = rad(x, 50, 92, 2, 34, [[0, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]); ell(x, 50, 92, 34, 8); x.fill();
+    const big = type === 'brute' || type === 'boss';
+    const lean = type === 'runner';
+    const R = mulberry(type.length * 97 + 13);
+    // kůže: světlo zleva nahoře, oranžový odlesk pekla zprava
+    const skin = (x0, y0, x1, y1) => lin(x, x0, y0, x1, y1, [[0, shade(col, 0.42)], [0.35, shade(col, 0.08)], [0.75, shade(col, -0.3)], [1, shade(col, -0.62)]]);
+    const rim = (draw) => { x.save(); x.globalCompositeOperation = 'source-atop'; x.strokeStyle = 'rgba(255,170,90,.55)'; x.lineWidth = 2.2; draw(); x.stroke(); x.restore(); };
+    const OUTL = OUT;
+    const claw = (cx0, cy0, ang, len) => { x.save(); x.translate(cx0, cy0); x.rotate(ang); x.beginPath(); x.moveTo(0, -1.6); x.quadraticCurveTo(len * 0.7, -1.4, len, 1.6); x.quadraticCurveTo(len * 0.55, 1.2, 0, 1.6); x.closePath(); fillOut(x, lin(x, 0, 0, len, 0, [[0, '#f4ead2'], [1, '#8a7a60']]), 1); x.restore(); };
 
+    // stín
+    x.fillStyle = rad(x, 50, 93, 2, 34, [[0, 'rgba(0,0,0,.5)'], [1, 'rgba(0,0,0,0)']]); ell(x, 50, 93, big ? 38 : 30, 7); x.fill();
+
+    // ---------- křídla (netopýr) ----------
     if (d.fly) {
-      // netopýří křídla s žilkami
-      [[1, 64], [-1, 36]].forEach(([s, wx]) => {
-        x.save(); x.translate(wx, 46); x.scale(s, 1);
-        path(x, 'c.moveTo(0,0);c.quadraticCurveTo(14,-30,40,-26);c.lineTo(34,-12);c.quadraticCurveTo(30,-4,36,4);c.quadraticCurveTo(26,0,22,8);c.quadraticCurveTo(16,2,8,12);c.closePath();');
-        fillOut(x, lin(x, 0, -26, 40, 12, [[0, shade(col, -0.1)], [1, shade(col, -0.55)]]), 2.4);
-        x.strokeStyle = rgba(shade(col, -0.7), 0.7); x.lineWidth = 1.4;
-        [[34, -12], [22, 8], [36, 4]].forEach(([a, b]) => { x.beginPath(); x.moveTo(2, 0); x.quadraticCurveTo(a * 0.5, b * 0.5 - 8, a, b); x.stroke(); });
+      [[1, 60, 40], [-1, 40, 40]].forEach(([s, wx, wy]) => {
+        x.save(); x.translate(wx, wy); x.scale(s, 1);
+        // kostra křídla
+        const tips = [[44, -30], [48, -8], [40, 12], [26, 22]];
+        x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(18, -34, 44, -30);
+        tips.slice(1).forEach(([tx, ty], i) => { const [px, py] = tips[i]; x.quadraticCurveTo((px + tx) / 2 - 6, (py + ty) / 2 - 2, tx, ty); });
+        x.quadraticCurveTo(14, 18, 0, 8); x.closePath();
+        fillOut(x, lin(x, 0, -30, 40, 20, [[0, shade(col, 0.05)], [0.6, shade(col, -0.35)], [1, shade(col, -0.65)]]), 2.4);
+        // průsvitná blána u kostí
+        x.save(); x.clip(); x.globalCompositeOperation = 'lighter'; x.fillStyle = rad(x, 20, -6, 2, 30, [[0, 'rgba(255,120,200,.25)'], [1, 'rgba(255,120,200,0)']]); x.fillRect(-5, -40, 60, 70); x.restore();
+        x.strokeStyle = shade(col, -0.7); x.lineWidth = 2;
+        tips.forEach(([tx, ty]) => { x.beginPath(); x.moveTo(2, 0); x.quadraticCurveTo(tx * 0.45, ty * 0.45 - 6, tx, ty); x.stroke(); });
+        x.strokeStyle = rgba(shade(col, 0.5), 0.6); x.lineWidth = 0.9;
+        tips.forEach(([tx, ty]) => { x.beginPath(); x.moveTo(4, -1); x.quadraticCurveTo(tx * 0.45, ty * 0.45 - 7, tx - 1, ty - 1); x.stroke(); });
+        claw(44, -30, -0.8, 6);
         x.restore();
       });
     }
-    // ocas
+
+    // ---------- ocas ----------
     if (!d.fly) {
-      path(x, 'c.moveTo(68,70);c.quadraticCurveTo(90,72,90,56);c.quadraticCurveTo(92,48,86,46);');
-      x.strokeStyle = OUT; x.lineWidth = 6; x.stroke(); x.strokeStyle = shade(col, -0.2); x.lineWidth = 3.4; x.stroke();
-      poly(x, [[86, 40], [93, 46], [84, 50]]); fillOut(x, shade(col, -0.3), 1.8);
+      x.beginPath(); x.moveTo(64, 68); x.bezierCurveTo(84, 76, 96, 62, 88, 48); x.bezierCurveTo(84, 40, 92, 34, 94, 30);
+      x.strokeStyle = OUTL; x.lineWidth = 7.5; x.stroke();
+      x.strokeStyle = shade(col, -0.25); x.lineWidth = 4.6; x.stroke();
+      x.strokeStyle = rgba(shade(col, 0.35), 0.7); x.lineWidth = 1.6; x.beginPath(); x.moveTo(66, 67); x.bezierCurveTo(83, 73, 93, 61, 86, 48); x.stroke();
+      // hrot ocasu
+      x.beginPath(); x.moveTo(94, 22); x.lineTo(99, 33); x.lineTo(94, 31); x.lineTo(88, 36); x.closePath(); fillOut(x, lin(x, 88, 22, 99, 36, [[0, shade(col, 0.1)], [1, shade(col, -0.6)]]), 1.8);
     }
-    // nohy s drápy
+
+    // ---------- nohy (zakřivené kolenem dozadu, drápy) ----------
     if (!d.fly) {
-      [[34, 68], [56, 68]].forEach(([lx, ly], i) => {
-        path(x, `c.moveTo(${lx},${ly});c.quadraticCurveTo(${lx - 6},${ly + 14},${lx - 2},${ly + 20});c.lineTo(${lx + 12},${ly + 20});c.quadraticCurveTo(${lx + 10},${ly + 10},${lx + 12},${ly});c.closePath();`);
-        fillOut(x, body(lx - 6, ly, lx + 12, ly + 20), 2.4);
-        x.fillStyle = '#f1e3c8'; [0, 4, 8].forEach(k => { poly(x, [[lx - 4 + k, ly + 20], [lx - 6 + k, ly + 24], [lx - 1 + k, ly + 21]]); x.fill(); });
+      const legW = big ? 1.3 : lean ? 0.85 : 1;
+      [[40, 66, -1], [58, 66, 1]].forEach(([lx, ly], i) => {
+        x.save(); x.translate(lx, ly); x.scale(legW, 1);
+        // stehno
+        x.beginPath(); x.moveTo(-7, 0); x.quadraticCurveTo(-11, 9, -3, 13); x.lineTo(6, 13); x.quadraticCurveTo(9, 6, 7, 0); x.closePath();
+        fillOut(x, skin(-10, 0, 8, 14), 2.4);
+        // holeň a pata
+        x.beginPath(); x.moveTo(-3, 12); x.quadraticCurveTo(-7, 18, -4, 25); x.lineTo(5, 25); x.quadraticCurveTo(7, 18, 6, 12); x.closePath();
+        fillOut(x, skin(-6, 12, 6, 25), 2.2);
+        // chodidlo s drápy
+        x.beginPath(); x.moveTo(-8, 25); x.quadraticCurveTo(-1, 22, 7, 25); x.lineTo(7, 28); x.lineTo(-9, 28); x.closePath(); fillOut(x, shade(col, -0.35), 2);
+        claw(-8, 27, Math.PI - 0.15, 6); claw(-5, 28, Math.PI - 0.45, 5); claw(-2, 28, Math.PI * 0.5 + 0.9, 4);
+        x.restore();
       });
     }
-    const big = type === 'brute' || type === 'boss';
-    const bw = big ? 34 : type === 'runner' ? 23 : type === 'shield' ? 28 : 27;
-    // tělo
+
+    // ---------- tělo ----------
+    const bw = big ? 33 : lean ? 21 : type === 'shield' ? 27 : 25;
     if (type === 'shaman') {
-      path(x, 'c.moveTo(30,44);c.quadraticCurveTo(50,36,70,44);c.lineTo(76,88);c.quadraticCurveTo(50,94,24,88);c.closePath();');
-      fillOut(x, lin(x, 24, 40, 76, 92, [[0, '#3d6b4a'], [1, '#1a3324']]), 2.6);
-      x.strokeStyle = '#c9a24a'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(26, 86); x.quadraticCurveTo(50, 92, 74, 86); x.stroke();
-      x.fillStyle = '#e8dcc0'; [[38, 60], [50, 62], [62, 60]].forEach(([a, b]) => { ell(x, a, b, 3, 3.4); x.fill(); x.stroke(); });
+      // roucho
+      x.beginPath(); x.moveTo(30, 42); x.quadraticCurveTo(50, 34, 70, 42); x.lineTo(78, 86); x.quadraticCurveTo(64, 90, 58, 86); x.quadraticCurveTo(50, 92, 42, 86); x.quadraticCurveTo(34, 90, 22, 86); x.closePath();
+      fillOut(x, lin(x, 22, 36, 78, 92, [[0, '#4a8a5e'], [0.5, '#2a5a3c'], [1, '#12281a']]), 2.6);
+      x.strokeStyle = rgba('#0a1a10', 0.6); x.lineWidth = 1.4; [38, 50, 62].forEach(fx0 => { x.beginPath(); x.moveTo(fx0, 46); x.quadraticCurveTo(fx0 - 2, 70, fx0 + 1, 88); x.stroke(); });
+      // zlatý lem
+      x.strokeStyle = '#d4a84a'; x.lineWidth = 2.6; x.beginPath(); x.moveTo(23, 85); x.quadraticCurveTo(34, 89, 42, 85); x.quadraticCurveTo(50, 91, 58, 85); x.quadraticCurveTo(64, 89, 77, 85); x.stroke();
+      // runy na rouchu
+      x.save(); x.globalCompositeOperation = 'lighter'; x.strokeStyle = 'rgba(125,255,176,.75)'; x.lineWidth = 1.3;
+      [[36, 70], [50, 74], [64, 70]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a - 3, b - 4); x.lineTo(a, b + 4); x.lineTo(a + 3, b - 4); x.moveTo(a - 3, b); x.lineTo(a + 3, b); x.stroke(); });
+      x.restore();
+      // náhrdelník z kostí
+      for (let i = 0; i < 7; i++) { const a = Math.PI * (0.15 + i * 0.1), bx = 50 + Math.cos(a) * 15, by = 44 + Math.sin(a) * 9; x.save(); x.translate(bx, by); x.rotate(a - Math.PI / 2); ell(x, 0, 2, 1.6, 3.4); fillOut(x, '#efe3c6', 1); x.restore(); }
+      ell(x, 50, 54, 3.4, 3.2); fillOut(x, rad(x, 49, 53, 0, 4, [[0, '#fff'], [0.4, '#7dffb0'], [1, '#1a7a4a']]), 1.4);
     } else {
-      ell(x, 50, 58, bw, 27); fillOut(x, body(50 - bw, 31, 50 + bw, 85), 3);
-      // břišní pláty
-      x.fillStyle = rgba(shade(col, 0.45), 0.7);
-      for (let i = 0; i < 3; i++) { rr(x, 50 - bw * 0.42, 54 + i * 8, bw * 0.84, 6.4, 3); x.fill(); }
-      // svaly
-      x.strokeStyle = rgba(shade(col, -0.65), 0.55); x.lineWidth = 1.6;
-      x.beginPath(); x.arc(50 - bw * 0.45, 46, bw * 0.4, 0.2, 1.6); x.stroke(); x.beginPath(); x.arc(50 + bw * 0.45, 46, bw * 0.4, 1.5, 2.9); x.stroke();
-      // trny na zádech
-      x.fillStyle = '#2a1018';
-      for (let i = 0; i < 4; i++) { const sx = 60 + i * 5, sy = 38 + i * 6; poly(x, [[sx, sy], [sx + 9, sy - 4], [sx + 3, sy + 5]]); x.fill(); }
+      // trup – hruď, břicho, boky
+      x.beginPath();
+      x.moveTo(50 - bw, 46); x.bezierCurveTo(50 - bw - 2, 34, 50 - bw * 0.4, 30, 50, 31); x.bezierCurveTo(50 + bw * 0.5, 30, 50 + bw + 3, 36, 50 + bw, 48);
+      x.bezierCurveTo(50 + bw * 0.95, 60, 50 + bw * 0.7, 70, 50 + bw * 0.45, 74); x.lineTo(50 - bw * 0.45, 74); x.bezierCurveTo(50 - bw * 0.75, 68, 50 - bw * 1.02, 58, 50 - bw, 46); x.closePath();
+      fillOut(x, skin(50 - bw, 30, 50 + bw, 74), 3);
+      rim(() => { x.beginPath(); x.moveTo(50 + bw - 1, 40); x.bezierCurveTo(50 + bw + 1, 50, 50 + bw * 0.8, 64, 50 + bw * 0.45, 73); });
+      // prsní svaly
+      x.strokeStyle = rgba(shade(col, -0.7), 0.7); x.lineWidth = 1.6;
+      x.beginPath(); x.moveTo(50 - bw * 0.75, 42); x.quadraticCurveTo(50 - bw * 0.35, 52, 49, 46); x.moveTo(51, 46); x.quadraticCurveTo(50 + bw * 0.4, 52, 50 + bw * 0.78, 42); x.stroke();
+      // břišní šupiny
+      for (let i = 0; i < 4; i++) {
+        const yy = 52 + i * 5.2, ww = bw * (0.62 - i * 0.07);
+        x.beginPath(); x.moveTo(50 - ww, yy); x.quadraticCurveTo(50, yy - 2.6, 50 + ww, yy); x.quadraticCurveTo(50, yy + 4.4, 50 - ww, yy); x.closePath();
+        fillOut(x, lin(x, 0, yy - 2, 0, yy + 4, [[0, shade(col, 0.5)], [1, shade(col, 0.05)]]), 1.2, rgba(shade(col, -0.7), 0.8));
+      }
+      // jizvy
+      x.strokeStyle = rgba(shade(col, -0.75), 0.8); x.lineWidth = 1.1;
+      x.beginPath(); x.moveTo(50 + bw * 0.35, 38); x.lineTo(50 + bw * 0.6, 46); x.moveTo(50 + bw * 0.42, 37); x.lineTo(50 + bw * 0.46, 39); x.stroke();
+      // trny na hřbetu
+      for (let i = 0; i < 5; i++) { const sx = 50 + bw * 0.6 + i * 2.6, sy = 32 + i * 6.5; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + 9 - i, sy - 3); x.lineTo(sx + 2, sy + 5); x.closePath(); fillOut(x, lin(x, sx, sy, sx + 9, sy, [[0, '#4a1a20'], [1, '#c8b8a0']]), 1.2); }
+      // pás s lebkou a bederní rouška
+      rr(x, 50 - bw * 0.62, 70, bw * 1.24, 5.2, 2.4); fillOut(x, lin(x, 0, 70, 0, 75, [[0, '#7a4a26'], [1, '#3a2210']]), 1.8);
+      x.beginPath(); x.moveTo(44, 74); x.lineTo(56, 74); x.lineTo(58, 84); x.lineTo(54, 81); x.lineTo(51, 86); x.lineTo(48, 81); x.lineTo(44, 85); x.closePath();
+      fillOut(x, lin(x, 44, 74, 58, 86, [[0, '#5a3a3a'], [1, '#2a1416']]), 1.8);
+      // lebková přezka
+      ell(x, 50, 72.5, 4.2, 3.8); fillOut(x, rad(x, 49, 71.5, 0, 5, [[0, '#fffbe8'], [1, '#bfae88']]), 1.4);
+      x.fillStyle = '#1f1320'; ell(x, 48.4, 72.2, 1.1, 1.2); x.fill(); ell(x, 51.6, 72.2, 1.1, 1.2); x.fill(); x.fillRect(49.4, 74.2, 1.2, 1.2);
     }
-    // paže s drápy
-    const armL = (ax, ay, tx, ty) => {
-      x.strokeStyle = OUT; x.lineWidth = big ? 13 : 10; x.beginPath(); x.moveTo(ax, ay); x.quadraticCurveTo((ax + tx) / 2 - 6, (ay + ty) / 2 + 6, tx, ty); x.stroke();
-      x.strokeStyle = shade(col, -0.1); x.lineWidth = big ? 8.5 : 6; x.stroke();
-      ell(x, tx, ty, big ? 7 : 5.4, big ? 6 : 4.6); fillOut(x, shade(col, 0.05), 2.2);
-      x.fillStyle = '#f1e3c8'; [[-6, -3], [-7, 1], [-5, 5]].forEach(([a, b]) => { poly(x, [[tx + a, ty + b], [tx + a - 5, ty + b + 1], [tx + a + 1, ty + b + 2]]); x.fill(); });
+
+    // ---------- zadní paže se zbraní (drží ji u boku, ne u pusy) ----------
+    const arm = (sx, sy, ex, ey, hx, hy, thick) => {
+      x.beginPath(); x.moveTo(sx, sy); x.quadraticCurveTo(ex, ey, hx, hy);
+      x.strokeStyle = OUTL; x.lineWidth = thick + 4.4; x.stroke();
+      x.strokeStyle = shade(col, -0.12); x.lineWidth = thick; x.stroke();
+      x.strokeStyle = rgba(shade(col, 0.4), 0.7); x.lineWidth = thick * 0.3; x.beginPath(); x.moveTo(sx - 1, sy - 1); x.quadraticCurveTo(ex - 1.5, ey - 1, hx - 1, hy - 1); x.stroke();
+      // dlaň
+      ell(x, hx, hy, thick * 0.66, thick * 0.6); fillOut(x, skin(hx - 4, hy - 4, hx + 4, hy + 4), 2);
     };
-    if (type !== 'shaman') armL(36, 50, 18, 64);
-    // rohy
-    const horn = (hx, hy, s, len) => {
-      x.save(); x.translate(hx, hy); x.scale(s, 1);
-      path(x, `c.moveTo(-5,4);c.quadraticCurveTo(-14,${-len * 0.4},-8,${-len});c.quadraticCurveTo(-2,${-len * 0.45},6,0);c.closePath();`);
-      fillOut(x, lin(x, -8, -len, 0, 4, [[0, '#fff8e8'], [0.6, '#d8c4a0'], [1, '#8a7050']]), 2.4);
-      x.strokeStyle = rgba('#6a5030', 0.6); x.lineWidth = 1.1; for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(-9 + i, -len * i / 5); x.lineTo(-2 + i * 0.6, -len * i / 5 + 2); x.stroke(); }
+    const weapon = () => {
+      if (type === 'imp') {
+        // trojzubec
+        x.save(); x.translate(24, 70); x.rotate(-0.32);
+        rr(x, -1.8, -58, 3.6, 66, 1.6); fillOut(x, lin(x, -2, 0, 2, 0, [[0, '#9a6a3a'], [1, '#3e2410']]), 2);
+        [[-8, -66], [0, -72], [8, -66]].forEach(([tx, ty], i) => { x.beginPath(); x.moveTo(tx - 1.6, -56); x.lineTo(tx - 1.6, ty + 6); x.lineTo(tx, ty); x.lineTo(tx + 1.6, ty + 6); x.lineTo(tx + 1.6, -56); x.closePath(); fillOut(x, metal(x, tx - 2, ty, tx + 2, -56, '#b8bcc8'), 1.4); });
+        rr(x, -10, -58, 20, 4, 2); fillOut(x, metal(x, -10, -58, 10, -54, '#8a8a96'), 1.6);
+        x.restore();
+      } else if (lean) {
+        // dvě zahnuté dýky
+        [[22, 66, -0.9], [78, 62, 0.4]].forEach(([dx, dy, a]) => { x.save(); x.translate(dx, dy); x.rotate(a); x.beginPath(); x.moveTo(0, -2); x.quadraticCurveTo(10, -8, 20, -4); x.quadraticCurveTo(10, -2, 0, 2); x.closePath(); fillOut(x, metal(x, 0, -8, 20, 2, '#c8ccd8'), 1.4); rr(x, -6, -2.2, 6, 4.4, 1.5); fillOut(x, '#4a2a18', 1.2); x.restore(); });
+      } else if (big) {
+        // obří kyj okovaný železem
+        x.save(); x.translate(20, 78); x.rotate(-0.42);
+        rr(x, -3.4, -40, 6.8, 46, 3); fillOut(x, lin(x, -4, 0, 4, 0, [[0, '#9a6a3a'], [1, '#4a2d14']]), 2.2);
+        x.beginPath(); x.moveTo(-7, -38); x.bezierCurveTo(-14, -56, -8, -72, 0, -74); x.bezierCurveTo(8, -72, 14, -56, 7, -38); x.closePath();
+        fillOut(x, lin(x, -12, -74, 12, -38, [[0, '#8a5a2b'], [1, '#3a2010']]), 2.4);
+        [[-6, -48], [6, -52], [-4, -62], [5, -66], [0, -56]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a - 2.4, b); x.lineTo(a + (a < 0 ? -6 : 6), b - 2); x.lineTo(a + 2.4, b); x.closePath(); fillOut(x, metal(x, a - 3, b - 3, a + 3, b + 3, '#d8d8e0'), 1); });
+        rr(x, -8, -44, 16, 4, 2); fillOut(x, metal(x, -8, -44, 8, -40, '#7a7a86'), 1.4);
+        x.restore();
+      }
+    };
+    if (type !== 'shaman' && type !== 'shield' && !d.fly) {
+      weapon();
+      arm(50 - bw * 0.85, 42, 50 - bw - 6, 54, big ? 22 : lean ? 24 : 26, big ? 64 : 62, big ? 9 : 6.8);
+    }
+    if (d.fly) { arm(40, 46, 34, 58, 32, 64, 5.6); claw(30, 66, 2.2, 5); claw(33, 67, 1.9, 5); }
+
+    // ---------- hlava ----------
+    const hr = big ? 19 : lean ? 15 : 16.5, hx = 46, hy = big ? 22 : 24;
+    // rohy (zakroucené, s rýhami)
+    const horn = (bx, by, s) => {
+      const len = big ? 26 : 18;
+      x.save(); x.translate(bx, by); x.scale(s, 1);
+      x.beginPath(); x.moveTo(-5, 3); x.bezierCurveTo(-14, -len * 0.3, -6, -len * 0.9, -14, -len); x.bezierCurveTo(-2, -len * 0.85, 2, -len * 0.4, 5, 2); x.closePath();
+      fillOut(x, lin(x, -14, -len, 4, 4, [[0, '#fff8ea'], [0.45, '#d8c49e'], [1, '#6a5232']]), 2.2);
+      x.strokeStyle = rgba('#4a3420', 0.7); x.lineWidth = 1;
+      for (let i = 1; i < 6; i++) { const tt = i / 6; x.beginPath(); x.moveTo(-5 - tt * 6, 3 - len * tt * 0.9); x.lineTo(4 - tt * 8, 1 - len * tt * 0.85); x.stroke(); }
       x.restore();
     };
-    const hornLen = big ? 22 : 16;
-    horn(37, 28, 1, hornLen); horn(63, 28, -1, hornLen);
-    // hlava
-    const hr = big ? 21 : 19;
-    ell(x, 48, 36, hr + 2, hr); fillOut(x, body(26, 16, 70, 56), 3);
+    if (type !== 'shaman' && type !== 'shield') { horn(hx - 9, hy - 10, 1); horn(hx + 9, hy - 10, -1); }
     // uši
-    if (type === 'imp' || type === 'runner' || type === 'flyer') {
-      [[25, 34, -1], [71, 34, 1]].forEach(([ex, ey, s]) => { poly(x, [[ex, ey - 4], [ex + 12 * s, ey - 12], [ex + 2 * s, ey + 5]]); fillOut(x, shade(col, -0.1), 2); });
-    }
-    // kápě šamana
-    if (type === 'shaman') {
-      path(x, 'c.moveTo(25,44);c.quadraticCurveTo(24,12,48,12);c.quadraticCurveTo(72,12,71,44);c.quadraticCurveTo(66,28,48,27);c.quadraticCurveTo(30,28,25,44);c.closePath();');
-      fillOut(x, lin(x, 24, 12, 72, 44, [[0, '#4d8a5e'], [1, '#1a3324']]), 2.4);
-    }
-    // oči – svítí
-    const eyeCol = type === 'shaman' ? '#7dffb0' : type === 'flyer' ? '#ff6af0' : '#ffe14a';
-    [[39, 36, -0.35], [55, 36, 0.35]].forEach(([ex, ey, rot]) => {
-      glow(x, ex, ey, 10, eyeCol, 0.55);
-      ell(x, ex, ey, 6, 4.6, rot); fillOut(x, rad(x, ex, ey, 0, 6, [[0, '#ffffff'], [0.5, eyeCol], [1, shade(eyeCol, -0.4)]]), 1.8);
-      ell(x, ex - 1.4, ey + 0.4, 1.6, 3.2); x.fillStyle = '#1a0608'; x.fill();
+    if (type !== 'shaman' && type !== 'shield') [[hx - hr, hy - 1, -1], [hx + hr, hy - 1, 1]].forEach(([ex, ey, s]) => {
+      x.beginPath(); x.moveTo(ex, ey - 4); x.quadraticCurveTo(ex + 10 * s, ey - 9, ex + 14 * s, ey - 15); x.quadraticCurveTo(ex + 8 * s, ey + 1, ex, ey + 5); x.closePath();
+      fillOut(x, skin(ex - 4, ey - 14, ex + 14, ey + 5), 2);
+      x.beginPath(); x.moveTo(ex + 2 * s, ey - 2); x.quadraticCurveTo(ex + 8 * s, ey - 6, ex + 11 * s, ey - 11); x.quadraticCurveTo(ex + 6 * s, ey, ex + 2 * s, ey + 2); x.closePath();
+      x.fillStyle = rgba(shade(col, -0.55), 0.8); x.fill();
     });
-    // zlé obočí
-    x.strokeStyle = OUT; x.lineWidth = 3.4; x.beginPath(); x.moveTo(30, 28); x.lineTo(44, 33); x.moveTo(64, 28); x.lineTo(50, 33); x.stroke();
-    // tlama
-    path(x, 'c.moveTo(36,46);c.quadraticCurveTo(46,56,60,46);c.quadraticCurveTo(48,50,36,46);c.closePath();');
-    fillOut(x, '#3a0a12', 2.2);
-    x.fillStyle = '#ffffff'; [[39, 47], [44, 49], [50, 49], [55, 47]].forEach(([a, b], i) => { poly(x, [[a, b], [a + 3, b], [a + 1.5, b + (i % 3 ? 4 : 6)]]); x.fill(); });
-    // výbava
-    if (type === 'brute' || type === 'boss') {
-      // obří kyj s hroty
-      x.save(); x.translate(18, 64); x.rotate(-0.5);
-      rr(x, -3.6, -46, 7.2, 50, 3); fillOut(x, lin(x, -4, 0, 4, 0, [[0, '#9a6a3a'], [1, '#4a2d14']]), 2.4);
-      ell(x, 0, -48, 11, 14); fillOut(x, lin(x, -11, -62, 11, -34, [[0, '#8a5a2b'], [1, '#3e2410']]), 2.4);
-      x.fillStyle = '#d8d8e0'; for (let i = 0; i < 6; i++) { const a = i * 1.05; poly(x, [[Math.cos(a) * 10, -48 + Math.sin(a) * 13], [Math.cos(a) * 17, -48 + Math.sin(a) * 19], [Math.cos(a + 0.3) * 10, -48 + Math.sin(a + 0.3) * 13]]); x.fill(); x.lineWidth = 1.2; x.stroke(); }
-      x.restore();
-      armL(36, 50, 18, 64);
-    }
+    // lebka – hranatá, s lícními kostmi a bradou
+    x.beginPath();
+    x.moveTo(hx - hr, hy - 2); x.bezierCurveTo(hx - hr, hy - hr * 1.05, hx + hr, hy - hr * 1.05, hx + hr, hy - 2);
+    x.bezierCurveTo(hx + hr + 1, hy + 6, hx + hr * 0.6, hy + 9, hx + hr * 0.45, hy + 13);
+    x.quadraticCurveTo(hx, hy + hr * 1.05, hx - hr * 0.45, hy + 13);
+    x.bezierCurveTo(hx - hr * 0.6, hy + 9, hx - hr - 1, hy + 6, hx - hr, hy - 2); x.closePath();
+    fillOut(x, rad(x, hx - 5, hy - 6, 2, hr * 1.5, [[0, shade(col, 0.4)], [0.55, col], [1, shade(col, -0.55)]]), 3);
+    rim(() => { x.beginPath(); x.moveTo(hx + hr - 1, hy - 8); x.bezierCurveTo(hx + hr + 1, hy + 2, hx + hr * 0.6, hy + 9, hx + hr * 0.4, hy + 13); });
+    // čelo – vrásky a nadočnicové oblouky
+    x.strokeStyle = rgba(shade(col, -0.7), 0.75); x.lineWidth = 1.3;
+    x.beginPath(); x.moveTo(hx - 5, hy - 12); x.quadraticCurveTo(hx, hy - 9, hx + 5, hy - 12); x.moveTo(hx - 3, hy - 15); x.quadraticCurveTo(hx, hy - 13, hx + 3, hy - 15); x.stroke();
+    // oči – svítí, štěrbinové zornice
+    const eyeCol = type === 'shaman' ? '#7dffb0' : d.fly ? '#ff6af0' : big ? '#ff8a1f' : '#ffe14a';
+    [[hx - 7, hy - 2, -0.28], [hx + 7, hy - 2, 0.28]].forEach(([ex, ey, rot]) => {
+      x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(glowSprite(eyeCol, 0.6), ex - 9, ey - 9, 18, 18); x.restore();
+      x.beginPath(); x.ellipse(ex, ey, 5.2, 3.2, rot, 0, Math.PI * 2); fillOut(x, rad(x, ex, ey, 0, 5.4, [[0, '#ffffff'], [0.45, eyeCol], [1, shade(eyeCol, -0.45)]]), 1.6);
+      ell(x, ex, ey, 0.9, 2.8); x.fillStyle = '#1a0608'; x.fill();
+      ell(x, ex - 1.6, ey - 1.1, 0.9, 0.7); x.fillStyle = '#fff'; x.fill();
+    });
+    // hustá zlá obočí (výstupky kosti)
+    x.beginPath(); x.moveTo(hx - 14, hy - 9); x.lineTo(hx - 2, hy - 4); x.lineTo(hx - 3, hy - 7); x.closePath(); fillOut(x, shade(col, -0.45), 1.6);
+    x.beginPath(); x.moveTo(hx + 14, hy - 9); x.lineTo(hx + 2, hy - 4); x.lineTo(hx + 3, hy - 7); x.closePath(); fillOut(x, shade(col, -0.45), 1.6);
+    // nos – štěrbiny
+    x.fillStyle = shade(col, -0.7); ell(x, hx - 1.8, hy + 3.4, 0.9, 1.4, 0.4); x.fill(); ell(x, hx + 1.8, hy + 3.4, 0.9, 1.4, -0.4); x.fill();
+    // tlama s tesáky (spodní skus)
+    x.beginPath(); x.moveTo(hx - 8.5, hy + 7); x.quadraticCurveTo(hx, hy + 12.5, hx + 8.5, hy + 7); x.quadraticCurveTo(hx, hy + 9, hx - 8.5, hy + 7); x.closePath();
+    fillOut(x, lin(x, 0, hy + 7, 0, hy + 12, [[0, '#5a0a16'], [1, '#22040a']]), 1.8);
+    x.fillStyle = '#fffaf0'; x.strokeStyle = OUTL; x.lineWidth = 0.9;
+    [[-6.4, 1], [-2.4, 0], [2.4, 0], [6.4, 1]].forEach(([a, up]) => { x.beginPath(); x.moveTo(hx + a - 1.5, hy + 8.2); x.lineTo(hx + a, hy + 8.2 + (up ? 4 : 2.6)); x.lineTo(hx + a + 1.5, hy + 8.2); x.closePath(); x.fill(); x.stroke(); });
+    [[-5, -1], [5, -1]].forEach(([a]) => { x.beginPath(); x.moveTo(hx + a - 1.4, hy + 10.6); x.lineTo(hx + a, hy + 5.4); x.lineTo(hx + a + 1.4, hy + 10.6); x.closePath(); x.fill(); x.stroke(); });
+    // výrůstky na bradě
+    x.fillStyle = shade(col, -0.5); [[-4, 13], [0, 14.5], [4, 13]].forEach(([a, b]) => { x.beginPath(); x.moveTo(hx + a - 1.4, hy + b - 1); x.lineTo(hx + a, hy + b + 3); x.lineTo(hx + a + 1.4, hy + b - 1); x.closePath(); x.fill(); });
+
+    // ---------- doplňky podle typu ----------
     if (type === 'shaman') {
-      x.save(); x.translate(20, 88);
-      rr(x, -2.4, -70, 4.8, 72, 2); fillOut(x, lin(x, -3, 0, 3, 0, [[0, '#6a4a2a'], [1, '#2e1c0c']]), 2);
-      glow(x, 0, -76, 18, '#7dffb0', 0.6);
-      ell(x, 0, -76, 8, 8.5); fillOut(x, rad(x, -2, -78, 0, 9, [[0, '#ffffff'], [1, '#c8c0a8']]), 2);
-      x.fillStyle = '#1a1010'; ell(x, -3, -77, 2, 2.4); x.fill(); ell(x, 3, -77, 2, 2.4); x.fill();
+      // kápě
+      x.beginPath(); x.moveTo(hx - hr - 4, hy + 10); x.bezierCurveTo(hx - hr - 6, hy - 24, hx + hr + 6, hy - 24, hx + hr + 4, hy + 10); x.bezierCurveTo(hx + hr - 2, hy - 8, hx - hr + 2, hy - 8, hx - hr - 4, hy + 10); x.closePath();
+      fillOut(x, lin(x, hx - hr, hy - 24, hx + hr, hy + 10, [[0, '#5a9a6e'], [0.5, '#2a5a3c'], [1, '#0e2216']]), 2.4);
+      x.strokeStyle = '#d4a84a'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(hx - hr - 2, hy + 8); x.bezierCurveTo(hx - hr, hy - 6, hx + hr, hy - 6, hx + hr + 2, hy + 8); x.stroke();
+      // hůl s lebkou a zeleným plamenem
+      x.save(); x.translate(20, 90);
+      rr(x, -2.2, -74, 4.4, 76, 2); fillOut(x, lin(x, -3, 0, 3, 0, [[0, '#7a5a3a'], [1, '#2e1c0c']]), 2);
+      x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(glowSprite('#7dffb0', 0.8), -22, -104, 44, 44); x.restore();
+      x.beginPath(); x.moveTo(-6, -84); x.quadraticCurveTo(-8, -96, 0, -104); x.quadraticCurveTo(2, -96, 6, -92); x.quadraticCurveTo(8, -86, 4, -82); x.closePath();
+      x.fillStyle = lin(x, 0, -104, 0, -82, [[0, '#eaffef'], [0.5, '#7dffb0'], [1, '#1a9a5a']]); x.fill();
+      ell(x, 0, -78, 7.4, 7); fillOut(x, rad(x, -2, -80, 0, 8, [[0, '#fffbe8'], [1, '#bcae8a']]), 2);
+      x.fillStyle = '#0e2a18'; ell(x, -2.6, -78.5, 1.8, 2.2); x.fill(); ell(x, 2.6, -78.5, 1.8, 2.2); x.fill();
+      x.fillStyle = '#7dffb0'; ell(x, -2.6, -78.5, 0.7, 0.8); x.fill(); ell(x, 2.6, -78.5, 0.7, 0.8); x.fill();
       x.restore();
-      armL(34, 52, 22, 58);
+      arm(36, 48, 26, 56, 22, 60, 6.2);
     }
     if (type === 'shield') {
-      // věžový štít s hroty
-      path(x, 'c.moveTo(6,34);c.lineTo(30,30);c.lineTo(32,80);c.lineTo(18,92);c.lineTo(4,82);c.closePath();');
-      fillOut(x, metal(x, 4, 30, 32, 92, '#7d8494'), 3);
-      x.strokeStyle = '#3a3e48'; x.lineWidth = 2; x.beginPath(); x.moveTo(18, 34); x.lineTo(18, 88); x.stroke();
-      ell(x, 18, 60, 6, 8); fillOut(x, rad(x, 18, 60, 0, 8, [[0, '#ff8a6a'], [1, '#8a1a14']]), 2);
-      x.fillStyle = '#d8dce6'; [[6, 34], [30, 30], [4, 82]].forEach(([a, b]) => { poly(x, [[a - 3, b], [a + 3, b], [a, b - 8]]); x.fill(); x.lineWidth = 1.2; x.stroke(); });
-      shine(x, 12, 42, 3, 8, 0.1, 0.4);
-      // helma
-      path(x, 'c.moveTo(28,30);c.quadraticCurveTo(30,12,48,12);c.quadraticCurveTo(66,12,68,30);c.quadraticCurveTo(48,24,28,30);c.closePath();'); fillOut(x, metal(x, 28, 12, 68, 30, '#6d7484'), 2.4);
+      // přilba s hřebenem a hledím
+      x.beginPath(); x.moveTo(hx - hr - 2, hy + 2); x.bezierCurveTo(hx - hr - 2, hy - hr - 6, hx + hr + 2, hy - hr - 6, hx + hr + 2, hy + 2); x.lineTo(hx + hr - 2, hy + 6); x.lineTo(hx - hr + 2, hy + 6); x.closePath();
+      fillOut(x, metal(x, hx - hr, hy - hr - 6, hx + hr, hy + 6, '#6d7484'), 2.4);
+      rr(x, hx - 11, hy - 4, 22, 5, 2); x.fillStyle = '#1a0a10'; x.fill();
+      x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(glowSprite('#ff5a3d', 0.8), hx - 12, hy - 9, 24, 14); x.restore();
+      for (let i = 0; i < 5; i++) { const sx = hx - 8 + i * 4; x.beginPath(); x.moveTo(sx - 2, hy - hr - 2); x.lineTo(sx, hy - hr - 10 - (i === 2 ? 4 : 0)); x.lineTo(sx + 2, hy - hr - 2); x.closePath(); fillOut(x, metal(x, sx - 2, hy - hr - 12, sx + 2, hy - hr, '#c8ccd8'), 1); }
+      // věžový štít s hroty a erbem
+      x.save(); x.translate(4, 30);
+      x.beginPath(); x.moveTo(0, 4); x.lineTo(28, 0); x.lineTo(30, 52); x.lineTo(15, 64); x.lineTo(0, 54); x.closePath();
+      fillOut(x, metal(x, 0, 0, 30, 64, '#7d8494'), 3);
+      x.strokeStyle = '#3a3e48'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(3, 8); x.lineTo(25, 5); x.lineTo(27, 50); x.lineTo(15, 59); x.lineTo(3, 50); x.closePath(); x.stroke();
+      // erb – rudé oko
+      ell(x, 15, 28, 7.4, 9); fillOut(x, rad(x, 14, 26, 0, 9, [[0, '#ffb08a'], [0.5, '#d8281e'], [1, '#5a0a0a']]), 1.8);
+      ell(x, 15, 28, 1.6, 6); x.fillStyle = '#1a0608'; x.fill();
+      [[0, 4], [28, 0], [0, 54], [30, 52]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a - 3, b); x.lineTo(a + (a ? 6 : -6), b - 4); x.lineTo(a + 3, b + 2); x.closePath(); fillOut(x, metal(x, a - 4, b - 4, a + 4, b + 2, '#e0e4ee'), 1); });
+      [[6, 12], [24, 10], [7, 46], [24, 44]].forEach(([a, b]) => { ell(x, a, b, 1.6, 1.6); fillOut(x, '#d8dce6', 0.8); });
+      shine(x, 8, 16, 2.4, 9, 0.1, 0.45);
+      x.restore();
     }
     if (type === 'boss') {
-      // koruna, náramky, plášť lemovaný ohněm
-      poly(x, [[30, 20], [32, 2], [39, 12], [48, -2], [57, 12], [64, 2], [66, 20]]); fillOut(x, metal(x, 30, -2, 66, 20, '#4a4a58'), 2.6);
-      [[39, 12], [48, 4], [57, 12]].forEach(([a, b]) => { glow(x, a, b + 4, 6, '#ff3d3d', 0.6); ell(x, a, b + 5, 2.4, 2.8); fillOut(x, '#ff3d3d', 1.2); });
+      // koruna z černého železa s rubíny
+      x.beginPath(); x.moveTo(hx - 15, hy - 13); x.lineTo(hx - 14, hy - 28); x.lineTo(hx - 8, hy - 19); x.lineTo(hx - 3, hy - 34); x.lineTo(hx + 3, hy - 19); x.lineTo(hx + 9, hy - 30); x.lineTo(hx + 15, hy - 13); x.closePath();
+      fillOut(x, metal(x, hx - 15, hy - 34, hx + 15, hy - 13, '#4a4a58'), 2.4);
+      [[hx - 8, hy - 18], [hx - 1.5, hy - 22], [hx + 7, hy - 19]].forEach(([a, b]) => { x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(glowSprite('#ff3d3d', 0.8), a - 6, b - 6, 12, 12); x.restore(); ell(x, a, b, 2.2, 2.6); fillOut(x, rad(x, a - 0.6, b - 0.8, 0, 3, [[0, '#fff'], [0.4, '#ff3d3d'], [1, '#6a0a0a']]), 1); });
       // rozžhavené runy na hrudi
-      x.strokeStyle = '#ff8a3a'; x.lineWidth = 2; x.globalAlpha = 0.9;
-      x.beginPath(); x.moveTo(44, 62); x.lineTo(50, 56); x.lineTo(56, 62); x.moveTo(50, 56); x.lineTo(50, 72); x.moveTo(42, 70); x.lineTo(58, 70); x.stroke(); x.globalAlpha = 1;
-      glow(x, 50, 64, 16, '#ff5a1f', 0.4);
+      x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(glowSprite('#ff5a1f', 0.55), 34, 44, 32, 32);
+      x.strokeStyle = '#ffb05a'; x.lineWidth = 1.8; x.beginPath(); x.moveTo(44, 54); x.lineTo(50, 48); x.lineTo(56, 54); x.moveTo(50, 48); x.lineTo(50, 66); x.moveTo(43, 62); x.lineTo(57, 62); x.stroke(); x.restore();
+      // řetěz přes rameno
+      x.strokeStyle = '#8a8a96'; x.lineWidth = 1.8; for (let i = 0; i < 7; i++) { const tt = i / 6, cxp = 26 + tt * 46, cyp = 38 + tt * 30; ell(x, cxp, cyp, 2.6, 1.6, 0.6); x.stroke(); }
     }
-    // přední paže
-    if (type === 'imp' || type === 'runner' || type === 'flyer') armL(62, 52, 78, 62);
+    if (type === 'brute') {
+      // ocelový nárameník s trny
+      x.beginPath(); x.moveTo(62, 34); x.bezierCurveTo(78, 28, 86, 40, 82, 50); x.lineTo(64, 48); x.closePath();
+      fillOut(x, metal(x, 62, 28, 86, 50, '#7a7a86'), 2.2);
+      [[70, 33], [78, 36], [83, 44]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a - 2.4, b); x.lineTo(a + 2, b - 8); x.lineTo(a + 2.6, b + 1); x.closePath(); fillOut(x, metal(x, a - 3, b - 8, a + 3, b + 1, '#e0e4ee'), 1); });
+      [[66, 44], [76, 46]].forEach(([a, b]) => { ell(x, a, b, 1.5, 1.5); fillOut(x, '#d8dce6', 0.8); });
+    }
+    // ---------- přední paže – dolů podél těla, otevřené drápy ----------
+    if (type === 'imp' || lean || big) {
+      const sx = 50 + bw * 0.8, hx2 = 50 + bw * 0.95 + (big ? 6 : 4), hy2 = big ? 66 : 64;
+      arm(sx, 42, sx + 9, 52, hx2, hy2, big ? 9 : lean ? 5.6 : 6.6);
+      claw(hx2 + 1, hy2 + 3, 1.2, 5); claw(hx2 + 3, hy2 + 2, 0.8, 5.5); claw(hx2 + 4, hy2 - 1, 0.35, 5);
+    }
+    if (d.fly) { arm(60, 46, 66, 58, 68, 64, 5.6); claw(70, 66, 1.0, 5); claw(67, 67, 1.3, 5); }
+
     cache.set(key, c);
     return c;
   }
@@ -1873,8 +2629,8 @@ const Art = (() => {
     rr(ctx, -3, 0, 6, 18, 2); fillOut(ctx, lin(ctx, -3, 0, 3, 0, [[0, '#8a5a2b'], [1, '#3e2410']]), 1.8);
     rr(ctx, -5, -2, 10, 6, 2); fillOut(ctx, '#5a5a66', 1.6);
     const f = Math.sin(t * 14) * 1.5 + Math.sin(t * 9.3) * 1;
-    glow(ctx, 0, -10, 30, '#ffa040', 0.45);
-    path(ctx, `c.moveTo(-6,-2);c.quadraticCurveTo(-8,${-14 + f},0,${-24 + f});c.quadraticCurveTo(8,${-14 - f},6,-2);c.closePath();`);
+    ctx.drawImage(glowSprite('#ffa040', 0.45), -30, -40, 60, 60);
+    ctx.beginPath(); ctx.moveTo(-6, -2); ctx.quadraticCurveTo(-8, -14 + f, 0, -24 + f); ctx.quadraticCurveTo(8, -14 - f, 6, -2); ctx.closePath();
     ctx.fillStyle = lin(ctx, 0, -24, 0, 0, [[0, '#fff3b0'], [0.45, '#ffb02e'], [1, '#ff4b1f']]); ctx.fill();
     ctx.restore();
   }
@@ -1884,7 +2640,7 @@ const Art = (() => {
     ctx.strokeStyle = '#c9a24a'; ctx.lineWidth = 2; ctx.stroke();
     ell(ctx, 0, -66, 3.4, 3.4); fillOut(ctx, '#e8c04a', 1.4);
     const wv = k => Math.sin(t * 3 + k) * 3;
-    path(ctx, `c.moveTo(0,-60);c.quadraticCurveTo(12,${-62 + wv(0)},26,${-58 + wv(1)});c.lineTo(${26 + wv(2) * 0.4},-26);c.lineTo(13,${-32 + wv(3)});c.lineTo(0,-26);c.closePath();`);
+    ctx.beginPath(); ctx.moveTo(0, -60); ctx.quadraticCurveTo(12, -62 + wv(0), 26, -58 + wv(1)); ctx.lineTo(26 + wv(2) * 0.4, -26); ctx.lineTo(13, -32 + wv(3)); ctx.lineTo(0, -26); ctx.closePath();
     fillOut(ctx, lin(ctx, 0, -60, 26, -26, [[0, shade(col, 0.25)], [1, shade(col, -0.35)]]), 2.2);
     ctx.fillStyle = emblemCol; ell(ctx, 12, -44, 5, 5); ctx.fill();
     ctx.restore();
@@ -2235,7 +2991,80 @@ const Art = (() => {
     return c;
   }
 
-  return { soldier, demon, wall, background, battlefield, rampart, chest, tile, torch, banner, shade, mix, rgba, glow, TIER_BASE, rr, ell, metal, lin, rad };
+
+  /* =================================================================
+     MAGICKÝ ŠTÍT – řada heraldických štítů spojená runovou clonou
+     ================================================================= */
+  function kiteShield(x, w, h, field, trimCol, gemCol) {
+    // tvar štítu (střed nahoře 0,0; šířka w, výška h)
+    const shape = () => { x.beginPath(); x.moveTo(-w / 2, 0); x.quadraticCurveTo(0, -h * 0.06, w / 2, 0); x.bezierCurveTo(w * 0.52, h * 0.38, w * 0.3, h * 0.72, 0, h); x.bezierCurveTo(-w * 0.3, h * 0.72, -w * 0.52, h * 0.38, -w / 2, 0); x.closePath(); };
+    // zlatý okraj
+    shape(); fillOut(x, metal(x, -w / 2, 0, w / 2, h, trimCol), 3);
+    // vnitřní pole
+    x.save(); x.translate(0, h * 0.045); x.scale(0.86, 0.9); shape(); x.restore();
+    x.save(); x.translate(0, h * 0.045); x.scale(0.86, 0.9);
+    x.fillStyle = rad(x, -w * 0.12, h * 0.3, 2, h * 0.9, [[0, shade(field, 0.45)], [0.45, field], [1, shade(field, -0.55)]]); x.fill();
+    x.lineWidth = 2; x.strokeStyle = shade(trimCol, -0.55); x.stroke();
+    // damaškový vzor
+    x.clip();
+    x.strokeStyle = rgba(shade(field, 0.6), 0.22); x.lineWidth = 1;
+    for (let i = -10; i < 12; i++) { x.beginPath(); x.moveTo(-w + i * 9, 0); x.lineTo(i * 9, h); x.stroke(); x.beginPath(); x.moveTo(w - i * 9, 0); x.lineTo(-i * 9, h); x.stroke(); }
+    // stříbrné břevno šikmo
+    x.save(); x.rotate(-0.5); x.fillStyle = lin(x, 0, h * 0.18, 0, h * 0.34, [[0, '#f4f8ff'], [0.5, '#b8c4d6'], [1, '#6b7488']]); x.fillRect(-w, h * 0.22, w * 2, h * 0.12);
+    x.strokeStyle = rgba('#1f1320', 0.5); x.lineWidth = 1.2; x.strokeRect(-w, h * 0.22, w * 2, h * 0.12); x.restore();
+    x.restore();
+    // lilie (fleur-de-lis) uprostřed
+    x.save(); x.translate(0, h * 0.42); const fs = w / 64;
+    x.scale(fs, fs);
+    x.beginPath();
+    x.moveTo(0, -24); x.bezierCurveTo(7, -16, 8, -6, 3, 2); x.lineTo(-3, 2); x.bezierCurveTo(-8, -6, -7, -16, 0, -24); x.closePath();
+    x.moveTo(3, -2); x.bezierCurveTo(14, -12, 24, -6, 20, 4); x.bezierCurveTo(17, -2, 10, -2, 6, 4); x.closePath();
+    x.moveTo(-3, -2); x.bezierCurveTo(-14, -12, -24, -6, -20, 4); x.bezierCurveTo(-17, -2, -10, -2, -6, 4); x.closePath();
+    x.moveTo(-4, 6); x.bezierCurveTo(-6, 14, -2, 20, 0, 24); x.bezierCurveTo(2, 20, 6, 14, 4, 6); x.closePath();
+    fillOut(x, lin(x, -20, -24, 20, 24, [[0, '#fff6c8'], [0.35, '#ffd35a'], [0.7, '#d08a1a'], [1, '#7a4a0a']]), 1.8);
+    rr(x, -10, 2, 20, 5, 2); fillOut(x, lin(x, 0, 2, 0, 7, [[0, '#ffe27a'], [1, '#a8661a']]), 1.6);
+    shine(x, -3, -14, 1.6, 5, 0.2, 0.7);
+    x.restore();
+    // drahokam nahoře
+    ell(x, 0, h * 0.1, w * 0.07, w * 0.07); fillOut(x, rad(x, -1, h * 0.09, 0, w * 0.08, [[0, '#ffffff'], [0.35, gemCol], [1, shade(gemCol, -0.6)]]), 1.6);
+    // nýty po obvodu
+    for (let i = 0; i < 9; i++) {
+      const tt = i / 8, px = (tt < 0.5 ? -1 : 1) * w * 0.43 * Math.sin(Math.PI * Math.min(1, (tt < 0.5 ? 1 - tt * 2 : (tt - 0.5) * 2)) * 0.5 + 0.0001);
+      const py = h * (0.08 + Math.abs(tt - 0.5) * 2 * 0.0 + (1 - Math.abs(tt - 0.5) * 2) * 0.78);
+      ell(x, px * (1 - (py / h) * 0.55), py, 2.4, 2.4); fillOut(x, metal(x, px - 2, py - 2, px + 2, py + 2, '#e8d8a8'), 1);
+    }
+    // odlesk okraje
+    x.save(); x.globalAlpha = 0.65; x.strokeStyle = '#fffbe8'; x.lineWidth = 2.4;
+    x.beginPath(); x.moveTo(-w * 0.44, h * 0.04); x.bezierCurveTo(-w * 0.46, h * 0.3, -w * 0.32, h * 0.6, -w * 0.08, h * 0.88); x.stroke(); x.restore();
+  }
+  function aegis(rows, cell) {
+    const key = 'aegis' + rows + cell;
+    if (cache.has(key)) return cache.get(key);
+    const W0 = 150, H0 = rows * cell + 80;
+    const c = mk(W0 * 2, H0 * 2), x = c.getContext('2d'); x.scale(2, 2); x.lineJoin = 'round'; x.lineCap = 'round';
+    const cxm = W0 / 2;
+    // runová clona
+    x.fillStyle = lin(x, cxm - 40, 0, cxm + 40, 0, [[0, 'rgba(90,190,255,0)'], [0.45, 'rgba(120,210,255,.38)'], [0.5, 'rgba(220,245,255,.65)'], [0.55, 'rgba(120,210,255,.38)'], [1, 'rgba(90,190,255,0)']]);
+    x.fillRect(cxm - 40, 10, 80, H0 - 20);
+    x.globalCompositeOperation = 'lighter';
+    x.strokeStyle = 'rgba(190,240,255,.8)'; x.lineWidth = 1.4;
+    for (let i = 0; i < 26; i++) {
+      const yy = 24 + i * (H0 - 48) / 26, ox = cxm + (i % 2 ? 9 : -9);
+      x.beginPath(); x.moveTo(ox - 3, yy); x.lineTo(ox + 3, yy + 5); x.lineTo(ox - 2, yy + 9); x.moveTo(ox, yy - 1); x.lineTo(ox, yy + 10); x.stroke();
+    }
+    x.globalCompositeOperation = 'source-over';
+    // štíty – jeden na každou řadu
+    for (let r = 0; r < rows; r++) {
+      const yy = 40 + r * cell - 4;
+      x.save(); x.translate(cxm, yy);
+      x.save(); x.globalCompositeOperation = 'lighter'; x.drawImage(glowSprite('#7fd0ff', 0.55), -62, -18, 124, 124); x.restore();
+      kiteShield(x, 66, 84, '#1f4fb8', '#e8b84a', '#7fe8ff');
+      x.restore();
+    }
+    cache.set(key, c);
+    return c;
+  }
+  return { aegis, soldier, demon, wall, background, battlefield, rampart, chest, tile, torch, banner, shade, mix, rgba, glow, glowSprite, tinted, TIER_BASE, rr, ell, metal, lin, rad };
 })();
 
 /* ==========================================================================
@@ -2429,6 +3258,7 @@ const Game = (() => {
   const FIELD_X = MX + MCOLS * CELL;        // volné bojiště
   const isMeleeCol = c => c >= RCOLS;
   const LANE_TOP = 168, LANE_BOT = 560;
+  const SHIELD_X = MX + MCOLS * CELL + 44;   // magický štít stojí před mečovníky
   const WAVES = 10;
 
   let cv, cx, k = 1, dpr = 1;
@@ -2524,17 +3354,18 @@ const Game = (() => {
     UI.battleHud(B);
   }
   /* spojí všechny stejné vojáky najednou (i řetězově: 1+1→2, 2+2→3 …) */
-  function canMerge() {
+  function canMerge(only) {
     if (!B) return false;
     const seen = {};
-    for (const row of B.board) for (const x of row) if (x && x.tier < TIERS.length - 1) { const k = x.kind + x.tier; if (seen[k]) return true; seen[k] = 1; }
+    for (const row of B.board) for (const x of row) if (x && x.tier < TIERS.length - 1 && (!only || x.kind === only)) { const k = x.kind + x.tier; if (seen[k]) return true; seen[k] = 1; }
     return false;
   }
-  function mergeAll() {
+  function mergeAll(only) {
     if (!B || B.over || B.paused) return;
     let n = 0, guard = 0;
-    while (canMerge() && guard++ < 60) {
-      for (let t = 0; t < TIERS.length - 1; t++) for (const kind of ['melee', 'ranged']) {
+    const kinds = only ? [only] : ['melee', 'ranged'];
+    while (canMerge(only) && guard++ < 60) {
+      for (let t = 0; t < TIERS.length - 1; t++) for (const kind of kinds) {
         const cells = [];
         for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const x = B.board[r][c]; if (x && x.tier === t && x.kind === kind) cells.push([r, c]); }
         // nechá vojáky blíž hradbě, spojuje po dvojicích
@@ -2550,7 +3381,7 @@ const Game = (() => {
         }
       }
     }
-    if (!n) { Audio2.play('error'); UI.toast(L('Není co spojit', 'Nothing to merge')); return; }
+    if (!n) { Audio2.play('error'); UI.toast(only === 'melee' ? L('Žádní dva stejní mečovníci', 'No matching swordsmen') : only === 'ranged' ? L('Žádní dva stejní lučištníci', 'No matching archers') : L('Není co spojit', 'Nothing to merge')); return; }
     B.merges += n; stat('merges', n);
     stat('maxTier', B.maxTier, true);
     Audio2.play('merge', B.maxTier); Audio2.vib(25);
@@ -2656,10 +3487,10 @@ const Game = (() => {
           if (dx < bd) { bd = dx; tg = m; }
         }
         if (!tg) continue;
-        const T = TIERS[s.tier];
-        s.cd = 1 / (T.rate * rmul);
+        const T = TIERS[s.tier], sb = skinBonus('melee', s.tier);
+        s.cd = 1 / (T.rate * rmul * (1 + sb.s / 100));
         const isCrit = Math.random() < crit;
-        hitDemon(tg, T.dmg * 2.1 * dmul * (isCrit ? 2.5 : 1), isCrit, 'slash');
+        hitDemon(tg, T.dmg * 2.1 * dmul * (1 + sb.d / 100) * (isCrit ? 2.5 : 1), isCrit, 'slash');
         fx('slashfx', tg.x - 10, tg.y - tg.size * 0.5);
         Audio2.play('melee');
         s.kick = 0.15;
@@ -2667,11 +3498,11 @@ const Game = (() => {
       }
       if (s.cd <= 0 && B.demons.length) {
         const tg = target(); if (!tg) continue;
-        const T = TIERS[s.tier];
-        s.cd = 1 / (T.rate * rmul);
+        const T = TIERS[s.tier], sb = skinBonus('ranged', s.tier);
+        s.cd = 1 / (T.rate * rmul * (1 + sb.s / 100));
         const isCrit = Math.random() < crit;
         const p = cellPos(r, c);
-        B.shots.push({ x: p.x + 20, y: p.y - 22, tg, dmg: T.dmg * dmul * (isCrit ? 2.5 : 1), crit: isCrit, kind: RANGED[s.tier].proj, sp: 900, tier: s.tier });
+        B.shots.push({ x: p.x + 20, y: p.y - 22, tg, dmg: T.dmg * dmul * (1 + sb.d / 100) * (isCrit ? 2.5 : 1), crit: isCrit, kind: RANGED[s.tier].proj, sp: 900, tier: s.tier });
         s.kick = 0.12;
         Audio2.play('shoot');
       }
@@ -2703,6 +3534,17 @@ const Game = (() => {
       m.wob += dt * 8;
       if (m.d.heal) { m.healT -= dt; if (m.healT <= 0) { m.healT = 3; B.demons.forEach(o => { if (o !== m && Math.hypot(o.x - m.x, o.y - m.y) < 140) { o.hp = Math.min(o.max, o.hp + o.max * 0.12); fx('heal', o.x, o.y - o.size * 0.5); } }); } }
       if (B.freeze > 0) continue;
+      // magický štít před mečovníky – nikdo neprojde, nikomu neublíží
+      if (B.shield > 0) {
+        const sx = SHIELD_X + 30 + m.size * 0.3;
+        if (m.x <= sx + 2) {
+          m.x = Math.max(m.x, sx);
+          m.atkT -= dt;
+          if (m.atkT <= 0) { m.atkT = m.d.boss ? 1.4 : 1.0; m.lunge = 0.15; fx('spark', SHIELD_X + 18, m.y - 20); Audio2.play('block'); }
+          if (m.lunge > 0) m.lunge -= dt;
+          continue;
+        }
+      }
       // mečovník v řadě démona ho zastaví (létající přeletí)
       let blocker = null, bx0 = 0;
       if (!m.d.fly) {
@@ -2751,7 +3593,7 @@ const Game = (() => {
     if (B.flash > 0) B.flash -= dt;
     for (let i = B.nums.length - 1; i >= 0; i--) { const n = B.nums[i]; n.t += dt; n.y -= 40 * dt; if (n.t > 0.9) B.nums.splice(i, 1); }
     if (shake > 0) shake = Math.max(0, shake - dt * 30);
-    UI.battleTick(B);
+    if ((B._hudT = (B._hudT || 0) + dt) > 0.1) { B._hudT = 0; UI.battleTick(B); }
   }
 
   function target() {
@@ -2764,7 +3606,7 @@ const Game = (() => {
     if (m.hp <= 0) return;
     if (m.d.armor && kind !== 'holy' && kind !== 'fire' && kind !== 'orb') dmg *= (1 - m.d.armor * 0.5);
     m.hp -= dmg; m.hit = 0.1; if (!m.d.boss) m.kb = Math.min(14, (m.kb || 0) + (kind === 'slash' || kind === 'fire' ? 8 : 4));
-    if (S.settings.quality !== 'low') B.nums.push({ x: m.x + rnd(-10, 10), y: m.y - m.size * 0.9, v: dmg, crit, t: 0 });
+    if (S.settings.quality !== 'low' && B.nums.length < 24) B.nums.push({ x: m.x + rnd(-10, 10), y: m.y - m.size * 0.9, v: dmg, crit, t: 0 });
     if (kind === 'ice') m.slow = 1;
     fx(kind === 'fire' || kind === 'dragon' ? 'burst' : 'hit', m.x - 6, m.y - m.size * 0.4, kind);
     Audio2.play('hit');
@@ -2772,7 +3614,7 @@ const Game = (() => {
   }
   function killDemon(m) {
     const i = B.demons.indexOf(m); if (i >= 0) B.demons.splice(i, 1);
-    const g = Math.max(1, Math.round((3 + B.L * 0.35) * m.d.gold * (m.elite ? 4 : 1) * (1 + B.wave * 0.06) * goldMul()));
+    const g = Math.max(1, Math.round((3 + B.L * 0.35) * m.d.gold * (m.elite ? 4 : 1) * (1 + B.wave * 0.06) * goldMul() * (1 + (S.mythicEq && S.mythic.includes(S.mythicEq) ? skinDef(S.mythicEq).bg : 0) / 100)));
     if (m.eliteGem) { B.gemsFound = (B.gemsFound || 0) + 2; fx('gem', m.x, m.y - m.size * 1.2); }
     B.coins += g; B.kills++; B.earned += g;
     if (m.d.boss) { B.bosses++; shake = 12; fx('boom', m.x, m.y - m.size * 0.4); Portal.happy(); }
@@ -2813,7 +3655,7 @@ const Game = (() => {
     } else if (ab.id === 'freeze') {
       B.freeze = 4.5; fx('freeze', 900, 360); Audio2.play('freeze');
     } else if (ab.id === 'shield') {
-      B.shield = 6; fx('shieldfx', WALL_X + 26, 360); Audio2.play('shield');
+      B.shield = 7; B.shieldMax = 7; fx('shieldfx', SHIELD_X, 360); Audio2.play('shield');
     }
     B.cds[i] = ab.cd * cdMul();
     B.uses++; stat('abilities', 1);
@@ -2922,7 +3764,7 @@ const Game = (() => {
     B.revived = true; B.over = false;
     B.wall = Math.round(B.wallMaxV * 0.6);
     B.demons.forEach(m => { if (m.x < WALL_X + 200) m.x += 380; });
-    B.shield = 3; B.freeze = 2;
+    B.shield = 3; B.shieldMax = 3; B.freeze = 2;
     Portal.gameplayStart();
     UI.battleHud(B);
   }
@@ -2989,17 +3831,27 @@ const Game = (() => {
     const hero = HEROES.find(h => h.id === S.hero);
     if (hero) {
       const hy = LANE_TOP + (LANE_BOT - LANE_TOP) / 2 - 20;
-      Art.glow(cx, WALL_X + WALL_W / 2, hy - 30, 44, hero.col, 0.35);
+      { cx.save(); cx.globalCompositeOperation = 'lighter'; cx.drawImage(Art.glowSprite(hero.col, 0.35), WALL_X + WALL_W / 2 - 44, hy - 74, 88, 88); cx.restore(); }
       const himg = Art.soldier([6, 7, 9, 11][hero.rar], ['classic', 'forest', 'royal', 'inferno'][hero.rar], 220, hero.pas === 'rate' || hero.pas === 'crit' ? 'ranged' : 'melee');
       cx.drawImage(himg, WALL_X + WALL_W / 2 - 50, hy - 92 + Math.sin(t * 2) * 1.5, 100, 100);
       cx.save(); cx.font = '15px Lilita One, system-ui, sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 4; cx.strokeStyle = '#1b1420'; cx.fillStyle = '#ffe27a';
       cx.strokeText(N(hero), WALL_X + WALL_W / 2, hy + 16); cx.fillText(N(hero), WALL_X + WALL_W / 2, hy + 16); cx.restore();
     }
-    // štít
+    // štít – stojí před mečovníky a chrání je i hradbu
     if (B.shield > 0) {
-      cx.save(); cx.globalAlpha = 0.35 + Math.sin(t * 8) * 0.1;
-      cx.fillStyle = '#7fd0ff'; Art.ell(cx, WALL_X + WALL_W, 360, 70, 260); cx.fill();
-      cx.globalAlpha = 0.8; cx.lineWidth = 4; cx.strokeStyle = '#d6f3ff'; cx.stroke(); cx.restore();
+      const ag = Art.aegis(ROWS, CELL), aw = ag.width / 2, ah = ag.height / 2;
+      const life = B.shieldMax ? B.shield / B.shieldMax : 1, inP = Math.min(1, (B.shieldMax - B.shield) * 4);
+      const fade = Math.min(1, B.shield * 1.5);
+      cx.save(); cx.translate(SHIELD_X, BY + 10 - 40 + ah / 2);
+      const sc = 0.6 + 0.4 * (1 - Math.pow(1 - inP, 3));
+      cx.scale(1, sc);
+      cx.globalAlpha = fade * (0.9 + Math.sin(t * 6) * 0.08);
+      cx.drawImage(ag, -aw / 2, -ah / 2, aw, ah);
+      // jiskry stoupající clonou
+      cx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 14; i++) { const yy = ((t * 70 + i * 37) % ah) - ah / 2, xx = Math.sin(t * 3 + i) * 14; cx.globalAlpha = fade * 0.7; cx.drawImage(Art.glowSprite('#bff0ff', 0.9), xx - 5, -yy - 5, 10, 10); }
+      cx.restore();
+      if (life < 0.3) { /* bliká před koncem */ }
     }
     // démoni (seřazení podle y)
     B.demons.sort((a, b) => a.y - b.y);
@@ -3065,8 +3917,8 @@ const Game = (() => {
     const sp = Art.soldier(s.tier, set, sz * 2, s.kind);
     if (s.down > 0) {
       // omráčený mečovník – leží, za chvíli vstane
-      cx.save(); cx.translate(p.x, p.y + 10); cx.rotate(-1.35); cx.globalAlpha = 0.55; cx.filter = 'grayscale(1)';
-      cx.drawImage(sp, -sz / 2, -sz / 2, sz, sz); cx.restore();
+      cx.save(); cx.translate(p.x, p.y + 10); cx.rotate(-1.35); cx.globalAlpha = 0.55;
+      cx.drawImage(Art.tinted(sp, 'gray'), -sz / 2, -sz / 2, sz, sz); cx.restore();
       cx.save(); cx.font = '800 16px Lilita One, system-ui, sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 4; cx.strokeStyle = '#1b1420'; cx.fillStyle = '#ffd75a';
       cx.strokeText('💫 ' + Math.ceil(s.down) + 's', p.x, p.y - 30); cx.fillText('💫 ' + Math.ceil(s.down) + 's', p.x, p.y - 30); cx.restore();
       return;
@@ -3104,14 +3956,13 @@ const Game = (() => {
     cx.save();
     cx.translate(m.x + (m.lunge > 0 ? -8 : 0), m.y + (m.d.fly ? Math.sin(m.wob) * 6 - 20 : Math.abs(Math.sin(m.wob)) * -3));
     if (m.elite) {
-      Art.glow(cx, 0, -size * 0.4, size * 0.62, '#b04bff', 0.45 + Math.sin(m.wob) * 0.1);
+      cx.save(); cx.globalCompositeOperation = 'lighter'; const gr = size * 0.62; cx.drawImage(Art.glowSprite('#b04bff', 0.5), -gr, -size * 0.4 - gr, gr * 2, gr * 2); cx.restore();
       cx.fillStyle = 'rgba(176,75,255,.35)'; Art.ell(cx, 0, 0, size * 0.42, size * 0.12); cx.fill();
     }
-    if (B.freeze > 0) cx.filter = 'hue-rotate(180deg) saturate(0.6) brightness(1.2)';
-    cx.drawImage(img, -size / 2, -size * 0.92, size, size);
+    const dimg = B.freeze > 0 ? Art.tinted(img, 'ice') : img;
+    cx.drawImage(dimg, -size / 2, -size * 0.92, size, size);
     if (m.elite) { cx.font = '15px Lilita One, system-ui, sans-serif'; cx.textAlign = 'center'; cx.lineWidth = 4; cx.strokeStyle = '#1f1320'; cx.strokeText('ELITE', 0, -size * 1.02); cx.fillStyle = '#e0b0ff'; cx.fillText('ELITE', 0, -size * 1.02); }
-    if (m.hit > 0) { cx.globalAlpha = 0.5; cx.globalCompositeOperation = 'lighter'; cx.drawImage(img, -size / 2, -size * 0.92, size, size); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; }
-    cx.filter = 'none';
+    if (m.hit > 0) { cx.globalAlpha = 0.5; cx.globalCompositeOperation = 'lighter'; cx.drawImage(dimg, -size / 2, -size * 0.92, size, size); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; }
     // životy
     const bw = Math.max(36, m.size * 1.3), pr = Math.max(0, m.hp / m.max);
     if (pr < 1 || m.d.boss) {
@@ -3271,7 +4122,7 @@ const Game = (() => {
   }
 
   function init() {
-    cv = document.getElementById('cv'); cx = cv.getContext('2d');
+    cv = document.getElementById('cv'); cx = cv.getContext('2d', { alpha: false }) || cv.getContext('2d');
     cv.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
@@ -3474,7 +4325,7 @@ const UI = (() => {
           <h3 class="ctitle">${unitName(kd, t0)} <small>${st.own.length}/${SKIN_SETS.length}</small></h3>
           <div class="grid5">${SKIN_SETS.map(s => {
             const own = st.own.includes(s.id), eq = st.eq === s.id;
-            return `<div class="card skin ${own ? '' : 'lock'} ${eq ? 'eq' : ''}" style="--r:${RARITY[s.rar].c}">${sImg(t0, s.id, 88, kd)}<h4>${N(s)}</h4><small class="rar">${N(RARITY[s.rar])}</small>
+            return `<div class="card skin ${own ? '' : 'lock'} ${eq ? 'eq' : ''}" style="--r:${RARITY[s.rar].c}">${sImg(t0, s.id, 88, kd)}<h4>${N(s)}</h4><small class="rar">${N(RARITY[s.rar])}</small>${s.rar ? `<small class="sbon">${bonusTxt(bonusOf(s))}</small>` : ''}
               ${own ? (eq ? `<span class="tag">✔</span>` : `<button class="btn sm" data-act="skinEq" data-arg="${kd}:${t0}:${s.id}">${L('Použít', 'Equip')}</button>`) : `<button class="btn sm gem" data-act="skinBuy" data-arg="${kd}:${t0}:${s.id}">💎 ${skinPrice(s)}</button>`}</div>`;
           }).join('')}</div>${collectionBonus()}`;
       } else if (tab === 'walls') {
@@ -3490,24 +4341,62 @@ const UI = (() => {
     },
 
     shop(tab) {
-      if (tab === 'gems' || tab === 'gold' || tab === 'chests') tabState.shop = tab;
-      const cur = ['chests', 'gems', 'gold'].includes(tabState.shop) ? tabState.shop : 'chests';
+      const TABS = ['chests', 'gems', 'skins', 'bundles', 'free', 'gold'];
+      if (TABS.includes(tab)) tabState.shop = tab;
+      const cur = TABS.includes(tabState.shop) ? tabState.shop : 'chests';
       const iap = Portal.iapAvailable();
-      const tabs = [['chests', '🎁', L('Truhly', 'Chests')], ['gems', '💎', L('Gemy', 'Gems')], ['gold', '🪙', L('Zlato', 'Gold')]];
+      const tabs = [['chests', '🎁', L('Truhly', 'Chests')], ['gems', '💎', L('Gemy', 'Gems')], ['skins', '✨', L('Mýtické skiny', 'Mythic skins')], ['bundles', '📦', L('Balíčky', 'Bundles')], ['free', '📺', L('Zdarma', 'Free')], ['gold', '🪙', L('Zlato', 'Gold')]];
+      const buyBtn = (id, price) => `<button class="btn ok big" ${iap ? `data-act="iap" data-arg="${id}"` : 'disabled'}>${iap ? price : L('V aplikaci', 'In app')}</button>`;
       let items = '';
       if (cur === 'chests') items = [['wood', 0], ['silver', 90], ['gold', 260], ['legend', 680]].map(([c, price]) => `
         <div class="card shopc"><img src="${Art.chest(c, 160).toDataURL()}" width="130" height="130" alt=""><h3>${N(CHESTS[c])}</h3>
-          ${price ? `<button class="btn gem big" data-act="buyChest" data-arg="${c}:${price}">💎 ${price}</button>` : `<button class="btn ad big" data-act="adChest">▶ ${L('Zdarma', 'Free')}</button>`}</div>`).join('');
-      if (cur === 'gems') items = SHOP_GEMS.slice(0, 4).map(p => `
-        <div class="card shopc"><div class="sico">💎</div><h3>${fmt(p.gems)}</h3>
-          <button class="btn ok big" ${iap ? `data-act="iap" data-arg="${p.id}"` : 'disabled'}>${iap ? p.price : L('V aplikaci', 'In app')}</button></div>`).join('') + `
-        <div class="card shopc"><div class="sico">📺</div><h3>💎 15</h3><button class="btn ad big" data-act="adGems">▶ ${L('Zdarma', 'Free')}</button></div>`;
+          ${price ? `<button class="btn gem big" data-act="buyChest" data-arg="${c}:${price}">💎 ${price}</button>` : `<button class="btn ad big" data-go="shop:free">▶ ${L('Zdarma', 'Free')}</button>`}</div>`).join('');
+      if (cur === 'gems') items = SHOP_GEMS.map((p, k) => `
+        <div class="card shopc packc mini${p.best ? ' best' : ''}">${p.bonus ? `<span class="packtag">+${p.bonus} %</span>` : ''}${p.best ? `<span class="packtag best">${L('NEJVÝHODNĚJŠÍ', 'BEST VALUE')}</span>` : p.hot ? `<span class="packtag best">${L('OBLÍBENÉ', 'POPULAR')}</span>` : ''}<img class="packimg" src="${PackArt.url([0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4][k], 220)}" width="120" height="120" alt=""><h3>💎 ${fmt(p.gems)}</h3>
+          ${buyBtn(p.id, p.price)}</div>`).join('');
+      if (cur === 'skins') items = MYTHIC.map(m => {
+        const own = S.mythic.includes(m.id), eq = S.mythicEq === m.id;
+        return `<div class="card shopc mythc${own ? ' own' : ''}${eq ? ' eq' : ''}"><div class="mythbg"></div><span class="packtag myth">${L('MÝTICKÝ', 'MYTHIC')}</span>
+          <div class="mythpair">${sImg(7, m.id, 120, 'melee')}${sImg(7, m.id, 92, 'ranged')}</div><h3>${N(m)}</h3><small class="mythsub">${L('Pro všechny vojáky', 'For every soldier')}</small><small class="sbon">${bonusTxt(bonusOf(m))}</small>
+          ${own ? (eq ? `<button class="btn big" data-act="mythEq" data-arg="">✔ ${L('Sundat', 'Unequip')}</button>` : `<button class="btn ok big" data-act="mythEq" data-arg="${m.id}">${L('Použít', 'Equip')}</button>`) : buyBtn(m.pid, m.price)}</div>`;
+      }).join('');
+      if (cur === 'bundles') items = BUNDLES.map(b => {
+        const done = S.bundles.includes(b.id);
+        const lines = [];
+        if (b.gems) lines.push('💎 ' + fmt(b.gems));
+        if (b.gold) lines.push('🪙 ' + fmt(b.gold));
+        if (b.chests) { const cnt = {}; b.chests.forEach(c => cnt[c] = (cnt[c] || 0) + 1); for (const c in cnt) lines.push('🎁 ' + cnt[c] + '× ' + N(CHESTS[c])); }
+        if (b.skins) lines.push('✨ ' + (b.skins.length === MYTHIC.length ? L('Všech 8 mýtických skinů', 'All 8 mythic skins') : b.skins.map(id => N(MYTHIC.find(m => m.id === id))).join(', ')));
+        if (b.noAds) lines.push('🚫 ' + L('Bez reklam', 'No ads'));
+        if (b.premium) lines.push('👑 Premium Pass');
+        const prev = b.skins ? `<div class="mythpair">${b.skins.slice(-3).map((id, k) => sImg([5, 7, 9][k] || 7, id, k === 1 || b.skins.length < 3 ? 104 : 80, 'melee')).join('')}</div>` : `<img src="${Art.chest(b.chests[0], 160).toDataURL()}" width="110" height="110" alt="">`;
+        return `<div class="card shopc bundc" style="--bc:${b.c}"><span class="packtag" style="background:${b.c}">${b.icon}</span>${prev}<h3>${N(b)}</h3><ul class="bl">${lines.map(t => `<li>${t}</li>`).join('')}</ul>
+          ${done ? `<span class="tag big">✔ ${L('Zakoupeno', 'Owned')}</span>` : buyBtn(b.id, b.price)}</div>`;
+      }).join('');
+      if (cur === 'free') {
+        const q = adqDay(), lvl = S.stats.levelsWon || 0;
+        const goldAmt = 600 + lvl * 120;
+        const ads = [
+          ['gold', '💰', L('Pytel zlata', 'Bag of gold'), '🪙 ' + fmt(goldAmt), 5],
+          ['gems', '💎', L('Hrst gemů', 'Handful of gems'), '💎 15', 5],
+          ['chest', '🎁', N(CHESTS.wood), '🎁 ×1', 4],
+          ['cards', '🃏', L('Karty hrdinů', 'Hero cards'), '🃏 ×3', 3],
+          ['xp', '🎖️', L('XP do pasu', 'Pass XP'), '🎖️ +60', 3]
+        ];
+        items = ads.map(([k, ic, n, what, max]) => { const left = max - (q[k] || 0); return `<div class="card shopc mini adc"><div class="sico">${ic}</div><h3>${n}</h3><small class="mythsub">${what}</small><small class="rar">${L('Dnes zbývá', 'Left today')}: ${left}/${max}</small>
+          ${left > 0 ? `<button class="btn ad big" data-act="adFree" data-arg="${k}">▶ ${L('Zdarma', 'Free')}</button>` : `<button class="btn big" disabled>⏳ ${L('Zítra', 'Tomorrow')}</button>`}</div>`; }).join('');
+        const MS = ADQ_MILESTONES;
+        items += `<div class="adms"><h3>📺 ${L('Odměny za zhlédnuté reklamy dnes', 'Rewards for ads watched today')}: <b>${q.n}</b></h3><div class="admsrow">${MS.map((m, i) => {
+          const ok = q.n >= m.n, cl = q.claimed.includes(i);
+          return `<div class="adm ${ok ? 'ok' : ''} ${cl ? 'cl' : ''}"><b>${m.n}×</b><i>${m.icon}</i><span>${m.txt()}</span>${cl ? '✔' : ok ? `<button class="btn ok sm" data-act="adMs" data-arg="${i}">${L('Vyzvednout', 'Claim')}</button>` : `<em>${q.n}/${m.n}</em>`}</div>`;
+        }).join('')}</div></div>`;
+      }
       if (cur === 'gold') items = SHOP_GOLD.map((p, i) => `
         <div class="card shopc"><div class="sico">🪙</div><h3>${fmt(p.gold)}</h3><button class="btn gem big" data-act="buyGold" data-arg="${i}">💎 ${p.gems}</button></div>`).join('');
       return topbar() + `<div class="panel shop2">
         <div class="tabs center">${tabs.map(([id, ic, n]) => `<button class="${cur === id ? 'on' : ''}" data-go="shop:${id}">${ic} ${n}</button>`).join('')}</div>
         <div class="shoprow">${items}</div>
-        ${cur === 'gems' && !iap ? `<p class="note">${L('Gemy za peníze jsou v aplikaci pro Android.', 'Gems for money are in the Android app.')}</p>` : ''}
+        ${['gems', 'skins', 'bundles'].includes(cur) && !iap ? `<p class="note">${L('Nákupy za peníze jsou v aplikaci pro Android.', 'Real-money purchases are in the Android app.')}</p>` : ''}
       </div>` + nav('shop');
     }
   };
@@ -3704,7 +4593,7 @@ const UI = (() => {
     collTab(t) { tabState.coll = t; show('collection'); },
     collTier(t) { tabState.collTier = +t; show('collection'); },
     collKind(k) { tabState.collKind = k; show('collection'); },
-    skinEq(a) { const [k, t, s] = a.split(':'); skinOf(k, +t).eq = s; save(); show('collection'); },
+    skinEq(a) { const [k, t, s] = a.split(':'); skinOf(k, +t).eq = s; S.mythicEq = null; save(); show('collection'); },
     skinBuy(a) {
       const [k, t, s] = a.split(':'); const set = SKIN_SETS.find(x => x.id === s);
       if (!spendGems(skinPrice(set))) { noGems(); return; }
@@ -3753,6 +4642,24 @@ const UI = (() => {
     },
     buyChest(a) { const [c, p] = a.split(':'); if (!spendGems(+p)) { noGems(); return; } const got = openChest(c); chestOpen(c, got, () => show('shop')); },
     adChest() { Portal.rewarded().then(ok => { if (!ok) return; const got = openChest('wood'); chestOpen('wood', got, () => show('shop')); }); },
+    mythEq(a) { S.mythicEq = a || null; save(); Audio2.play('rare'); show('shop'); },
+    adFree(k) {
+      const q = adqDay(), max = { gold: 5, gems: 5, chest: 4, cards: 3, xp: 3 }[k];
+      if ((q[k] || 0) >= max) return;
+      Portal.rewarded().then(ok => {
+        if (!ok) return; const q2 = adqDay(); q2[k] = (q2[k] || 0) + 1;
+        if (k === 'chest') { const got = openChest('wood'); save(); chestOpen('wood', got, () => show('shop')); return; }
+        const r = k === 'gold' ? { gold: 600 + (S.stats.levelsWon || 0) * 120 } : k === 'gems' ? { gems: 15 } : k === 'cards' ? { cards: 3 } : { bp: 60 };
+        rewards(L('Odměna', 'Reward'), grant(r), () => show('shop'));
+      });
+    },
+    adMs(i) {
+      const q = adqDay(), m = ADQ_MILESTONES[+i];
+      if (!m || q.n < m.n || q.claimed.includes(+i)) return;
+      q.claimed.push(+i);
+      if (m.r.chest) { const got = openChest(m.r.chest); save(); chestOpen(m.r.chest, got, () => show('shop')); return; }
+      rewards(L('Odměna', 'Reward'), grant(m.r), () => show('shop'));
+    },
     adGems() { Portal.rewarded().then(ok => { if (!ok) return; rewards('💎', grant({ gems: 15 }), () => show('shop')); }); },
     buyGold(i) { const p = SHOP_GOLD[+i]; if (!spendGems(p.gems)) { noGems(); return; } rewards('🪙', grant({ gold: p.gold }), () => show('shop')); },
     iap(id) {
@@ -3763,6 +4670,7 @@ const UI = (() => {
         if (id === 'starter') { S.starter = true; got = grant({ gems: STARTER_PACK.gems, gold: STARTER_PACK.gold, hero: STARTER_PACK.hero, chest: STARTER_PACK.chest }); }
         else if (id === 'no_ads') { S.noAds = true; got = [{ icon: '🚫', txt: L('Reklamy vypnuty', 'Ads removed') }]; }
         else if (id === 'bp_premium') { S.bp.premium = true; got = [{ icon: '👑', txt: 'Premium Pass' }]; }
+        else if (MYTHIC.some(m => m.pid === id) || BUNDLES.some(b => b.id === id)) got = grantPurchase(id);
         else { const p = SHOP_GEMS.find(x => x.id === id); if (p) got = grant({ gems: p.gems }); }
         save(true); closeModal(); rewards(L('Děkujeme!', 'Thank you!'), got, () => show(screen));
       });
@@ -3785,30 +4693,47 @@ const UI = (() => {
         <div class="wallhp"><span>🏰</span><div class="bar hp"><i id="hpbar"></i><span id="hptxt"></span></div></div>
         <div class="wave" id="wave"></div>
         <div class="coins">🪙 <b id="coins">0</b></div>
+        <button class="ib adcoin" id="badcoin" aria-label="ad">📺 +🪙 ${60 + Math.min(340, (S.stats.levelsWon || 0) * 4)}</button>
         <button class="ib" id="bspeed" aria-label="speed">▶ ×1</button>
       </div>
       <div class="bt-bot">
         <button class="buy" id="bbuyM"><img src="${Art.soldier(1, eqSkin('melee', 1), 120, 'melee').toDataURL()}" width="66" height="66" alt=""><span>${L('Mečovník', 'Swordsman')}</span><b class="bcost">🪙 10</b></button>
         <button class="buy" id="bbuyR"><img src="${Art.soldier(1, eqSkin('ranged', 1), 120, 'ranged').toDataURL()}" width="66" height="66" alt=""><span>${L('Lučištník', 'Archer')}</span><b class="bcost">🪙 10</b></button>
-        <button class="merge" id="bmerge"><i>⚡</i><span>${L('Spojit vše', 'Merge all')}</span></button>
+        <div class="mgrp"><button class="merge2" id="bmergeM"><i>⚔️</i><span>${L('Spojit mečovníky', 'Merge swords')}</span></button><button class="merge2" id="bmergeR"><i>🏹</i><span>${L('Spojit lučištníky', 'Merge archers')}</span></button></div>
         <button class="autom" id="bauto" aria-pressed="false"><i>🔁</i><span>Auto</span></button>
         <div class="abils">${ABILITIES.map((a, i) => `<button class="ab" data-ab="${i}"><i>${a.icon}</i><span>${N(a)}</span><em></em></button>`).join('')}</div>
       </div>
       <div id="banner" class="banner hide"></div>`;
     $('#bbuyM').onclick = () => { Audio2.unlock(); Game.buy('melee'); };
     $('#bbuyR').onclick = () => { Audio2.unlock(); Game.buy('ranged'); };
-    $('#bmerge').onclick = () => { Audio2.unlock(); Game.mergeAll(); };
+    $('#bmergeM').onclick = () => { Audio2.unlock(); Game.mergeAll('melee'); };
+    $('#bmergeR').onclick = () => { Audio2.unlock(); Game.mergeAll('ranged'); };
     $('#bauto').onclick = () => { S.autoMerge = !S.autoMerge; save(); syncAuto(); if (S.autoMerge) Game.mergeAll(); };
     syncAuto();
     setTimeout(() => { if (S.speed > 1 && Game.B) { Game.setSpeed(S.speed); $('#bspeed').textContent = '▶ ×' + S.speed; } }, 0);
     $('#bpause').onclick = () => pauseMenu();
+    $('#badcoin').onclick = () => {
+      const bt = $('#badcoin'); if (!bt || bt.disabled) return; bt.disabled = true;
+      Game.pause(true);
+      Portal.rewarded().then(ok => {
+        Game.pause(false);
+        if (ok && Game.B) { Game.B.coins += 60 + Math.min(340, (S.stats.levelsWon || 0) * 4); Audio2.play('coin'); battleHud(Game.B); bt.remove(); }
+        else bt.disabled = false;
+      });
+    };
     $('#bspeed').onclick = () => { const sp = Game.B.speed === 1 ? 2 : Game.B.speed === 2 ? 3 : 1; S.speed = sp; save(); Game.setSpeed(sp); $('#bspeed').textContent = '▶ ×' + sp; };
     b.querySelectorAll('[data-ab]').forEach(x => x.onclick = () => Game.useAbility(+x.dataset.ab));
     hudCache = {};
     Game.start(opts);
   }
   let hudCache = {};
+  let hudPend = 0;
   function battleHud(B) {
+    if (!B) return;
+    if (hudPend) return;
+    hudPend = setTimeout(() => { hudPend = 0; battleHudNow(Game.B); }, 60);
+  }
+  function battleHudNow(B) {
     if (!B) return;
     const set = (id, v) => { if (hudCache[id] !== v) { hudCache[id] = v; const e = document.getElementById(id); if (e) e.textContent = v; } };
     set('coins', fmt(B.coins));
@@ -3821,7 +4746,9 @@ const UI = (() => {
   function syncAuto() { const a = document.getElementById('bauto'); if (a) { a.classList.toggle('on', !!S.autoMerge); a.setAttribute('aria-pressed', !!S.autoMerge); } }
   let autoT = 0;
   function battleTick(B) {
-    const mb = document.getElementById('bmerge'); if (mb) mb.classList.toggle('ready', Game.canMerge());
+    const mbM = document.getElementById('bmergeM'), mbR = document.getElementById('bmergeR');
+    if (mbM) { const r = Game.canMerge('melee'); if (mbM._r !== r) { mbM._r = r; mbM.classList.toggle('ready', r); } }
+    if (mbR) { const r = Game.canMerge('ranged'); if (mbR._r !== r) { mbR._r = r; mbR.classList.toggle('ready', r); } }
     if (S.autoMerge && !B.over && !B.paused && performance.now() - autoT > 700 && Game.canMerge()) { autoT = performance.now(); Game.mergeAll(); }
     const hp = document.getElementById('hpbar');
     if (hp) { hp.style.width = (B.wall / B.wallMaxV * 100) + '%'; const t = fmt(Math.max(0, B.wall)) + ' / ' + fmt(B.wallMaxV); if (hudCache.hpt !== t) { hudCache.hpt = t; document.getElementById('hptxt').textContent = t; } }
@@ -3993,28 +4920,5 @@ const UI = (() => {
 })();
 
 </script>
-<script>/* BrosWars – výzva k testování na Google Play (jen web a itch.io) */
-(function(){try{
-var ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(ua)||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return;
-var K='bw-gp-tester',st;try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
-if(st.done||(st.n||0)>=3||(st.next&&Date.now()<st.next))return;
-var cs=/^(cs|sk)/i.test(navigator.language||''),L=function(a,b){return cs?a:b};
-var URL_T='https://broswarsstudio.chatnelo.com/tester/';
-var played=0,NEED=300,shown=false;
-var iv=setInterval(function(){if(document.visibilityState!=='visible'||shown)return;played+=5;if(played>=NEED){clearInterval(iv);show()}},5000);
-function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
-function show(){shown=true;st.n=(st.n||0)+1;st.next=Date.now()+3*864e5;save();
-var w=document.createElement('div');w.id='bw-gp';w.setAttribute('role','dialog');
-w.innerHTML='<div class="bwb"><button class="bwx" aria-label="'+L('Zavřít','Close')+'">×</button>'+
-'<div class="bwi">▶</div><h3>'+L('Hraj naše hry na Androidu jako první!','Play our games on Android first!')+'</h3>'+
-'<p>'+L('Pomoz nám dostat hry BrosWars Studio na Google Play – staň se testerem. Zabere to 2 minuty, je to zdarma a stačí telefon s Androidem.','Help us bring BrosWars Studio games to Google Play – become a tester. It takes 2 minutes, it\'s free and all you need is an Android phone.')+'</p>'+
-'<a class="bwy" href="'+URL_T+'" target="_blank" rel="noopener">'+L('Chci být tester','I want to test')+'</a><button class="bwn">'+L('Teď ne','Not now')+'</button></div>';
-var s=document.createElement('style');s.textContent='#bw-gp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(4,6,15,.62);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#bw-gp .bwb{position:relative;width:min(380px,88vw);background:linear-gradient(180deg,#141a33,#0a0e1f);color:#eef3ff;border:1px solid #3b6cff;border-radius:18px;padding:22px 20px 18px;text-align:center;box-shadow:0 0 30px rgba(59,108,255,.45)}#bw-gp h3{margin:6px 0 8px;font-size:19px}#bw-gp p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#c9d3f0}#bw-gp .bwi{width:44px;height:44px;margin:0 auto;border-radius:50%;background:#34a853;color:#fff;font-size:20px;line-height:44px}#bw-gp .bwy{display:block;padding:12px;border-radius:12px;background:#3b6cff;color:#fff;text-decoration:none;font-weight:700;font-size:16px}#bw-gp .bwn{margin-top:8px;background:none;border:0;color:#9fb0dd;font-size:14px;cursor:pointer;padding:8px}#bw-gp .bwx{position:absolute;right:8px;top:6px;background:none;border:0;color:#9fb0dd;font-size:24px;cursor:pointer}';
-document.body.appendChild(s);document.body.appendChild(w);
-var close=function(){w.remove()};
-w.querySelector('.bwx').onclick=close;w.querySelector('.bwn').onclick=close;
-w.querySelector('.bwy').onclick=function(){st.done=1;save();setTimeout(close,300)};
-}
-}catch(e){}})();</script>
 </body>
 </html>
