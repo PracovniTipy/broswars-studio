@@ -38,7 +38,7 @@
           <button class="btn btn-volt" id="fs" type="button">${I.fs}<span data-i18n="fullscreen"></span></button></div>
         <div class="ad ad-under" data-slot="underGame"></div>
         <div class="info-grid">
-          <div class="panel"><span class="mono" data-i18n="aboutGame"></span><h2>${esc(G.title)}</h2><div class="pills">${badges(G)}${G.cat.map(c => `<span class="pill cat">${esc(t(c))}</span>`).join('')}<span class="pill cat">${esc(t(G.orient))}</span></div><p>${esc(gt(G, 'long'))}</p></div>
+          <div class="panel"><span class="mono" data-i18n="aboutGame"></span><h2>${esc(G.title)}</h2><div class="pills">${badges(G)}${G.cat.map(c => `<span class="pill cat">${esc(t(c))}</span>`).join('')}<span class="pill cat">${esc(t(G.orient))}</span></div><p>${esc(gt(G, 'long'))}</p>${G.play?`<p><a class="btn btn-solid" href="${G.play}" target="_blank" rel="noopener">▶ Google Play</a></p>`:''}</div>
           <div class="panel"><span class="mono" data-i18n="controls"></span><h2 data-i18n="controls"></h2><p>${esc(gt(G, 'ctrl'))}</p></div>
         </div>
       </div><aside><div class="ad ad-side" data-slot="sidebar"></div></aside></div>
