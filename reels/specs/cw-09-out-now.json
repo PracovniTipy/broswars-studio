@@ -1,0 +1,107 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#16305e 0%,#0a1428 55%,#05080f 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffc23d",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {
+  "src": "../assets/music/battle.mp3",
+  "ss": 30
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "../assets/img/cw-feature.png",
+   "dur": 2.4,
+   "kicker": "Castle WARS · Google Play",
+   "text": "It's *OUT.* Free on Android ⚔️",
+   "size": 118,
+   "y": 1080,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "phone",
+   "dur": 2.6,
+   "src": "../assets/clips/r3_vs.mp4",
+   "ss": 2.0,
+   "phoneW": 980,
+   "ratio": 0.5625,
+   "phoneY": 760,
+   "kicker": "Castle vs castle",
+   "text": "Send your *army*",
+   "size": 100,
+   "y": 300,
+   "zoom": 1.0
+  },
+  {
+   "type": "phone",
+   "dur": 2.6,
+   "src": "../assets/clips/r4_meteor.mp4",
+   "ss": 2.2,
+   "phoneW": 980,
+   "ratio": 0.5625,
+   "phoneY": 760,
+   "kicker": "26 special attacks",
+   "text": "Drop a *meteor*",
+   "size": 100,
+   "y": 300,
+   "zoom": 1.0
+  },
+  {
+   "type": "phone",
+   "dur": 2.6,
+   "src": "../assets/clips/r5_drak.mp4",
+   "ss": 2.0,
+   "phoneW": 980,
+   "ratio": 0.5625,
+   "phoneY": 760,
+   "kicker": "Your call",
+   "text": "Burn the *gate* 🔥",
+   "size": 100,
+   "y": 300,
+   "zoom": 1.0
+  },
+  {
+   "type": "list",
+   "dur": 3.2,
+   "kicker": "What's inside",
+   "text": "One *castle.* Endless war.",
+   "size": 110,
+   "y": 320,
+   "listY": 700,
+   "items": [
+    {
+     "i": "🏰",
+     "t": "Knights, samurai, Vikings"
+    },
+    {
+     "i": "🐉",
+     "t": "40 pets"
+    },
+    {
+     "i": "🗼",
+     "t": "Tower: 1000+ floors"
+    },
+    {
+     "i": "📴",
+     "t": "Plays offline"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "dur": 3.8,
+   "head": "Get it on *Google Play*",
+   "size": 110,
+   "pill": "Search: Castle WARS",
+   "foot": "broswarsstudio.chatnelo.com/links",
+   "cardY": 480,
+   "art": "../assets/img/cw-feature.png"
+  }
+ ]
+}
