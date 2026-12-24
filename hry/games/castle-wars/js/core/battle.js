@@ -195,7 +195,7 @@
         if (drag.sel) { const w = toWorld(e.clientX, e.clientY); this.selRect = { x0: w[0], y0: w[1], x1: w[0], y1: w[1] }; }
         // podržení prstu = začátek výběru oddílu
         clearTimeout(this._lp);
-        if (!drag.sel && !this.hero) this._lp = setTimeout(() => {
+        if (!drag.sel && !this.hero && !this.locked) this._lp = setTimeout(() => {
           if (!drag || drag.moved || this.over) return;
           drag.sel = true;
           const w = toWorld(drag.x, drag.y); this.selRect = { x0: w[0], y0: w[1], x1: w[0], y1: w[1] };
@@ -225,7 +225,7 @@
           return;
         }
         // krátké klepnutí: na vlastního vojáka = převzít ovládání, jinak přesun praporu
-        if (drag && !drag.moved && e.target === this.canvas && !this.over) {
+        if (drag && !drag.moved && e.target === this.canvas && !this.over && !this.locked) {
           const r = this.canvas.getBoundingClientRect();
           const wx = this.cam.x + (e.clientX - r.left) / this.cam.scale;
           const wy = (this.H - this.cam.viewH) + (e.clientY - r.top) / this.cam.scale;
@@ -305,6 +305,7 @@
     /* ZÁSOBNÍK: hráč může klepnout na vojáka až 50× i bez peněz.
        Vojáci se pak posílají postupně, jakmile na ně jsou mince. */
     enqueue(unitId) {
+      if (this.locked) return false;   // úvodní příběh: ovládání zamčené
       this.queue = this.queue || [];
       if (!this.queue.length && this.spawn('player', unitId)) { if (this.o.onSpawned) this.o.onSpawned(unitId); return 'sent'; }
       if (this.queueCount(unitId) >= 50) return 'full';
@@ -422,6 +423,7 @@
       return { cdLeft, cdTotal: a.cooldown, affordable: s.coins >= a.cost, inRange, ready: cdLeft <= 0 && s.coins >= a.cost && inRange && !this.over };
     }
     useAbility(team, id) {
+      if (this.locked && team === 'player') return false;
       const forced = this._forceAb;
       if (this.net && this.net.role === 'client' && !forced) {
         if (team !== 'player') return false;
@@ -603,6 +605,7 @@
     /* Rozkaz pro armádu: 'utok' | 'formace' | 'ustup' */
     /* ROZKAZY Z HORNÍ LIŠTY: útok, ústup za hradby, obrana hradeb, obsazení středu */
     order(kind) {
+      if (this.locked) return;
       const cfg = C(), P = this.side.player;
       if (kind === 'utok') this.setFormation('player', 'utok', null, 'utok');
       else if (kind === 'ustup') this.setFormation('player', 'ustup', null, 'ustup');

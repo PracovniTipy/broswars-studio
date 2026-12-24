@@ -1505,3 +1505,9 @@ body.paid-off .big-buy [data-offer], body.paid-off .buy-czk:not([data-chest]) { 
 .tmrw-card { margin: 10px auto 4px; max-width: 360px; padding: 10px 14px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,215,122,.16), rgba(255,215,122,.06)); border: 1px solid rgba(255,215,122,.55); display: grid; gap: 4px; text-align: center; }
 .tmrw-card b { color: #ffe9a0; font-size: 16px; }
 .tmrw-card small { color: #d9cfb8; }
+/* úvodní příběh: zamčené ovládání + Přeskočit */
+#battle.prolog-lock #bUnits, #battle.prolog-lock #bAbil, #battle.prolog-lock #bOrders, #battle.prolog-lock #bForm, #battle.prolog-lock #bSquad { pointer-events: none; opacity: .38; filter: grayscale(.85); transition: opacity .4s, filter .4s; }
+.prolog-skip { position: absolute; z-index: 61; top: calc(env(safe-area-inset-top, 0px) + 96px); right: calc(env(safe-area-inset-right, 0px) + 12px); padding: 10px 16px; border-radius: 999px; border: 2px solid #f3c35a; background: linear-gradient(180deg, rgba(40,26,8,.92), rgba(20,12,4,.92)); color: #ffe6a8; font: 800 15px/1 inherit; letter-spacing: .3px; box-shadow: 0 4px 14px rgba(0,0,0,.5); cursor: pointer; }
+.prolog-skip:active { transform: scale(.96); }
+.prolog-locktag { position: absolute; z-index: 59; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); padding: 7px 14px; border-radius: 999px; background: rgba(10,14,28,.82); border: 1px solid rgba(243,195,90,.6); color: #ffe6a8; font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none; animation: plLock 1.6s ease-in-out infinite alternate; }
+@keyframes plLock { from { opacity: .7 } to { opacity: 1 } }

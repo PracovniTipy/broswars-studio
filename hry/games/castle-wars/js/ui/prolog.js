@@ -103,6 +103,45 @@
       setTimeout(() => d.remove(), ms);
       (this.marks = this.marks || []).push(() => d.remove());
     },
+    /* zámek ovládání během úvodního příběhu + tlačítko Přeskočit */
+    _lock(on) {
+      const B = document.getElementById('battle');
+      if (this.b) this.b.locked = !!on;
+      if (B) B.classList.toggle('prolog-lock', !!on);
+      let sk = document.getElementById('prologSkip');
+      if (on) {
+        if (!sk && B) {
+          sk = document.createElement('button');
+          sk.id = 'prologSkip'; sk.className = 'prolog-skip';
+          sk.innerHTML = '<span></span> ⏭';
+          sk.querySelector('span').textContent = I18N.L('Přeskočit příběh', 'Skip story');
+          sk.addEventListener('click', e => { e.stopPropagation(); this.skip(); });
+          B.appendChild(sk);
+        }
+        if (sk) sk.hidden = false;
+        if (!document.getElementById('prologLock') && B) {
+          const tag = document.createElement('div');
+          tag.id = 'prologLock'; tag.className = 'prolog-locktag';
+          tag.textContent = '🔒 ' + I18N.L('Ovládání se odemkne, až zaútočí démoni', 'Controls unlock when the demons attack');
+          B.appendChild(tag);
+        }
+      } else {
+        if (sk) sk.remove();
+        const tag = document.getElementById('prologLock'); if (tag) tag.remove();
+      }
+    },
+    /* přeskočení příběhu → rovnou útok démonů a návod */
+    skip() {
+      const b = this.b; if (!this.active || !b || this._demonsOn) return;
+      this.skipped = true;
+      this._stopVoice(); this._clearMarks();
+      if (this.sub) this.sub.hidden = true;
+      (this.riders || []).forEach(r => { r.script = null; r.dead = 9; });
+      for (const u of b.units) if (u.team === 'player' && u.script && u !== this.king) { u.script = null; u.dead = 9; }   // zraněný jezdec
+      b.camFocus = this.flagX + 200;
+      if (window.Stat) try { Stat.ev('prolog_skip'); } catch (e) { /* nic */ }
+      this._demons();
+    },
     _clearMarks() { (this.marks || []).forEach(f => { try { f(); } catch (e) { /* nic */ } }); this.marks = []; },
     _hl(sel, ms) {
       const el = document.querySelector(sel); if (!el) return;
@@ -115,7 +154,7 @@
       const save = App.save;
       save.tut = save.tut || {};
       save.tut.battle = true; save.tut.quick = 1; Save.save();   // starý návod se už nespouští
-      this.active = true; this.App = App; this._hinted = false;
+      this.active = true; this.App = App; this._hinted = false; this._demonsOn = false;
       this.unlocked = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
       const unlock = () => {
         if (!this.active) return;
@@ -136,7 +175,8 @@
     },
 
     _setup(App, b) {
-      this.App = App; this.b = b;
+      this.App = App; this.b = b; this.skipped = false;
+      this._lock(true);
       this.spawned = 0; this.total = 0; this.played = null; this.cur = null; this.allIn = false; this.attacked = false; this.ending = false; this.tipFire = false; this.tutDone = false;
       const hint = document.getElementById('bHint'); if (hint) hint.hidden = true;
       // titulky
@@ -177,9 +217,9 @@
       b.camFocus = flagX + 60;
       // vypravěč začne hned; když prohlížeč nepustí zvuk bez klepnutí, příběh jede dál s titulky
       const timeline = () => {
-        b.later(6.4, () => this._say('c1'));          // velitel gardy se ptá krále
-        b.later(15.8, () => this._say('k1'));         // král posílá jezdce
-        b.later(17.8, () => this._riders());
+        b.later(6.4, () => { if (!this.skipped) this._say('c1'); });          // velitel gardy se ptá krále
+        b.later(15.8, () => { if (!this.skipped) this._say('k1'); });         // král posílá jezdce
+        b.later(17.8, () => { if (!this.skipped) this._riders(); });
       };
       this._pr = null;
       this._say('n1');
@@ -208,12 +248,12 @@
       });
       if (window.Zvuk) try { Zvuk.at('horse', this.flagX, b, 0.8); } catch (e) { /* nic */ }
       const follow = () => {
-        if (!this.active || this.b !== b) return;
+        if (!this.active || this.b !== b || this.skipped) return;
         const lead = riders.filter(r => !r._gone);
         if (lead.length) { b.camFocus = Math.max(...lead.map(r => r.x)); b.later(0.1, follow); return; }
         riders.forEach(r => { r.script = null; r.dead = 9; });   // hlídka zmizela v lese (mrtvé = vypadnou i z hledání cílů)
         b.camFocus = this.flagX + 200;
-        b.later(1.0, () => this._scout());
+        b.later(1.0, () => { if (!this.skipped) this._scout(); });
       };
       b.later(0.3, follow);
     },
@@ -236,10 +276,12 @@
           v.moving = false; v.face = -1;
           if (!arrived) {
             arrived = true;
+            if (this.skipped) return;
             this._say('sc');
             b.later(4.2, () => {
               if (!v.dead) { v.script = null; b._damage(v, 1e7); }
-              b.later(1.4, () => this._demons());
+              if (this.skipped) return;
+              b.later(1.4, () => { if (!this.skipped) this._demons(); });
             });
           }
         }
@@ -249,6 +291,8 @@
     /* útok jedné armády démonů */
     _demons() {
       const b = this.b, cfg = GameData.battleConfig;
+      if (this._demonsOn) return; this._demonsOn = true;
+      this._lock(false);   // démoni útočí → hráč smí velet
       this._say('n4');
       this._dir('foe', I18N.L('Démoni!', 'Demons!'), 6000);
       // král se stáhne za vojsko k hradu
@@ -357,7 +401,7 @@
 
     /* po bitvě: odměna a normální hra */
     finish(App, res) {
-      this.active = false; this._clearMarks();
+      this.active = false; this._clearMarks(); this._lock(false); this._demonsOn = false;
       this._stopVoice();
       if (this.sub) this.sub.hidden = true;
       const save = App.save;

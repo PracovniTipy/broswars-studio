@@ -601,6 +601,7 @@
     },
 
     _closeBattle() {
+      try { const B = document.getElementById('battle'); if (B) B.classList.remove('prolog-lock'); ['prologSkip', 'prologLock'].forEach(i => { const e = document.getElementById(i); if (e) e.remove(); }); } catch (e) { /* nic */ }
       this._bTrackLeave('odesel');
       if (window.Prolog && Prolog.active) { Prolog.active = false; try { Prolog._stopVoice(); Prolog._clearMarks(); } catch (e) { /* nic */ } }
       { const ps = document.getElementById('prologSub'); if (ps) ps.hidden = true; }
@@ -926,6 +927,7 @@
         const b = this.battle;
         if (!b || $('#battle').hidden) return;
         if (e.code === 'Space') { e.preventDefault(); $('#bPause').click(); return; }
+        if (b.locked) return;   // úvodní příběh: ovládání zamčené
         const n = parseInt(e.key, 10);
         const btns = document.querySelectorAll('#bUnits [data-spawn]');
         if (n >= 1 && n <= btns.length && !b.paused) b.enqueue(btns[n - 1].dataset.spawn);
