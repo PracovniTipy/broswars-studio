@@ -1,0 +1,91 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#16305e 0%,#0a1428 55%,#05080f 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffc23d",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {
+  "src": "../assets/music/knights_challenge.mp3",
+  "ss": 4
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "../assets/img/cw-feature.png",
+   "dur": 2.2,
+   "kicker": "Castle WARS · who wins?",
+   "text": "*KNIGHTS* vs *DEMONS* 💀",
+   "size": 116,
+   "y": 1080,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/kd_knights.mp4",
+   "ss": 0.5,
+   "dur": 2.4,
+   "kicker": "Round 1",
+   "text": "Knights *hold the line*",
+   "size": 100,
+   "y": 260,
+   "bandY": 600,
+   "anim": "rise",
+   "bandH": 920,
+   "zoom": 1.0
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/kd_demons.mp4",
+   "ss": 5.0,
+   "dur": 2.4,
+   "kicker": "Round 2",
+   "text": "Demons *charge* 💀",
+   "size": 100,
+   "y": 260,
+   "bandY": 600,
+   "anim": "rise",
+   "bandH": 920,
+   "zoom": 1.0
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/kd_fight.mp4",
+   "ss": 6,
+   "dur": 2.8,
+   "kicker": "Final round",
+   "text": "Steel vs *claws* ⚔️",
+   "size": 100,
+   "y": 260,
+   "bandY": 600,
+   "anim": "rise",
+   "bandH": 920,
+   "zoom": 1.0
+  },
+  {
+   "type": "hook",
+   "bg": "../assets/img/cw-feature.png",
+   "dur": 2.2,
+   "kicker": "Knights or demons?",
+   "text": "Who wins? *Comment* 👇",
+   "size": 118,
+   "y": 1080,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "cta",
+   "dur": 3.4,
+   "head": "Free on *Google Play*",
+   "size": 104,
+   "pill": "Search: Castle WARS",
+   "foot": "Plays offline · Knights, samurai, Vikings",
+   "cardY": 480,
+   "art": "../assets/img/cw-feature.png"
+  }
+ ]
+}

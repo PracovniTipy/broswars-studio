@@ -1,0 +1,102 @@
+{
+ "theme": {
+  "bg": "#070d1c",
+  "grad": "radial-gradient(120% 70% at 50% 30%,#16305e 0%,#0a1428 55%,#05080f 100%)",
+  "fg": "#ffffff",
+  "mut": "#c3cde0",
+  "accent": "#ffc23d",
+  "accent2": "linear-gradient(180deg,#fff3b0,#ffc23d 55%,#e08a12)",
+  "pill": "linear-gradient(180deg,#ffe07a,#f2a91c)"
+ },
+ "music": {
+  "src": "../assets/music/drive.mp3",
+  "ss": 20
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "../assets/img/cw-feature.png",
+   "dur": 2.4,
+   "kicker": "Castle WARS · the story",
+   "text": "Why do the *demons* attack? 🤔",
+   "size": 110,
+   "y": 1080,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/kd_knights.mp4",
+   "ss": 2.0,
+   "dur": 2.4,
+   "kicker": "One ordinary day…",
+   "text": "The border was *quiet*",
+   "size": 100,
+   "y": 260,
+   "bandY": 600,
+   "anim": "rise",
+   "bandH": 920,
+   "zoom": 1.0
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/kd_demons.mp4",
+   "ss": 5.2,
+   "dur": 2.6,
+   "kicker": "Then the sky went dark",
+   "text": "*They* came 💀",
+   "size": 100,
+   "y": 260,
+   "bandY": 600,
+   "anim": "rise",
+   "bandH": 920,
+   "zoom": 1.0
+  },
+  {
+   "type": "clip",
+   "src": "../assets/clips/kd_fight.mp4",
+   "ss": 14,
+   "dur": 2.4,
+   "kicker": "Now the kingdom fights",
+   "text": "For the *king* 👑",
+   "size": 100,
+   "y": 260,
+   "bandY": 600,
+   "anim": "rise",
+   "bandH": 920,
+   "zoom": 1.0
+  },
+  {
+   "type": "hook",
+   "bg": "../assets/img/cw-feature.png",
+   "dur": 2.4,
+   "kicker": "Malakor, the Demon King",
+   "text": "The answer waits in *Act 5* 👑",
+   "size": 104,
+   "y": 1080,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "hook",
+   "bg": "../assets/img/cw-feature.png",
+   "dur": 2.0,
+   "kicker": "Why does he attack?",
+   "text": "Your theory? *Comment* 👇",
+   "size": 116,
+   "y": 1080,
+   "center": true,
+   "anim": "slam"
+  },
+  {
+   "type": "cta",
+   "dur": 3.4,
+   "head": "Play the story on *Google Play*",
+   "size": 104,
+   "pill": "Search: Castle WARS",
+   "foot": "5-act story · plays offline",
+   "cardY": 480,
+   "art": "../assets/img/cw-feature.png"
+  }
+ ]
+}
