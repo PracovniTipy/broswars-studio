@@ -55,7 +55,7 @@
   {
    "type": "clip",
    "src": "../assets/clips/r5_drak.mp4",
-   "ss": 1.0,
+   "ss": 3.0,
    "dur": 3.0,
    "kicker": "NOW",
    "text": "*DRAGON'S BREATH* 🔥",
@@ -64,7 +64,7 @@
    "bandY": 600,
    "anim": "rise",
    "bandH": 920,
-   "zoom": 1.2
+   "zoom": 1.0
   },
   {
    "type": "clip",
