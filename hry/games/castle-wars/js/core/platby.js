@@ -13,7 +13,7 @@
   const STORE = 'https://battlecastle.itch.io/';
   const TERMS = 'https://pracovnitipy.github.io/hrad-proti-hradu/obchodni-podminky.html';
   /* ceny na itch.io (USD) podle ceny v Kč */
-  const USD = { 29: 1.49, 59: 2.49, 99: 3.99, 149: 5.99, 199: 7.99, 249: 9.99, 499: 19.99, 999: 39.99, 2500: 99.99 };
+  const USD = { 19: 1.00, 29: 1.00, 59: 1.49, 99: 2.39, 149: 3.59, 199: 4.79, 249: 5.99, 499: 11.99, 999: 23.99, 2500: 59.99 };   // −40 % (27. 12. 2026), jako na Google Play (itch.io má minimum 1 $)
   /* verze pro Microsoft Store: pravidla Storu u her nedovolují placení mimo Microsoft,
      takže tam se platí přes Microsoft (Digital Goods API v Edge) a itch.io se neukazuje */
   let MS = (() => {
