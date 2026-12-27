@@ -450,7 +450,7 @@
         battle.togglePause(true);
         setTimeout(() => { if (App.battle !== battle) return; if (!Tutorial.run(Tutorial.BATTLE, () => battle.togglePause(false))) battle.togglePause(false); }, 450);
       }
-      this._formUi('utok');
+      this._formUi(null);   // žádný rozkaz není zvýrazněný, dokud hráč nějaký nedá
       this._squadUi(0, null);
       $('#bSelect').setAttribute('aria-pressed', false); $('#bSelHint').hidden = true;
       this._heroUi(null);

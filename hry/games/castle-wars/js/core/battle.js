@@ -86,7 +86,7 @@
           hpMult: ps.unitMult, dmgMult: ps.unitMult,
           castle: { hp: ps.castleHp * (opts.player.castleCfg && opts.player.castleCfg.big ? 1.25 : 1), maxHp: ps.castleHp * (opts.player.castleCfg && opts.player.castleCfg.big ? 1.25 : 1), front: cfg.playerFront, tower: ps.towerDmg, towerTimer: 1, oil: ps.oilDmg || 0, oilTimer: 2 },
           cooldowns: {}, abilityCd: {}, shieldUntil: 0,
-          formation: 'utok', flagX: cfg.playerFront + 380,
+          formation: 'formace', flagX: cfg.playerFront + 380,   // vojáci čekají před hradem, dokud hráč nedá Útok
           castleImg: Art.castleImage('player', opts.player.castleSkin, opts.player.castleLevel, 2, (GameData.factions[opts.playerFaction] || {}).castleStyle || 'evropa', opts.player.castleCfg || null),
           faction: opts.playerFaction || 'kralovstvi',
           skins: opts.player.unitSkins
